@@ -6,7 +6,7 @@ $$
 b_1 = 1, \qquad a_1 = 2, \qquad b_2 = 24 \cdot 10^{2E-1}, \qquad b_3 = 8 \cdot 10^{3E-1}, \qquad (m_2, m_3) = (2E + 1, 3E), \qquad E \ge 3.
 $$
 
-The [finite certificate](#first-pair-certificate) excludes $3\le E\le225000$. For any exponent there are at most two solutions. Each branch has an [exact Euclidean test](#a-single-euclidean-stopping-test-for-the-first-pair) and an independent [shortest-vector test](#one-shortest-vector-obstruction-per-sign-branch) using a modulus proportional to $z^2$. Assuming Alpöge's announced effective subspace and integral-point statements, [the uniform bound below](#a-numerical-bound-uniform-over-all-exceptional-cubics) gives $E<6\cdot2^{1232^{127}3^7 10^6 5^7}$. The intervening range remains open.
+The [finite certificate](#first-pair-certificate) excludes $3\le E\le225000$. For any exponent there are at most two solutions. Each branch has an [exact Euclidean test](#a-single-euclidean-stopping-test-for-the-first-pair) and an independent [shortest-vector test](#one-shortest-vector-obstruction-per-sign-branch) using a modulus proportional to $z^2$. The [six-dimensional reduction](#six-frame) excludes every hyperplane of sufficiently small height by a direct integer inequality. With Alpöge's announced effective subspace statement alone it gives $E<2^{2^{755}}$, still far beyond exhaustive search. The [polynomial avoidance argument](#stop-avoidance) applies even before the last equality at the Euclidean stop. It gives no explicit starting exponent.
 
 The unconditional reductions bound the large-GCD subdomain and give algorithms on each specified curve of genus at most one and on each specified cubic section. In a multiplicative window $\bigl[E_1,\frac{38}{37}E_1-4\bigr]$, candidates on each sign branch lie on a common cubic section. The [joint count on two marked lines](#joint-count) excludes small polynomial relations and gives an algorithm for the entire ray assuming Theorem A of the December 2026 Vojta preprint. The [quartic sieve](#quartic-sieve) excludes the first remaining shape when $\|c\|_\infty\le6$ or $\|c\|_1\le32$ for all exponents. The equations of the full exceptional set have not been computed.
 
@@ -636,6 +636,236 @@ For the direct choice $H=h_A=\log(|X|k)$ this already fails at $E=225001$ even w
 
 ---
 
+<a id="six-frame"></a>
+## 3a. A six-dimensional test for a single solution
+
+The following reduction does not require a solution to belong to any of the curves in Section 3. It uses two overlapping triples at scales $1,z^2$. The overlap produces a gain of one full power of $z$ and leaves a space of relations in which *every* fixed hyperplane can be removed by an explicit linear bound.
+
+Write $Z=z^2$, $U=2639k+14880z$ and
+$$
+ v=(k,X,Zk,z^3,ZX,Z^2U),\qquad
+ g_s=248k+8sX-ZU,\quad s^2=-31.
+$$
+The sign of $s$ is chosen separately at each place above $2$ and $5$. The identities
+$$
+ 4(X^2+31k^2)=ZkU-4c_0Z^2,\qquad
+ k g_s=-4\big((X-sk)^2+c_0Z^2\big)
+$$
+use $c_0=(744/5)^2$. By the first identity and $k$ a unit, one can choose $s$ so that $v_2(X-sk)\ge2E-3$ and $v_5(X-sk)\ge2E$. At $2$ the two factors are even and one has valuation one, and at $5$ at most one is a nonunit. Hence
+$$
+ v_2(g_s)\ge4E-4,\qquad v_5(g_s)\ge4E-2.
+$$
+Replace $X,ZX$ by $g_s,Zg_s$ in the coordinate list, using $ZU=2639Zk+14880z^3$. These are fixed linear forms in the six entries. The determinant of this replacement is $(8s)^2=-1984$. The weights are
+
+| Place | Ordered list | Weights | Sum |
+|---|---|---|---:|
+| Real | $k,X,Zk,z^3,ZX,Z^2U$ | $1,2,3,3,4,5$ | 18 |
+| Above $2,5$ | $k,g_s,Zk,z^3,Zg_s,Z^2U$ | $0,4,2,3,6,4$ | 19 |
+
+In particular the three entries $k,X,ZU$ alone would balance at $1+2+3=0+4+2$. In the combined space $ZU-2639Zk=14880z^3$ raises one finite weight from two to three at unchanged real weight. Neither of the single-polynomial and two-dimensional obstructions of Section 6 precludes this gain.
+
+[SixFrame.lean](../checks/ray24/SixFrame.lean) verifies the deep-form identity and (8) from the indicated divisibility and windows. [six_frame.py](../checks/ray24/six_frame.py) checks the changes of coordinates, numerical constants and the two local charts of Section 3b.
+
+### Uniform nonvanishing and the scale of the relation lattice
+
+For every nonzero $b\in\mathbb Z^6$,
+$$
+ b\cdot v=0\quad\Longrightarrow\quad \|b\|_\infty\ge z/100. \tag{8}
+$$
+Suppose $H=\|b\|_\infty<z/100$. Write the relation as
+$$
+ a k+b' X+Z(c k+d z+e X+f ZU)=0.
+$$
+Squaring $ak\equiv-b'X\pmod Z$ and using $X^2+31k^2\equiv0\pmod{Z/4}$ gives $Z/4\mid a^2+31(b')^2$. But $32H^2<Z/4$, so $a=b'=0$. After division by $Z$ the last term, if present, has absolute value at least $14880z^3$, while the others have sum of absolute values at most $H(7z+139z^2)$. Thus $f=0$. Then $|X|>119z^2$ forces $e=0$. Finally $z\mid c$ by coprimality, so $c=d=0$.
+
+This scale is sharp up to absolute constants. The vector $v$ is primitive since $\gcd(k,z)=1$, and $\|v\|_\infty<31000z^5$. Its rank-five integral annihilator has Euclidean covolume $\|v\|_2$ by extending a basis with a vector pairing to one. Minkowski's second theorem with the Euclidean ball and (8) bound every successive minimum above by a fixed multiple of $z$. In particular a bound of mere order $z$ on the coefficients, with no control of the constant, would not suffice. The relation $z(Zk)-kz^3=0$ already has that order.
+
+**Unconditional consequence.** The ordinary nonarchimedean Subspace Theorem now proves finiteness in a single application with no descent on the exceptional loci. The normalized product estimate is given below. Any finite list of exceptional hyperplanes can be taken over $\mathbb Q$ by taking components in a field basis on rational inputs. If the list is given, (8) gives the entire search range directly. Qualitative finiteness alone supplies no such list.
+
+### Removing the dependence on the curve degree for linear relations in the fibre
+
+There is also a nonvanishing statement with no restriction on the degree in $Z$. Let $P,Q,R$ be integral polynomials of any degrees, not all zero, and $H$ the maximum absolute value of their coefficients. Then
+$$
+ P(Z)k+Q(Z)X+zR(Z)=0\quad\Longrightarrow\quad 32H^2\ge z. \tag{9}
+$$
+Cancel the largest common power of the indeterminate. Modulo $z$ one obtains $z\mid P(0)^2+31Q(0)^2$. If $32H^2<z$ then both constants vanish. Reduction modulo $Z$ now gives $z\mid R(0)$, also impossible. In the coordinates of Section 3 this applies to $P(T)+xQ(T)+yR(T)$ since $T=Z$. Thus all sections linear in $(1,x,y)$ over the base admit a common coefficient bound, even as the degree on the base grows. General equations (6) may have higher fibre degree.
+
+One can also repeat the two-triple construction. For $n\ge1$ take $Z^i k,Z^i X$ for $0\le i\le n$, $Z^i z^3$ for $0\le i<n$ and $Z^{n+1}U$. The $3n+3$ coordinates are independent as functions on the surface by the nonsquareness of the quadratic in $k$ defining $X^2$ and comparison of coefficients. Replace the $Z^iX$ by $Z^ig_s$. The transformation has determinant $(8s)^{n+1}$, using $Z^{i+1}U=2639Z^{i+1}k+14880Z^i z^3$ for $i<n$. The $k$ columns lose $n+1$ units, the $X$ columns gain $2(n+1)$, the $z^3$ columns balance and the last column loses one. The net gain is $n$. Any relation of coefficient maximum $H$ gives a nonzero triple in (9) with coefficient maximum at most $14880H$. Increasing $n$ preserves nonvanishing but raises the dimension of the subspace input.
+
+### A quantitative single-target transference statement
+
+Here is an explicit specialization of the lattice step of [OpenAI, *Vojta's conjecture and strong Bombieri–Lang*, Lemma 7.1](https://raw.githubusercontent.com/openai/math/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf). For $v$ as above and any integer $t\ge 10^4z^6$, there are six independent integral rows $r_i$ satisfying
+$$
+ r_i\equiv u_i v\pmod t,\qquad \|r_i\|_2\le 100\cdot6^6 t/z.
+$$
+Indeed the dual of $\Lambda=\mathbb Z v+t\mathbb Z^6$ consists of $b/t$ with $t\mid b\cdot v$. If $\|b\|_2<z/100$, Cauchy–Schwarz gives $|b\cdot v|<t$ and (8) forces $b=0$. The first dual minimum is at least $z/(100t)$. The transference bound $\lambda_6(\Lambda)\lambda_1(\Lambda^*)\le 6^6$ follows by multiplying the two Minkowski second-theorem estimates and using $\lambda_j(\Lambda)\lambda_{7-j}(\Lambda^*)\ge1$ for the other five pairs. In particular at every prime not dividing the nonzero row determinant these rows detect every nonzero linear coefficient vector by at least one nonzero pairing.
+
+The distinction from the polynomial test in §§6–7 of that proof is essential. Products of the six entries already satisfy quadratic relations, for example $v_1v_5=v_2v_3$ in one-based indexing. No transference assertion with a growing saving can hold for the full list of quadratic monomials with this relation present. Projecting to independent classes requires control of the eliminated equation on that quotient. The linear argument alone does not supply the Witt-jet certificate of Proposition 7.3.
+
+### A fixed list with height zero and the remaining threshold
+
+Put $K=\mathbb Q(s)$ and change coordinates to
+$$
+ w=(248^2 k,\ 248\cdot 8sX,\ 248\cdot2639 Zk,\ 248\cdot14880z^3,\ 2639\cdot 8sZX,\ 2639Z^2U).
+$$
+At infinity use all six coordinates. At a place above $2$ or $5$ keep coordinates $1,3,4,6$ and replace $2,5$ by
+$$
+ w_1\pm w_2-w_3-w_4=248g_{\pm s},\qquad
+ w_3\pm w_5-w_6=2639Zg_{\pm s}.
+$$
+Use the matching sign for both. Thus the whole list consists of ten forms with entries $0,1,-1$. Both replacement matrices have determinant one, and the list height in [Alpöge's announced statement](https://alpo.ge/statements_only.tar.gz) is exactly zero.
+
+Let $L=\log z$ and $h$ denote absolute logarithmic projective height. Every coordinate is integral. The norm of the common coordinate ideal is at most $(248\cdot14880)^2$ by the first and fourth entries and $\gcd(k,z)=1$, since $248\mid14880$. The last coordinate exceeds $2639\cdot14880z^5$. Every coordinate is bounded in absolute value at infinity by $10^9 z^{w_i'}$, using the real weights in the table. Consequently
+$$
+ 5L\le h(w)\le5L+9\log10.
+$$
+For the product $\mathcal P$ of the normalized forms in the announced statement (complex place counted twice, both places above each decimal prime), the raw archimedean product is at most $(10^{54}z^{18})^2$, the raw finite product at most $(400^2z^{-19})^2$. Normalizing gives the factor $e^{-12h(w)}$ times a product of twelfth powers of the finite coordinate norms outside the decimal primes, hence at most $e^{-12h(w)}$. Thus for $E\ge225001$,
+$$
+ \mathcal P\le 10^{120} z^{-2}e^{-12h(w)}
+ \le \exp\big(-2(6+1/6)h(w)\big). \tag{10}
+$$
+
+**No small exceptional hyperplane.** Every nonzero $y\in K^6$ annihilating $w$ has
+$$
+ h(y)\ge L-12\log10. \tag{11}
+$$
+Indeed put $I=\sum_i y_i\mathcal O_K$. The inverse fractional ideal has complex lattice area $\sqrt{31}/(2N I)$. By the planar Minkowski theorem there is a nonzero $\beta\in I^{-1}$ with $|\beta|\le 4/\sqrt{N I}$. Thus the entries of $\beta y$ are integral and of size at most $4e^{h(y)}$. Multiply them by the respective diagonal coefficients of $w$ in terms of $v$, each of modulus less than $10^7$. Taking coordinatewise traces, if necessary after multiplying by $s$, gives a nonzero integral relation on $v$ with maximum coefficient below $10^9e^{h(y)}$. The two traces separate elements of $K$. Apply (8).
+
+It follows that the coefficient conclusion $h(y)\le4^6\cdot7^2=200704$ of the announced statement is already impossible over the **whole** unverified range. This calculation is unconditional. The missing input is the implication from (10) to a short relation at these heights. More precisely it suffices to prove that implication on this fixed list and these inputs with $h(w)\ge 5\cdot225001\log10$ and even the weaker conclusion $h(y)\le (h(w)-200)/5$.
+
+**Conditional numerical consequence.** Assuming only the statement in `EffectiveSubspace.lean`, with its threshold as printed, take dimension $6$, list length $10$, field degree $2$, parameter $5$. Put
+$$
+ B_6^*=2^{272^{88}\cdot3^7\cdot6^6\cdot5^7}.
+$$
+The strict threshold holds when $5L>B_6^*(1+\log31+2\log10)$. Combining (10), (11) and the finite certificate gives $E<B_6^*<2^{2^{755}}$. This removes both the high-dimensional cubic and the separate integral-point bound from the conditional reduction. It does not give a practical search interval. The cited Lean file ends in `sorry`.
+
+### An elementary constraint across exponents
+
+On a fixed sign branch take six candidate exponents $E_1\le\dots\le E_6$. If their rows $v$ have nonzero determinant, the weight table gives
+$$
+ 5E_1+2E_2+E_3-2E_5-5E_6\le 30.
+$$
+Indeed the determinant at infinity is at most $6!\cdot6^2\cdot139^2\cdot31000$ times ten to the increasing real weight sum paired with the increasing exponents. After the two replacements the determinant at each decimal prime has valuation at least the decreasing finite weight sum paired with the increasing exponents, less offsets $8$ at $2$ and $4$ at $5$. Undo the determinant factor $1984=2^6\cdot31$, losing six more at $2$. These bounds give the displayed inequality by the product formula. In particular $8E_1-7E_6>30$ forces a common hyperplane. This improves the elementary cubic window of Section 2 while leaving the possible first exponent unconstrained.
+
+---
+
+<a id="stop-avoidance"></a>
+## 3b. Polynomial avoidance at the Euclidean stop
+
+This argument concerns points **before** the last equality in Section 1. It uses the ordinary number-field Subspace Theorem, independently of the December 2026 announcements. All thresholds in this section are qualitative unless stated otherwise.
+
+Call $(E,k,X)$ a preliminary point if $z=10^E$, $\gcd(k,10)=1$, $5z<k<6z$, $|X|<139z^2$ and
+$$
+ X^2\equiv (A z^2-31)k^2\pmod{z^3},\qquad A=2639/4.
+$$
+The right side is integral. Each reconstructed Euclidean pair in the original box with the required coprimalities satisfies this congruence, since $N\equiv tk\pmod{20z^3}$ in the notation of Section 1. Equivalently one can start from the modular roots and the box, without a continued fraction. Neither $P=0$ nor the third-block window is used.
+
+**Theorem.** For every fixed $d$ there is a $\delta_d>0$ such that, for all sufficiently large preliminary points, any nonzero integral polynomial $H$ of degree at most $d$ vanishing at $(z,k,X)$ has maximum coefficient at least $z^{\delta_d}$. In particular there is no fixed exceptional curve or surface containing infinitely many preliminary points.
+
+There is a local version. Put
+$$
+ t=z^{-1},\quad x=k/z,\quad y=X/z^2,\qquad
+ u_s=y-stx,\quad v_s=t u_s+\lambda_s x,\qquad
+ s^2=-31,\quad \lambda_s=-A/(2s).
+$$
+These $x,y,t$ are local notation for this proof. Use $(x,y)$ at infinity and $(u_s,v_s)$ at a place above $2,5$, choosing the matching sign of $s$. On any sequence with $E\to\infty$, a nonzero polynomial in the corresponding pair of fixed bounded degree with coefficients in $K=\mathbb Q(\sqrt{-31})$ of individual logarithmic heights $o(\log z)$ has absolute value at least $z^{-o(1)}$ there. Use absolute values extending the rational ones. The coefficients may depend on the point.
+
+### Two consequences for the first-pair tests
+
+For the reconstructed pairs of Section 1 put $m=P/(40z^3)\in\mathbb Z$. For every $\epsilon>0$ and all sufficiently large such pairs,
+$$
+ |m|\ge z^{1-\epsilon},\qquad \gcd(m,z)\le z^\epsilon. \tag{12}
+$$
+Indeed
+$$
+ 1240m/z=y^2-Ax^2-3720x+c_0+31t^2x^2.
+$$
+Apply the archimedean assertion to the polynomial independent of $t$ and absorb $O(z^{-2})$. At the finite places $X-sk$ has valuation at least $2E-3$ at $2$ and $2E$ at $5$, by factoring $X^2+31k^2$. The exact identity
+$$
+ k(8s v_s-14880)=4960m-4\big((X-sk)^2+c_0z^4\big)/z^3
+$$
+has an error of valuation at least $E-O(1)$. Since $k$ is a unit, the local assertion gives $\min(v_p(m),E)=o(E)$ at each prime, proving the second claim. In particular even a power saving on the size of the residual, or a positive fraction of the remaining decimal precision, can occur only finitely often.
+
+More explicitly, in the notation of the original Euclidean test,
+$$
+ 125 k_-m\equiv248z(R+9k_-)\pmod k.
+$$
+This follows from $uk_-\equiv-1$, $R\equiv-Bu$ and the formula for $P\bmod k$ in Section 1. The exact stop equality forces $m=0$ by the box bound. The obstruction in (12) is simultaneous across all choices of $j$. It supplies no numerical starting exponent.
+
+### Step 1. Passing to a field of small coefficients
+
+We give the details of the use of moving coefficients to specify the quantifiers. Take any sequence of preliminary points with $E\to\infty$ and pass to a subsequence fixing the signs. Work modulo a nonprincipal ultrafilter on the indices. Write $L=\log z$. Let $F$ be the subfield of rational sequences of logarithmic height $o(L)$ along the ultrafilter. It is a field by the height inequalities for sums, products and inverses. The small $K$-valued sequences form $F(s)$, by taking the two rational coordinates using conjugation. The element $t$ is transcendental over $F(s)$, since the root height bound for a nonzero fixed-degree polynomial with small coefficients would give $h(t)=o(L)$, whereas $h(t)=L$. All uses of $o(L)$ below are along this ultrafilter. A finite list of asserted equalities and strict inequalities holds simultaneously on a set in it.
+
+Here is the precise Subspace Theorem consequence that we use. Suppose $b_1,\ldots,b_l$ are $K$-valued sequences independent over $F(s)$, each of height $O(L)$. Assume their coordinate maximum contributes $o(L)$ to the sum of positive log norms outside the archimedean and decimal places. At each of those distinguished places take an invertible frame of $l$ linear forms with coefficients in $F(s)$. With the ordinary absolute values and weights $n_v=[K_v:\mathbb Q_v]/[K:\mathbb Q]$, one has
+$$
+ \sum_v n_v\sum_{j=1}^l\log|L_{vj}(b)|_v\ge -o(L), \tag{13}
+$$
+where the sum is over the distinguished places.
+
+For completeness, suppose there is a loss $-\eta L$ for some fixed $\eta>0$. Let $D_i$ be the dimension over $K$ of the span of products of at most $i$ of the finitely many frame coefficients, including $1$. It grows at most polynomially, so $D_{i+1}/D_i$ can be taken arbitrarily close to one. Extend a basis through degree $i$ to one through $i+1$, and use the $lD_{i+1}$ products of the latter basis with the $b_j$ as coordinates. These products are independent over $K$. At each place the $D_i$ basis multiples of the original frame are fixed $K$-linear forms on the enlarged coordinates, jointly independent by invertibility of the frame over $F(s)$. Complete with coordinate forms. The log product is at most $-D_i\eta L+O(l(D_{i+1}-D_i)L)+o(L)$, with the constant in the $O$ term independent of $i$ because for each fixed $i$ all basis factors have height $o(L)$. The outside contribution is still $o(L)$, and the projective log height is at most $C L+o(L)$ for fixed $i$. Choosing the ratio first, this contradicts the ordinary [number-field Subspace Theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf). In normalized form, division by the local coordinate maxima contributes the negative of the dimension times the projective height up to $o(L)$ from outside. A finite union of fixed proper subspaces would give a fixed relation along the ultrafilter. Dimension one follows directly by the product formula. This proves (13).
+
+### Step 2. The two polynomial changes of basis
+
+At a chosen finite place the congruence gives $X-(s-\lambda_s z^2)k$ valuation at least $3E-O(1)$. Indeed the square of $s-\lambda_s z^2$ agrees with $Az^2-31$ modulo $z^3$ up to bounded denominators, and the opposite factor has valuation at most one. Thus $u_s=(X-sk)/z^2$ and $v_s=(X-sk+\lambda_s z^2k)/z^3$ are bounded there. The real pair is bounded as well. Crucially
+$$
+ \binom{u_s}{v_s}=B_s(t)\binom{x}{y},\qquad
+ B_s(t)=\begin{pmatrix}-st&1\\ \lambda_s-st^2&t\end{pmatrix},
+ \qquad \det B_s=-\lambda_s\ne0.
+$$
+Both $B_s$ and its inverse are polynomial in $t$. Let $M$ be the column of all monomials in $(x,y)$ of total degree at most $d$, including one, with $r$ entries. Write $M_s=B_{s,d}M$ for the corresponding monomials in $(u_s,v_s)$. Both transformation matrices in either direction have degree at most $D=2d$ in $t$.
+
+### Step 3. The degree lost by taking a quotient
+
+Let $W\subset F(s)(t)^r$ be the row space of all relations on $M$, of dimension $q$. It is defined over $F(t)$ since $t,x,y$ are rational sequences. Set $W_s=W B_{s,d}^{-1}$, the relations on $M_s$. For a row space $V$ use a polynomial basis of $V\cap F(s)[t]^r$ with independent leading coefficient rows. Such a basis exists by starting with a module basis over the polynomial PID and cancelling any dependent leading row by polynomial multiples of the others, lowering the sum of degrees. Its rows at zero are independent too, since a combination divisible by $t$ can be divided by $t$ within the saturated module. A combination with polynomial multipliers has degree the maximum of the terms' degrees. In particular, if the basis degrees are $d_i$, the space of rows of degree at most $N$ has dimension $q(N+1)-\sum_i d_i$ for all large $N$. Write $b=\sum_i d_i$ for $W$ and $b_s$ for $W_s$. The two values $b_s$ are equal by conjugation.
+
+Take the list $t^j M$, $0\le j\le N$, for fixed large $N$, and pass to its quotient by all relations over $F(s)$. This quotient has dimension $(r-q)(N+1)+b$. An independent coordinate sublist meets the hypotheses on inputs in (13), since only decimal denominators occur. We compute upper bounds for the log products of frames on this quotient in units of $\log|t|_v$.
+
+* At infinity the ambient weights are $j$ with multiplicity $r$, and $\log|t|_\infty=-L$. Eliminate pivots at the **lowest** degrees of the shifts $t^j f_i$ of the module basis of $W$, for $0\le j\le N-d_i$. The independence at zero makes those pivots available. The retained weight sum is
+$$
+ (r-q)N(N+1)/2+bN+O(1).
+$$
+* At a finite place use all $t^j M_s$ up to $J=N-D$, then complete to an ambient basis with $rD$ original coordinate rows. The former rows have weights $j$. The latter have weight at most $N+D$ since $M=B_{s,d}^{-1}M_s$. In the first block the relations are exactly those of $W_s$ of degree at most $J$. Eliminate pivots at the **highest** degrees, using the independent leading rows. For each basis degree $e_i$ of $W_s$ the deleted weights are $e_i,e_i+1,\ldots,J$. The remaining relations project independently to the last block, so one deletes $qD-b+b_s$ more pivots there. The upper bound for the retained weight sum is
+$$
+ (r-q)J(J+1)/2+O(1)+\big((r-q)D+b-b_s\big)(N+D)
+ =(r-q)N(N+1)/2+(b-b_s)N+O(1).
+$$
+
+All $O(1)$ terms here are independent of $N$. Basis changes in the quotient have small coefficients for each fixed $N$, so evaluating the retained rows uses legitimate frames in (13). The weighted sum of $\log|t|_v$ at the decimal places is $L$. Combining the estimates gives an upper bound $(-b_sN+O(1))L+o(L)$. Taking $N$ sufficiently large before applying (13) forces $b_s=0$. Thus at both signs the relation spaces have constant bases over $F(s)$.
+
+
+### Step 4. No nonzero constant relation space
+
+Write $h=2s/\lambda_s\ne0$. The transition from one sign to the other is
+$$
+ B_{-s}B_s^{-1}=M(t)=
+ \begin{pmatrix}
+  1-ht^2 & ht\\
+  2t-ht^3 & ht^2-1
+ \end{pmatrix}.
+$$
+If $U_s$ denotes the constant relation space in variables $(u_s,v_s)$, the substitution by $M(t)$ takes $U_{-s}$ onto $U_s$ after extending scalars to $F(s)(t)$. Since the entries are polynomial and both spaces are constant, specialization at $t=0$ still takes the first onto the second (the specialization is invertible). Hence $U_s$ is stable under substitution by
+$$
+ G(t)=M(0)^{-1}M(t)=
+ \begin{pmatrix}1-ht^2&ht\\ -2t+ht^3&1-ht^2\end{pmatrix}.
+$$
+It is stable under the infinitesimal substitutions associated to the coefficients of $G'(t)G(t)^{-1}$, by differentiating the substitution and composing with its inverse. The constant and quadratic coefficients of this matrix are
+$$
+ \begin{pmatrix}0&h\\-2&0\end{pmatrix},
+ \qquad
+ \begin{pmatrix}0&h^2\\h&0\end{pmatrix}.
+$$
+They span both off-diagonal directions. Thus $U_s$ is stable under $u\partial_v$ and $v\partial_u$, and under their commutator $u\partial_u-v\partial_v$. If $U_s$ is nonzero, take a polynomial of highest occurring total degree $j$. Project to a weight of the commutator occurring in its degree-$j$ part by polynomial interpolation. This isolates one monomial $u^a v^{j-a}$ in that degree. Applying $(u\partial_v)^{j-a}$ kills every lower term of that same weight and produces a nonzero multiple of $u^j$. This is impossible since $u_s=(X-sk)/z^2\ne0$, including when $j=0$. Therefore $q=0$.
+
+We have proved algebraic independence of $x,y$ over $F(s)(t)$. If the asserted coefficient bound failed, choose points tending to infinity with coefficient logarithms at most $L/i$ at the $i$th point. Substituting $z=1/t$, $k=x/t$, $X=y/t^2$ produces a nonzero relation, a contradiction. The same proof permits fixed finite supports of Laurent monomials.
+
+### Step 5. Local saving at one point of the frame
+
+With no relations, keep the same ambient bases of Step 3. At the chosen place replace one monomial in each full block by the specified polynomial, choosing a column with nonzero coefficient. A saving of $\epsilon L$ in its value would save $\epsilon L$ in each such block, up to the fixed local normalization factor. Other places use the previous frames. The total boundary error is $O(1)L$ independently of $N$, since now $q=0$. Choosing $N$ large gives a contradiction to (13). If the offending place varies one first fixes it on a subsequence. This proves the local assertion.
+
+This proof handles an arbitrary fixed degree without first finding the exceptional polynomials. The selection of a fixed subspace in (13) is ineffective. In particular (12) cannot be applied at the first unverified exponent without a quantitative replacement for that step.
+
+---
+
 ## 4. Cayley Four-Nodal Cubic Surface, Blowups of $\mathbb{P}^2$, and Effective Vojta Reduction
 
 Put $`r_{\pm} = \frac{-7440 \pm \frac{11904}{5}\sqrt{51}}{2639}`$ for the roots of $q_0(x) = a_0 x^2 + b_0 x - c_0 = 0$, and $L = \mathbb{Q}(\sqrt{-31}, \sqrt{51})$.
@@ -876,7 +1106,7 @@ $$
 -4 c_0 z^4 (816 z^2 - 31) \mathrm{Res}_k(F, A) \mathrm{Res}_k(F, B) = c^2 z^{2(W_A + W_B + 3)} (a_0 z^2 - 31)^{d_A + d_B},
 $$
 
-contradicting irreducibility of $816 z^2 - 31$ against $z$ and $a_0 z^2 - 31$ ($816 - a_0 = 625/4$). Decoupling any $2$-dimensional subspace $`U = \mathrm{span}_{\mathbb{Q}}(f_1, f_2) \subset R`$ ($`f_i \in R_{\le W_i}`$, $W_1 \le W_2$) via real/imaginary parts gives $`v_{+}(U) \le W_1 + W_2 = w_{\infty}(U)`$, blocking $2$-dimensional Roth/Ridout/Bombieri–Thue–Siegel approximations of all degrees. Simultaneously, in the $19$-dimensional space $V_3$, the synchronized filtration pairs $`(w_{\infty}, v_{+})`$ sum to $128$ vs. $129$, arising from $+11$ gain terms, led by $e^3$ at weight pair $(9, 12)$, offset by $-10$ loss terms ($k^3, k^2 X$, etc.), so the $+1$ surplus appears only globally in high dimension.
+contradicting irreducibility of $816 z^2 - 31$ against $z$ and $a_0 z^2 - 31$ ($816 - a_0 = 625/4$). Decoupling any $2$-dimensional subspace $`U = \mathrm{span}_{\mathbb{Q}}(f_1, f_2) \subset R`$ ($`f_i \in R_{\le W_i}`$, $W_1 \le W_2$) via real/imaginary parts gives $`v_{+}(U) \le W_1 + W_2 = w_{\infty}(U)`$, blocking $2$-dimensional Roth/Ridout/Bombieri–Thue–Siegel approximations of all degrees. Simultaneously, in the $19$-dimensional space $V_3$, the synchronized filtration pairs $`(w_{\infty}, v_{+})`$ sum to $128$ vs. $129$, arising from $+11$ gain terms, led by $e^3$ at weight pair $(9, 12)$, offset by $-10$ loss terms ($k^3, k^2 X$, etc.), so that calculation uses the full cubic space. The six-dimensional construction of Section 3a uses different coordinates.
 
 **2. Small $q$ pigeonhole barrier ([A2-G24](#a2-g24)).** Counting $`\mathcal{O}_K`$-integers of size $O(z)$ on $\asymp z$ unit-circle arcs yields $\asymp z$ pseudo-solutions with $q = O(1)$ and $\lvert \gamma(\xi / \bar{\xi}) - 1 \rvert \le z^{-1}$ at every $E$, blocking moving-coset linear forms uncoupled from $X^2 = F$.
 

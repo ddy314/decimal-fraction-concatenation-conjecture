@@ -26,7 +26,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/common.md](proofs/common.md) | Carrier partition, integer sphere recovery, prime-power complement divisibility, Gaussian norm, and height bounds |
 | [proofs/a2-reduction.md](proofs/a2-reduction.md) | A2 13 first blocks, odd-tail effective bound $m_2 < 10^{100000+32400 m_3}$, even-tail 2/5-adic split, and smooth closure |
 | [proofs/a2-special-denominators.md](proofs/a2-special-denominators.md) | Reductions for $b_2 = r \cdot 10^t$, bidirectional recovery for $r=24$, and fixed-head 19D Subspace finiteness |
-| [proofs/a2-ray24.md](proofs/a2-ray24.md) | First-pair tests for $r=24$, $E \le 225000$ certificate, joint count, effective subfamilies and Cayley blowup |
+| [proofs/a2-ray24.md](proofs/a2-ray24.md) | First-pair tests, six-dimensional reduction, polynomial avoidance and the $E \le 225000$ certificate |
 | [proofs/a2-deep-even.md](proofs/a2-deep-even.md) | A2 deep-even local geometry, $q/f$-height collapse, minus-sign quartic $\mathcal{H}_4$, and fixed-3/shared-7 lifts |
 | [proofs/dd.md](proofs/dd.md) | DD gap/surplus system, upper-cone exclusions, canonical Schmidt frontier, and asymptotic theorems |
 | [proofs/a1.md](proofs/a1.md) | A1 rational-contact equation, four-layer partition, JS stability proof, and balanced/equal-prefix exclusions |
@@ -46,6 +46,7 @@ The Python and lattice checks require Python 3.11+ (`sympy`, `gmpy2`) and `g++` 
 ```bash
 python3 checks/ray24/cayley_vojta.py
 python3 checks/ray24/contact_subspace.py
+python3 checks/ray24/six_frame.py
 python3 checks/ray24/quaternion_lifts.py
 python3 checks/ray24/lattice_scan.py        # Audits 13 <= E <= 2000 and E=1285 boundary; pass --full for E <= 200000
 g++ -std=c++17 -O3 -fopenmp checks/ray24/quartic_sieve.cpp -o /tmp/ray24-quartic
