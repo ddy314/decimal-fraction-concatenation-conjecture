@@ -1,14 +1,14 @@
 # Open Frontier and Methodological Barriers
 
-After eliminating elementary congruences, short denominators, and smooth decimal families, the three-block Exact Lift conjecture reduces to bounded open cores across **A2**, **DD**, and **A1**. Its cleanest surviving one-parameter slice, the ray $r=24$, is qualitatively finite, verified empty for $3 \le E \le 200000$, and equivalent on an 8-point blowup $\mathcal{S}_1$ of a Cayley 4-nodal cubic surface to an explicit $+\frac{1}{3}$ Vojta defect—placing full effectivity on par with making $\gcd(2^n-1, 3^n-1) < 2^{\varepsilon n}$ effective.
+After eliminating elementary congruences, short denominators, and smooth decimal families, the three-block Exact Lift conjecture reduces to bounded open cores across **A2**, **DD**, and **A1**. Its cleanest surviving one-parameter slice, the ray $r=24$, is qualitatively finite, verified empty for $3 \le E \le 225000$, and subject to a [joint prime count on two marked lines](../proofs/a2-ray24.md#joint-count). The outstanding issue is exclusion of the first pair beyond the verified range.
 
 ---
 
 ## 1. Difficulty Tiers of the Open Frontier
 
-### Tier 1: Qualitatively Finite, Blocked by Effective Subspace / Effective Vojta
+### Tier 1: Finite rays and the first remaining exponent
 
-1. **The $r=24$ ray ($E \ge 200001$)**: See [a2-ray24.md](../proofs/a2-ray24.md). The $p$-adic Subspace Theorem proves finiteness and descends in at most 5 steps without Siegel's theorem. Lattice scanning plus a self-certified prime-norm sieve eliminate $3 \le E \le 200000$. Unconditional effective algorithms also close $q \ge z^{1-\varepsilon}$, arbitrary-degree curves of genus $\le 1$, explicit cubic relations, $|c|\le 4$ cubics, and multiplicative windows $[E_1, \frac{38}{37}E_1-4]$. Under Effective Vojta on $(\mathcal{S}_1, D_1)$ and Effective Mordell for curves of genus $\ge 2$, the entire ray is decidable.
+1. **The $r=24$ ray ($E \ge 225001$)**: See [a2-ray24.md](../proofs/a2-ray24.md). The $p$-adic Subspace Theorem proves finiteness and descends in at most 5 steps without Siegel's theorem. Lattice scanning, prime-norm witnesses and the [first-pair certificate](../proofs/a2-ray24.md#first-pair-certificate) eliminate $3 \le E \le 225000$. For every exponent at most two pairs are possible. The open step is to rule out $R+9k_-=jk$ for $1\le j\le10$ at the [Euclidean stop](../proofs/a2-ray24.md#a-single-euclidean-stopping-test-for-the-first-pair) on every admissible branch. Unconditional effective algorithms also close $q \ge z^{1-\varepsilon}$, arbitrary-degree curves of genus $\le 1$, explicit cubic relations, $|c|\le 4$ cubics, and multiplicative windows $[E_1, \frac{38}{37}E_1-4]$. In $(X/k,z/k)$ every specified irreducible curve except possibly those of bidegree $(2m,4m)$ with $m\ge2$ admits an unconditional algorithm. [The joint count](../proofs/a2-ray24.md#joint-count) gives a conditional algorithm for the entire ray using only Theorem A of the December 2026 Vojta preprint. Its first exceptional set has yet to be computed. The [quartic sieve](../proofs/a2-ray24.md#quartic-sieve) excludes the $(4,8)$ shape (7) when $\|c\|_\infty\le6$ or $\|c\|_1\le32$. For specified curves the leading polynomial must be a power of a single irreducible factor to escape the two-pole test.
 2. **Fixed significands $b_2 = r \cdot 10^t$ with $5+$ digits**: In [a2-special-denominators.md](../proofs/a2-special-denominators.md), Bugeaud's theorem reduces large exponents to single-exponent double-minus rays of the exact same quadratic type as $r=24$, and the 19D cubic Subspace Theorem plus Siegel's theorem guarantee finitely many solutions per fixed $r$ without an effective exponent bound.
 
 ### Tier 2: Moving-Parameter Cores Pending Uniform Finiteness
@@ -54,4 +54,4 @@ All six barriers are proved rigorously in [proofs/a2-ray24.md](../proofs/a2-ray2
 The unconditional results in this repository form a complete, self-contained research manuscript covering:
 1. Carrier trichotomy and global sphere/word reductions ([common.md](../proofs/common.md));
 2. Complete A2 first-block classification, odd-tail finiteness, and special-denominator collapse to $r=24$ ([a2-reduction.md](../proofs/a2-reduction.md), [a2-special-denominators.md](../proofs/a2-special-denominators.md));
-3. Unconditional $E \le 200000$ lattice certification, effective curve/relation theorems, Cayley 8-point blowup Vojta equivalence, and the six no-go theorems on $r=24$ ([a2-ray24.md](../proofs/a2-ray24.md)).
+3. Unconditional $E \le 225000$ finite certification, effective curve/relation theorems, two marked lines and the Cayley blowup, and the six no-go theorems on $r=24$ ([a2-ray24.md](../proofs/a2-ray24.md)).

@@ -12,6 +12,9 @@ from pathlib import Path
 from sympy import n_order, primerange
 
 CPP_SOURCE = Path(__file__).with_name("lattice_scan.cpp")
+STATE_FILE = Path(__file__).with_name("scan_state.txt")
+# Last exponent covered by the first-pair certificate in proofs/a2-ray24.md.
+DEFAULT_BOUNDARY = 225000
 OUTPUT_RE = re.compile(
     r"E=(\d+)\.\.(\d+), precision=3E\+(\d+), primitive lattice points=(\d+), original solutions=(\d+)"
     r"(?:, norm obstructions=(\d+))?"
@@ -158,11 +161,85 @@ def full_certificate() -> None:
         )
 
 
+def read_boundary(state: Path) -> int:
+    if not state.exists():
+        return DEFAULT_BOUNDARY
+    text = state.read_text().strip()
+    assert text, f"Empty state file: {state}"
+    return int(text)
+
+
+def write_boundary(state: Path, boundary: int) -> None:
+    tmp = state.with_suffix(state.suffix + ".tmp")
+    tmp.write_text(f"{boundary}\n")
+    tmp.replace(state)
+
+
+def advance_certificate(
+    count: int,
+    *,
+    chunk: int = 25,
+    extra: int = 12,
+    prime_limit: int = 300000,
+    state: Path = STATE_FILE,
+) -> None:
+    if count <= 0:
+        raise SystemExit("--advance must be positive")
+    boundary = read_boundary(state)
+    target = boundary + count
+    print(f"current certificate boundary: E <= {boundary}", flush=True)
+    print(f"advancing {count}: E={boundary + 1}..{target}", flush=True)
+    with tempfile.TemporaryDirectory(prefix="ray24-scan-advance-") as tmpdir:
+        tmp = Path(tmpdir)
+        binary = tmp / "scan_fast"
+        compile_scanner(binary, ubsan=False, verify_slope=False)
+        sieve = tmp / f"sieve_{boundary + 1}_{target}.txt"
+        n_obs = write_obstruction_sieve(boundary + 1, target, prime_limit, sieve)
+        print(f"norm-obstruction sieve: {n_obs}/{count} exponents excluded by p <= {prime_limit}", flush=True)
+
+        start = boundary + 1
+        while start <= target:
+            end = min(start + chunk - 1, target)
+            try:
+                pts, sols, obs = run_scanner(binary, start, end, extra, sieve)
+            except subprocess.CalledProcessError as error:
+                print(f"STOP at E={start}..{end}: scanner failed (exit {error.returncode}); boundary not updated", flush=True)
+                raise SystemExit(1)
+            print(
+                f"E={start}..{end}: primitive lattice points={pts}, "
+                f"original solutions={sols}, norm obstructions={obs}",
+                flush=True,
+            )
+            if pts != 0:
+                print(f"STOP at E={start}..{end}: non-zero primitive lattice candidates; boundary not updated", flush=True)
+                raise SystemExit(1)
+            start = end + 1
+
+        write_boundary(state, target)
+        print(f"done: certificate boundary is now E <= {target}", flush=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--full", action="store_true", help="Scan full range E=13..200000")
+    parser.add_argument("--advance", type=int, metavar="N", help="Advance the certificate by N exponents")
+    parser.add_argument("--chunk", type=int, default=25, help="Exponents per scanner invocation (default: 25)")
+    parser.add_argument("--extra", type=int, default=12, help="Extra 10-adic digits / precision (default: 12)")
+    parser.add_argument("--prime-limit", type=int, default=300000, help="Norm-sieve prime bound (default: 300000)")
+    parser.add_argument("--state", type=Path, default=STATE_FILE, help=f"Boundary state file (default: {STATE_FILE.name})")
+    parser.add_argument("--status", action="store_true", help="Print the current certificate boundary")
     args = parser.parse_args()
-    if args.full:
+    if args.status:
+        print(f"certificate boundary: E <= {read_boundary(args.state)}")
+    elif args.advance is not None:
+        advance_certificate(
+            args.advance,
+            chunk=args.chunk,
+            extra=args.extra,
+            prime_limit=args.prime_limit,
+            state=args.state,
+        )
+    elif args.full:
         full_certificate()
     else:
         quick_audit()

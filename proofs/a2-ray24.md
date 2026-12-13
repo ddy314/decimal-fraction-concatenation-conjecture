@@ -6,13 +6,15 @@ $$
 b_1 = 1, \qquad a_1 = 2, \qquad b_2 = 24 \cdot 10^{2E-1}, \qquad b_3 = 8 \cdot 10^{3E-1}, \qquad (m_2, m_3) = (2E + 1, 3E), \qquad E \ge 3.
 $$
 
-Two-dimensional lattice reduction together with a self-certified prime-factor norm sieve eliminates every exponent $3 \le E \le 200000$, leaving $E \ge 200001$. Analytically and effectively, this document closes large-GCD candidates $q \ge z^{1-\varepsilon}$, all algebraic curves of geometric genus at most $1$ of any degree on the associated surface, any explicit cubic relation, all small-coefficient cubic relations ($\lvert c \rvert \le 4$), and every multiplicative window $\bigl[E_1, \frac{38}{37} E_1 - 4\bigr]$. Geometrically, the problem is transformed into an exact $+\frac{1}{3}$ Vojta violation on the $8$-point blowup $`\mathcal{S}_1`$ of the Cayley $4$-nodal cubic surface, making the entire ray decidable under the Effective Vojta Conjecture (and Effective Mordell). Conversely, six standard obstructions—including single auxiliary polynomials, arbitrary-degree $2$-dimensional $\mathbb{Q}$-subspaces, pure congruences, quartic reciprocity, and classical $3$-term $abc$—are proved insufficient to close $r = 24$ unconditionally.
+The [finite certificate](#first-pair-certificate) excludes $3\le E\le225000$. For any exponent there are at most two solutions. Each branch has an [exact Euclidean test](#a-single-euclidean-stopping-test-for-the-first-pair) and an independent [shortest-vector test](#one-shortest-vector-obstruction-per-sign-branch) using a modulus proportional to $z^2$. Assuming Alpöge's announced effective subspace and integral-point statements, [the uniform bound below](#a-numerical-bound-uniform-over-all-exceptional-cubics) gives $E<6\cdot2^{1232^{127}3^7 10^6 5^7}$. The intervening range remains open.
+
+The unconditional reductions bound the large-GCD subdomain and give algorithms on each specified curve of genus at most one and on each specified cubic section. In a multiplicative window $\bigl[E_1,\frac{38}{37}E_1-4\bigr]$, candidates on each sign branch lie on a common cubic section. The [joint count on two marked lines](#joint-count) excludes small polynomial relations and gives an algorithm for the entire ray assuming Theorem A of the December 2026 Vojta preprint. The [quartic sieve](#quartic-sieve) excludes the first remaining shape when $\|c\|_\infty\le6$ or $\|c\|_1\le32$ for all exponents. The equations of the full exceptional set have not been computed.
 
 Verification scripts: [cayley_vojta.py](../checks/ray24/cayley_vojta.py), [contact_subspace.py](../checks/ray24/contact_subspace.py), [quaternion_lifts.py](../checks/ray24/quaternion_lifts.py), and [lattice_scan.py](../checks/ray24/lattice_scan.py).
 
 ---
 
-## 1. Bidirectional Integer Recovery, Sum-of-Squares Criterion, and $E \le 200000$ Lattice Certificate
+## 1. Integer recovery, first-pair tests and the finite certificate
 
 Write $z = 10^E$, $M = (12/5) z^2$, $b = (4/5) z^3$, $q = 3 b$, and denote the second and third numerators by $N$ and $a$. The double-minus gap forces $v_2(H - 3 a) = 2E - 1$ and $v_5(H - 3 a) = 2E$, so $H - 3 a = (z^2 / 2) k$ with $`k \in \mathbb{Z}_{>0}`$ and $\gcd(k, 10) = 1$. Substituting into the word and sphere equations gives the equivalent two-variable integer system ([A2-G16](a2-special-denominators.md#a2-g16)):
 
@@ -93,6 +95,168 @@ At the boundary $E = 1285$, `extra = 0` (modulo $z^3$) still leaves $38$ coarse 
 - positive definite $`B_{377}`$ Gram matrices in [quaternion_lifts.py](../checks/ray24/quaternion_lifts.py) independently confirm zero solutions on $3 \le E \le 100$;
 - `--full` and partitioned scans cover all $13 \le E \le 200000$ with zero primitive lattice candidates.
 
+**Supplementary finite check.** The same C++ scanner compiled with `-DVERIFY_SLOPE` on $200001\le E\le200008$ at precision $3E+12$ returned four norm obstructions, zero primitive lattice points on the remaining fibres, and zero original solutions. The four witness pairs $(E,p)$ were $(200001,79),(200004,19),(200005,683),(200007,67)$. For $E=200009$, one has $816\cdot100^E-31\equiv33\cdot311\pmod{311^2}$. Since $311$ is prime and $311\equiv3\pmod4$, this also excludes that exponent.
+
+### Four local sign choices
+
+For every $E\ge3$, each choice of the two local signs at $2$ and $5$ admits at most one pair $(k,X)$ in the stated box. Put $C=744z^2/5$, $h=25z/2$, $Y_0=dk+hC$, and $m=(C/3)^2/2=(30752/25)z^4$. Completing the square gives $Y_0^2-dX^2=C^2S_E$.
+
+The unit $d$ has square roots at $2,5,31$: it is $1\bmod8$, $4\bmod5$, and $z^2\bmod31$, respectively. At $5$ and $31$, $X$ and $Y_0$ are units, so precisely one factor $Y_0\pm\sqrt d\,X$ is divisible by the prime and absorbs the whole valuation of $C^2$. At $31$ the sign is fixed since $X\equiv zk$ and $Y_0\equiv z^2k\pmod{31}$. At $2$ both factors are even and their difference has valuation one, so one factor absorbs at least $2v_2(C)-1$. Thus for each of the four sign choices there is a unit $r\bmod m$, with $r^2\equiv d\pmod m$, such that every candidate on that branch satisfies $rX\equiv dk+hC\pmod m$.
+
+For two pairs on the same branch, subtraction and squaring give $m\mid(\Delta X)^2-d(\Delta k)^2$. The box gives $|\Delta X|<20z^2$, $|\Delta k|<z$, so this multiple lies strictly between $-660z^4$ and $400z^4$. It is zero, and $d\equiv8\pmod{13}$ is a nonsquare. Hence both differences vanish. This leaves the existence of the first pair on any branch open.
+
+---
+
+### A single Euclidean stopping test for the first pair
+
+Fix $E\ge3$. Put $D=20z^3$, $h=25z/2$ and $B=h^2$. For each of the four sign choices take $r\bmod D$ satisfying $r^2\equiv d\pmod{2D}$, and compute
+
+$$
+0\le t<D,\qquad 31t\equiv r+30z\pmod D,\qquad
+125t=16zA+e,\quad 0\le e<16z.
+$$
+
+Here $r$ is determined by its residues modulo $4$ and $5$. Indeed $d\equiv1\pmod8$ and $d\equiv4\pmod5$. The roots at $5$ are simple. For odd $u,v$, one of $u-v,u+v$ has $2$-adic valuation exactly one. Consequently the two dyadic signs modulo $D$ are distinguished by reduction modulo $4$, using the extra bit in $2D$.
+
+Run Euclid on $(B,A)$ until the first remainder $R<h$, tracking coefficients of $A$ starting at $0,1$. Discard the branch if the coefficient at the stop is nonpositive. Otherwise call it $k$ and the preceding coefficient $-k_-$. The only possible numerator is
+
+$$
+N=\frac{16zR+ek}{125}.
+$$
+
+Check integrality, the three windows, $93\mid L$ and the coprimalities of Section 1. On passing these checks, **the branch has a solution if and only if**
+
+$$
+\boxed{R+9k_-=jk\quad\text{for some }j\in\{1,\ldots,10\}.}
+$$
+
+**Why this step is forced.** In $31P=X^2-dk^2-3720z^3k+C^2$, both trailing terms are multiples of $2D$. Since $k$ is a unit modulo $D$, every solution has $N\equiv tk\pmod D$ on one branch. Conversely this congruence implies $2D\mid P$. Put $u=(tk-N)/D$. Reduction of $P$ at any common prime of $N,k$ shows $\gcd(N,k)=1$, so $\gcd(u,k)=1$. The transformed remainder satisfies
+
+$$
+Y=Ak-Bu=\frac{125N-ek}{16z},\qquad
+(7.5-174/31)z<Y<125z/16<h.
+$$
+
+Let $a\ge h>b\ge0$ be the consecutive remainders at the stop, with signed coefficients $c,d'$ of $A$. The vectors $(c,a),(d',b)$ form a basis of the lattice $w\equiv Av\pmod B$ in coordinates $(v,w)$, with $cd'\le0$ and determinant of absolute value $B$. A combination with $|w|<h$ using the first vector must use the second with opposite sign, giving $|v|\ge|d'|$. Thus $|d'|\le k$ is necessary. The determinant of $(k,Y)$ and $(d',b)$ is divisible by $B$ and has absolute value at most $2kh<B$. Hence the vectors agree up to sign by primitivity in the lattice, and $Y>0$ forces them to coincide.
+
+**Why one divisibility suffices.** At a surviving stop $Rk_-\equiv B\pmod k$ by the determinant and $R\equiv-Bu\pmod k$, hence $uk_-\equiv-1\pmod k$. Now
+
+$$
+P\equiv31\left(N^2+\frac{576}{25}z^4\right)
+\equiv\frac{31\cdot64z^4}{25}(Bu^2+9)\pmod k.
+$$
+
+All outside factors are units. Multiplication by $-k_-$ gives $k\mid P$ exactly when $k\mid R+9k_-$. Since $0<R/k<125/80$ and $0\le k_-<k$, this gives the ten possible integers above. Also $\gcd(2D,k)=1$. On the original box $|P|<50z^4<2Dk$, by checking the two extreme corners of $P/z^4$, which decreases in both $N/z^2$ and $k/z$. Thus $2Dk\mid P$ forces $P=0$, giving the original solution by [A2-G16](a2-special-denominators.md#a2-g16).
+
+### Reconstruction at quadratic precision by a reduced Gaussian basis
+
+A second test uses only roots modulo $w=24z^2/5$. Take the eight residues $t_0\bmod w$ satisfying
+
+$$
+(31t_0-30z)^2\equiv d\pmod{2w}.
+$$
+
+They correspond to the four signs at $2,5$ and two signs at $3$, since $d\equiv1\pmod3$. In the lattice $\Lambda=\{(x,y)\in\mathbb Z^2:y\equiv t_0 x\pmod w\}$ take a shortest nonzero vector $(a,c)$ and a shortest vector $(b,f)$ independent of it for the metric $z^2x^2+y^2$. Use a Gauss-reduced basis of $(1,t_0),(0,w)$. Set
+
+$$
+k=a^2+b^2,\qquad N=ac+bf,\qquad M=c^2+f^2.
+$$
+
+After the original window, integrality and coprimality checks, the only equality to test is
+
+$$
+\boxed{\frac{31M-60zN+(1+31z^2/4)k}{w}=25z.}
+$$
+
+The numerator is divisible by $w$ by the root congruence. For any basis $kM-N^2=w^2$, so multiplying the equality by $kw$ gives precisely $P=0$.
+
+For necessity, $P=0$ gives $k\mid N^2+w^2$ and $\gcd(k,w)=1$ (modulo $3$, $P\equiv N^2-k^2$). Since $2w$ divides both $3720z^3$ and $C^2$, $t_0=N/k\bmod w$ is among the eight roots. The Gaussian integers $N\pm iw$ are coprime away from $2$ by $\gcd(N,w)=1$. Thus there is an $a+ib$ of norm $k$ such that $(N+iw)(a+ib)/k=c+if$ is integral. Now $af-bc=w$ and $(a,c),(b,f)$ form a basis of $\Lambda$.
+
+For this basis let $G$ be the Gram matrix in the stated metric divided by $zw$. Then $\det G=1$ and, writing $x=k/z$ and $n=N/z^2$,
+
+$$
+\operatorname{tr}G=\frac5{24}\left(x+\frac{n^2+(24/5)^2}{x}\right)<\frac{25}{12}.
+$$
+
+Indeed set $n=1$ and bound the convex function by its endpoint values $613/300$ and $1334461/647280$ at $5,174/31$. Both eigenvalues lie strictly between $3/4$ and $4/3$. The two basis vectors therefore have normalized squared lengths below $4/3$. Every other nonzero vector apart from their negatives has normalized squared length above $3/2$ since its integer coordinate vector has squared length at least two. This forces the two directions selected by reduction. Signs and interchange of the columns preserve $k,N,M$.
+
+### Opposite sign branches cannot both contain a solution
+
+For each exponent there are **at most two solutions**. First sharpen the window to $5.39<k/z<5.49$. The decreasing polynomial $P/z^4$ at $(n,x)=(1,5.39)$ exceeds $0.19$. For $x\ge5.49$, $L\ge93z^3$ gives $n\ge(15.5x-27)/60\ge0.96825$, where $P/z^4$ is already below $-0.85$ at $x=5.49$.
+
+Suppose two solutions use opposite signs at both primes. Put $U=X_1k_2+X_2k_1$, $V=X_1k_2-X_2k_1$, $p=k_1k_2$, $q=k_1+k_2$. Then $D\mid U$ and the sharpened window gives $70<-U/D<75$. Subtraction gives
+
+$$
+UV=(k_2-k_1)(3720z^3p-C^2q).
+$$
+
+Both $k_i$ are $1\bmod4$ by the primitive sum of squares in [A2-G15](a2-special-denominators.md#a2-g15). Also $v_2(V)=1$ since $V=U-2X_2k_1$. The parenthesis has valuations $3E+3$ at $2$ and $1$ at $3$, since $k_i$ are units at both primes. Thus $4\mid U/D$ and necessarily $U=-72D=-1440z^3$. The same identity now gives $v_2(k_2-k_1)=3$ and $3\mid k_2-k_1$.
+
+A common prime of $k_1,k_2$ would divide $1440z^3$, so they are coprime. Modulo $k_1$, squaring $U$ gives $1440^2z^6\equiv-C^2k_2^2$. Since $1440z^3/C=300z/31$, and symmetrically modulo $k_2$, we obtain
+
+$$
+p\mid 961(k_1-k_2)^2+90000z^2.
+$$
+
+The quotient is divisible by $24^2=576$ since $24\mid k_1-k_2$ and $\gcd(p,6)=1$. Yet it lies strictly between $90000/5.49^2>2880$ and $(90000+961/100)/5.39^2<3456$, consecutive multiples of $576$. This rules out each opposite pair. Combined with uniqueness at the Euclidean stop it proves the bound.
+
+---
+
+### One shortest-vector obstruction per sign branch
+
+The extra choice at $3$ can be removed. Put $m=w/3=8z^2/5$. For each of the **four** residues $t_0\bmod m$ with $(31t_0-30z)^2\equiv d\pmod{2m}$, use the lattice and squared length
+
+$$
+\Lambda_0=\{(x,y)\in\mathbb Z^2:y\equiv t_0x\pmod m\},\qquad
+\Phi(x,y)=\frac{x^2}{K}+\frac{K}{w^2}(y-\theta x)^2,\quad
+K=\frac{136}{25}z,\quad \theta=\frac9{50}z.
+$$
+
+Take a shortest nonzero vector $u$ and a shortest independent vector $v$ in this metric. Negate $v$ if necessary to make their inner product nonnegative. The following rule is necessary for a first solution. All interval endpoints are exact.
+
+| $9\Phi(u)$ | Columns of the only possible Gaussian basis $Q$ up to signs and order |
+|---|---|
+| $(0.988,1.012)$ | $3u,\ v$ |
+| $(1.976,2.024)$ | $u+v,\ 2u-v$ |
+| All other values | Branch excluded |
+
+For either surviving row, read $k,N,M$ from $QQ^{\mathsf T}=\left(\begin{smallmatrix}k&N\\N&M\end{smallmatrix}\right)$. The original windows and coprimalities together with $31M-60zN+(1+31z^2/4)k=120z^3$ are sufficient by $\lvert\det Q\rvert=3m=w$.
+
+**Proof.** A genuine solution gives the basis $Q$ constructed above, spanning an index-three sublattice of $\Lambda_0$. Its Gram matrix $G$ in $\Phi$ has determinant one. Writing $x=k/z$, $n=N/z^2$,
+
+$$
+\operatorname{tr}G-2
+=\frac{(x-5.44)^2}{5.44x}
+ +\frac{5.44}{x}\frac{(n-0.18x)^2}{4.8^2}
+<\frac1{8000}.
+$$
+
+The expression is convex in each variable separately. The four corner values on $[5.39,5.49]\times[0.96,1]$ are below $1/8000$. Thus the eigenvalues of $G$ lie in $(0.988,1.012)$, since $2+1/8000<1.012+1/1.012$ and $1/1.012>0.988$.
+
+In coordinates of $Q$, the larger lattice is $\mathbb Z^2+\mathbb Z e/3$ for a nonzero class $e\bmod3$. After signed permutation there are just two cases.
+
+* For $e=(1,0)$, the shortest direction is $(1,0)/3$. The shortest independent direction is $(0,1)$, as any alternative has ordinary squared length at least $10/9$ and $0.988\cdot10/9>1.012$.
+* For $e=(1,1)$, the shortest direction is $(1,1)/3$. The next independent vectors have ordinary squared length $5/9$, represented by $(2,-1)/3$ and $(-1,2)/3$ up to sign. All further choices have squared length at least $8/9$. These gaps persist under $G$. With the shortest vector oriented as above, each displayed representative has positive inner product with it, since $1-0.012\sqrt{10}>0$. Addition and subtraction as in the table recover the two axes.
+
+Thus both intervals and both reconstruction rules hold for every $E\ge3$. For an exact check, Gauss reduction can use the ordinary squared norm of $(6000zx,136(50y-9zx))$ divided by $136\cdot62500w^2/z$. On $3\le E\le2000$ without a prime sieve, $7806$ of $7992$ branches miss both intervals, $69$ fall in the first and $117$ in the second. Only the first case at $E=877$, $r\equiv1\bmod4$, $r\equiv3\bmod5$ survives the sharpened $k$ and original $N$ windows. It has $k\equiv8101$, $N\equiv4923\pmod{10000}$ and $L\equiv60\pmod{93}$, excluding it.
+
+---
+
+<a id="first-pair-certificate"></a>
+### Finite first-pair certificate through $E=225000$
+
+For $200010\le E\le220000$, the [first-pair verifier](../checks/ray24/first_pair.py) excludes $11203$ exponents by independently checking a prime $p\le300000$, $p\equiv3\bmod4$, with $v_p(S_E)=1$. The other $8788$ exponents give $35152$ sign tests. Only $24$ reconstructed pairs meet the original two inequalities for $k,N$. None passes all the coprimality, $93\mid L$ and third-block window checks. For $220001\le E\le225000$ there are $2818$ norm obstructions and $2182$ remaining exponents. Of the $8728$ sign tests, seven enter the two-variable box and none survives the other checks. Together with A2-F13 and the supplementary check through $200009$, this closes the interval $3\le E\le225000$.
+
+For reproducibility the implementation uses a smaller modulus for the Euclidean step. Write $3t=zA'+e'$ with $0\le e'<z$. The same integer $u=(tk-N)/D$ satisfies
+
+$$
+Y'=A'k-60z^2u=(3N-e'k)/z,\qquad |Y'|<3z.
+$$
+
+Use the first remainder below $3z$ for $(60z^2,A')$ and choose the sign giving positive denominator. The same determinant proof works with $2(6z)(3z)<60z^2$. Recover $N=(zY'+e'k)/3$. For primitive candidates, the final test uses $k_-=-u^{-1}\bmod k$ from the original stopping test. The full run used PARI half-GCD through the optional cypari2 package to accelerate Euclidean division. The verifier checks both basis congruences, the determinant and the coefficient signs, so correctness uses only integer equalities and inequalities.
+
+For the root lift take $s^2\equiv-31\pmod{2D}$ and $r=s+(z^2/8)c$ with $c\equiv-2639s/31\pmod{160z}$. Expansion gives $r^2\equiv d\pmod{2D}$ for $E\ge9$. Each tested exponent is checked for this equality and for all four sign residues. For $E\ge225001$ it remains to exclude the Euclidean equality or, equivalently, the reduced-basis trace on every admissible branch.
+
 ---
 
 ## 2. Effective Subdomains, Low-Genus Curves, and Elementary Determinant Degeneration
@@ -107,7 +271,7 @@ Verification script: [contact_subspace.py](../checks/ray24/contact_subspace.py) 
 Write $z = 10^E$ ($E \ge 3$), $C_z = 62 - (2639/4) z^2$, $T = C_z k - 3720 z^3$, and $q = \gcd(X, T) > 0$. Across all $r = 24$ integer candidates:
 
 1. **Effective closure of the large-GCD subdomain.** Combining the [A2-G22](#a2-g22) height identity with [Calegari–Dimitrov–Tang Theorem 1.1](https://arxiv.org/abs/2510.04156) yields computable constants $C, \varepsilon > 0$ such that every sufficiently large $E$ satisfies $E \le C(1 + h(\rho))$ and $q < z^{1 - \varepsilon}$, effectively closing every unbounded family with $q \ge z^{1 - \varepsilon}$. (Conversely, pigeonhole counting of $`\mathcal{O}_K`$-integers of size $O(z)$ yields $\asymp z$ small-GCD pseudo-points per $E$, blocking linear-form methods alone at small $q$.)
-2. **Uniform single-exponent multiplicity bound.** At any fixed $E$, difference vectors on each of the $8$ homogeneous congruence lattices modulo $z^4 / 25$ satisfy $\lambda_1 \gg z^2$, capping total solutions per exponent at $O(1)$.
+2. **Uniform single-exponent multiplicity bound.** At most two pairs survive at any fixed $E$ by the [opposite-sign argument](#opposite-sign-branches-cannot-both-contain-a-solution). The following difference estimate also bounds the minimum of each congruence lattice.
 3. **Siegel-free cubic subspace descent and effective closure of explicit relations.** On the $19$-dimensional cubic quotient space $V$ of [A2-G19](a2-special-denominators.md#a2-g19), the generic contact filtration and double-branch polygon force $`R_{\infty} \ge R_p`$ on every possible annihilating subspace, terminating Subspace descent in at most $5$ proper steps without invoking Siegel's theorem; furthermore, any explicitly given $F_6$ cubic or $F_7$ conic relation admits an effective exponent upper bound.
 
 ---
@@ -187,6 +351,62 @@ with $h_i$ homogeneous of degree $i$. Putting $x = k/z$ and $y = z^{-2}$ produce
 
 ---
 
+### Conditional Absolute Bound from the Announced Effective Subspace Statement
+
+Alpöge's December 2026 [statement archive](https://alpo.ge/statements_only.tar.gz) gives a number-field, nonarchimedean formulation in `EffectiveSubspace.lean`. Its theorem has an unfilled `sorry`. The calculation below assumes that statement in the usual normalization of number-field heights.
+
+Let $`K = \mathbb{Q}(\sqrt{-31})`$ and let $\mathbf{x}$ be the vector of the $19$ infinity-basis cubic monomials at $\mathbf{v}=(X,k,z^2k,z^3)$. Both $k^3$ and $z^9$ occur, so $\mathbf{x}$ is primitive and $`M = \lVert \mathbf{x} \rVert_{\infty}`$ satisfies $z^9 \le M \le 139^3 z^9$. Its absolute logarithmic height is $\log M$. Use the coordinate forms at infinity and the two adapted cubic bases, formed with $s=\pm\sqrt{-31}$, as the list of $R=57$ forms. At each of the four places over $2,5$, select the sign that matches $X/k$ in that completion. Write $h_L$ for the maximum absolute height of the coefficient vectors augmented by $1$.
+
+The infinity product before normalization is at most $139^{57}z^{128}$ over the ordinary real absolute value. At each place over $p=2,5$, the adapted basis has weight sum $129$ and total exponent $15$ of $u'$. The valuation offsets for $u'$ are $7$ and $2$, respectively. All finite norms of $\mathbf{x}$ equal $1$, and the complex place of $K$ has weight $2$. Thus the product of normalized forms in `EffectiveSubspace.lean` is bounded above by
+
+$$
+(139^{57}2^{105}5^{30})^2 z^{-2} M^{-38} \le M^{-38-1/5}
+$$
+
+for $E\ge2000$, using $M\le139^3z^9$. This is the hypothesis with dimension $19$, field degree $2$ and parameter $n=9$. The large-height condition holds whenever
+
+$$
+9E\log 10 > 2^{1232^{127}3^7 10^6 5^7}\bigl(1+h_L+\log 31+2\log 10\bigr).
+$$
+
+Above both thresholds, the announced statement supplies a hyperplane over $K$ with coefficient height at most $H_1=4^{19}\cdot20^2(1+h_L)$. Divide its coefficient vector by a nonzero entry and average with its conjugate. Since $\mathbf{x}$ is rational, this gives a rational relation with the chosen entry still $1$. The other entries have logarithmic height at most $2H_1+\log 4$, so clearing denominators gives an integer coefficient vector of sup norm at most $\exp(18(2H_1+\log 4))$. Its relation is a nonzero cubic class because the $19$ monomials form a basis of the cubic quotient.
+
+The coefficient bound gives a finite, computable list of cubic sections. Applying the explicit-cubic theorem above to that list gives a computable absolute upper bound on $E$ conditional on the announced subspace statement alone. Even if the large-height threshold could be removed, the fibre itself supplies the cubic $v_1^2v_2-z^2v_1^3=0$ of coefficient height $2E\log 10$. For every $E\le 2.3\cdot10^{13}$ this height is below $400\cdot4^{19}\le H_1$. Thus in this range the stated hyperplane conclusion already holds for every point of the fibre, independently of the numerator window.
+
+### A numerical bound uniform over all exceptional cubics
+
+Assume also the $S$-integral point inequality in the announced `EffectiveMordellSharp.lean` (the conjunct named `Arithmetic.IntegralPoints.AllDegrees.Siegel`). Write $B=2^{1232^{127}3^7 10^6 5^7}$. Every candidate satisfies
+
+$$
+E<6B<2^{2^{1352}}.
+$$
+
+This excludes the entire tail above the height threshold without enumerating any exceptional cubics. The interval starting at $E=225001$ is still too large to search.
+
+**Why one integral-point estimate covers every horizontal curve.** On the original surface, with $C=744z^2/5$, one has
+
+$$
+(X/k)^2+(C/k-25z/2)^2=816z^2-31.
+$$
+
+Take the smooth projective normalization of a geometrically integral curve over $\mathbb Q$ through a candidate, with $z$ nonconstant. No real point lies above $z=0$. At a real place there, poles in a sum of two squares cannot cancel, so both terms on the left would be regular and their squared residues would sum to $-31$. Complex conjugation therefore pairs the zeros of $z$, and $z$ also has at least one pole. The function $u=z+1/z$ has poles at all of them. Any birational plane model retaining $u$ as a coordinate has at least three geometric places at infinity, even in genus zero. At a candidate $u\in\mathbb Z[1/10]$ and $h(u)=\log(z^2+1)>2E\log 10$.
+
+**A plane model with controlled coefficients.** Let $G$ be any nonzero class in the integral 19-monomial cubic basis, with coefficient sup norm $M$. In a generic fibre over $u$ there are at most twelve geometric points on its section. There are two choices of $z$, and a conic cut by a cubic gives at most six points for each. Choose $1\le j\le200$ so that $v=z+jk+j^2X$ separates these points. Each distinct pair rules out at most two values of $j$, and $2\binom{12}{2}<200$. In characteristic zero this gives a birational plane image for each horizontal component and distinguishes their generic points. Both plane coordinates are $S$-integral for $S=\{2,5\}$.
+
+Substitute $X=(v-z-jk)/j^2$ into $100(X^2-D(z,k))$ and $G(X,k,z^2k,z^3)$, where $D(z,k)=d k^2+3720z^3k-C^2$. Clear denominators with $j^4,j^6$, respectively. The resulting polynomials have total degrees at most $4,9$, degrees in $k$ at most $2,3$, and coefficient $\ell^1$ norms at most $10^{18},10^{18}M$. Their resultant in $k$ is a nonzero $R(z,v)$ since the generic conic is integral and $G$ is a nonzero class. The Sylvester determinant gives $\deg R\le30$ and $\|R\|_1\le5!\,10^{90}M^2$. Taking the resultant of $R$ and $z^2-uz+1$ in $z$ gives a nonzero $T(u,v)$ with $\deg T\le90$ and $\|T\|_1\le32!\,3^{30}\|R\|_1^2<10^{245}M^4$.
+
+Each primitive irreducible plane image equation $H$ divides $T$ over $\mathbb Z$. Its coefficients satisfy $\|H\|_\infty<10^{4000}M^4$. Indeed, substituting $(u,v)=(t,t^{91})$ preserves its individual coefficients. The resulting polynomial divides $T(t,t^{91})$, of degree at most $8190$. The univariate factor bound from Mahler measure gives $\|H\|_\infty\le2^{8190}\|T\|_1$.
+
+**Exceptional points and the exponent.** A vertical component through a candidate is its whole smooth conic at that $z$, so $v$ varies on it and its plane equation depends only on $u$. The rational-root theorem gives $h(u)\le\log\|H\|_\infty$. For a horizontal $\mathbb Q$-irreducible image that splits geometrically, a rational point belongs to conjugate components and is singular. Its $u$ is a root of the nonzero $\mathrm{Res}_v(H,\partial_v H)$, of coefficient norm at most $180!(90\cdot91^2\|H\|_\infty)^{180}$. This bounds $h(u)$ by the logarithm of the same quantity. For all other images the three places above give $2g+n>2$, so the announced Siegel inequality over $\mathbb Q$ gives directly
+
+$$
+h(u)\le 90^{2^{420}}\bigl(\log\|H\|_\infty+\log 10+1\bigr).
+$$
+
+For the subspace forms above, $h_L<100$. Multiplication by $100\cdot248^3$ clears all coefficient denominators: the adapted linear form has coefficients $1,-s,-a_0/(2s),-b_0/(2s)$, and reducing the single omitted cubic monomial introduces only $31,a_0,b_0,c_0$. At either embedding the sum of absolute values before cubing is below $402$, and reduction multiplies the norm by at most $30000$. These bounds give $\log M\le18(2H_1+\log 4)<10^{18}$ for the rational cubic produced above. Thus $\log\|H\|_\infty<10^{19}$. In each of the three cases $h(u)<2^{2^{424}}$. If $E\ge6B$, then $9E\log 10>B(1+h_L+\log31+2\log10)$, so the subspace statement supplies precisely such a cubic, whereas $h(u)>2E\log10>2^{2^{424}}$. This proves the asserted bound.
+
+---
+
 ### Effective Closure of Algebraic Curves of Any Degree and Genus $\le 1$
 
 **Theorem (Effective low-genus curve closure).** Let $C \subset \mathcal{S}$ be any $\mathbb{Q}$-irreducible algebraic curve of arbitrary degree ($C \not\subset \lbrace v_1 v_2 v_3 = 0 \rbrace$) whose smooth projective normalization $\widetilde{C}$ has geometric genus $g(\widetilde{C}) \le 1$. Then all $r = 24$ solutions on $C$ can be found algorithmically, with a computable bound on $E$.
@@ -225,7 +445,198 @@ The identity $\det(A_d) = \pm c_0^{\binom{d}{3}}$ follows from unitriangular sub
 
 ---
 
-## 3. Cayley Four-Nodal Cubic Surface, Blowups of $\mathbb{P}^2$, and Effective Vojta Reduction
+<a id="joint-count"></a>
+## 3. Two marked lines and the first pair
+
+Write
+$$
+x=X/k,\qquad y=z/k,\qquad
+p(Y)=65975+372000Y-2214144Y^2,\qquad
+J_0=k^2p(y)/25.
+$$
+Here $J_0$ is an integer since $5\mid z$. The key identity and bounds are
+$$
+X^2+31k^2=(z/2)^2 J_0,\qquad
+50000z^2<J_0<100000z^2. \tag{1}
+$$
+The identity is equivalent to $P=0$. The bounds follow by evaluating the increasing quadratic in $k$ at $5z$ and $6z$. Both pairs of projective coordinates are primitive. Indeed, $\gcd(z,k)=1$ and a prime dividing $X,k$ would divide $N$ since $31\nmid k$, contrary to $\gcd(N,k)=1$. In particular $k$ is a unit modulo $(z/2)^2J_0$, and $J_0$ is prime to $10$ by its formula.
+
+### An exact joint count
+
+On $\mathbb P^1\times\mathbb P^1$ mark $\infty$ and the roots of $x^2+31$ on the first line, and $0,\infty$ and the roots of $p$ on the second. Their pullbacks form a reduced geometric normal crossings divisor $D$. Its log canonical bundle is $\mathcal O(1,2)$. Use $A=\mathcal O(1,1)$ and the ordinary product heights. With $S=\{2,5,\infty\}$ and the indicated homogeneous equations on the product model, the product $R$ of the counted primes is exactly
+$$
+R=\operatorname{rad}(k J_0).
+$$
+Indeed, the two infinities meet the same primes of $k$, and the two quadratic marks meet the same primes of $J_0$ outside $S$ by (1). The zero mark contributes none. This simultaneous count is the saving in the marked-line argument of [OpenAI, *Vojta's conjecture and strong Bombieri–Lang*, §§2.6, 6, 8](https://raw.githubusercontent.com/openai/math/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf). The two quadratic markings are defined as divisors over $\mathbb Q$. We use Theorem A on the product directly, so no splitting field or genericity assumption on a particular pair is needed.
+
+For every $E\ge6$, even the upper bound $R\le kJ_0$ gives
+$$
+\boxed{R^6 (|X|k)<(|X|k^2)^6.} \tag{2}
+$$
+It suffices that $J_0^6 < (|X|k)^5$, which follows from $100000^6 < 595^5 z^3$. Thus $h_{K+D}-N^{(1)}_S=\log(|X|k^2/R)\ge\log z+\log(595/100000)$. In particular (2) violates the inequality with $\varepsilon=1/6$ and additive constant zero. This works for a single pair on any sign branch. [JointCount.lean](../checks/ray24/JointCount.lean) checks the integer identity, bounds, prime divisibility equivalence outside $S$ and (2) with Lean 4.36.0 and Mathlib. Primitivity, the translation to heights and the geometric arguments are given here.
+
+### A lower bound for small relations
+
+The following test is unconditional. For an integral polynomial $F(x,y)=\sum c_{ij}x^iy^j$ put $W(F)=\sum |c_{ij}|6^i$. If a nonzero $F$ vanishes at a solution and $\deg_y F\le3$, then
+$$
+\boxed{10000 W(F)^2\ge z.} \tag{3}
+$$
+This allows arbitrary degree in $x$. For $\deg_x F\le1$ the bound $4W(F)^2\ge z$ holds with arbitrary degree in $y$.
+
+To prove (3), divide out all factors $x^2+31$. This preserves vanishing and cannot increase the weight since $W((x^2+31)G)\ge(36-31)W(G)$. Reduce the remaining polynomial modulo $x^2+31$ to $U(y)+xV(y)\ne0$. For $s=\sqrt{-31}$ the sum of the absolute values of the coefficients of $U+sV$ is at most the original $W=W(F)$. By (1), $U(y)+xV(y)$ vanishes modulo $(z/2)^2J_0$, with all fractions interpreted using $k^{-1}$.
+
+Suppose $10000 W^2<z$. If the first nonzero coefficient pair $(u_j,v_j)$ of $U,V$ has index $j=0$ or $1$, cancel $y^j$ in the congruence. The remaining constant term $u_j+xv_j$ vanishes modulo $z/4$, since $z/4$ divides both $z$ and $(z/2)^2/z$ for $j=1$. Hence $z/4$ divides $u_j^2+31v_j^2$, a positive integer at most $W^2$. For a polynomial linear or constant in $x$ we can first remove all powers of $y$ from $F$ itself, proving the stronger assertion.
+
+Thus $U=y^2U_1,V=y^2V_1$ with $U_1,V_1$ of degree at most one. As $y$ is a unit modulo $J_0$, the integer $J_0$ divides $\mathrm{Res}(p,U_1^2+31 V_1^2)$ by the resultant identity. This resultant is nonzero. The two roots of $p$ are real irrational numbers in $(-1,1)$ (the discriminant has square class $51$), and a common root would annihilate both rational linear polynomials. The product formula for the resultant gives
+$$
+50000 z^2<J_0\le 2214144^2 W^4 < 50000 z^2,
+$$
+a contradiction. For example, beyond $E=225000$ every such relation of $y$-degree at most three must have $W>10^{112498}$.
+
+### Which fixed curves still require a height theorem?
+
+Let $F$ be a specified irreducible equation in these coordinates, of bidegree $(a,b)=(\deg_x F,\deg_y F)$. There is an unconditional algorithm on this curve unless
+$$
+a\ge4,\qquad a\text{ even},\qquad b=2a. \tag{4}
+$$
+The word “specified” matters. The algorithm's bound can depend on the coefficients. First handle singular points and intersections of distinct geometric components directly. A rational point on a geometrically reducible $\mathbb Q$-irreducible curve belongs to such an intersection. Work henceforth on the smooth geometrically integral projective normalization. Constant coordinates bound $z$ by the given windows or the denominator of $y$. Ignore components on the marks.
+
+Define rational functions
+$$
+T=100(x^2+31)/p(y),\qquad W_0=T/y^2.
+$$
+At a candidate we have the coprime integer pair $(T,W_0)=(z^2,k^2)$ with $25<W_0/T<36$. A constant $T$ or $W_0$ bounds $z$ immediately. Consider the morphism to the plane extending $[T:W_0:1]$. If its image contains any of
+$$
+[0:0:1],\quad [0:1:0],\quad [1:0:0],\quad
+[1:r:0]\quad (r=1/\rho^2,\ p(\rho)=0),
+\tag{5}
+$$
+the candidates are effectively bounded.
+
+Indeed, none of the indicated points at infinity has slope in $[25,36]$, since the negative root of $p$ lies in $(-1/6,0)$ and the positive one exceeds $1/5$. For a closed point in (5) on the image, take by Riemann–Roch a nonconstant rational function over $\mathbb Q$ with poles only over that closed point. The normalization maps finitely to the image. On any affine open of the image missing that point the function therefore satisfies a computable monic polynomial over the coordinate ring. For a point at infinity take the entire finite chart to bound denominators at all finite primes. For the origin use the two principal opens in that chart inverting $T$ or $W_0$, one of which has integral coordinates at each prime by coprimality. At infinity take the chart $[1:W_0/T:1/T]$, inverting also the polynomial in $W_0/T$ cutting out the forbidden slopes when necessary. All coordinates used there are bounded on the candidate window. Monic root bounds now give a fixed denominator and an absolute bound for the function. Enumerate those rational values and their finite fibres.
+
+If the image avoids (5), the poles of $T,W_0$ coincide with identical orders, and their zeros are disjoint. The zeros of $y$ are exactly those of $T$, with half the orders. At each of them $x^2=-31$. Hence every closed point in that fibre has even degree over $\mathbb Q$, so $a=\deg(y)$ is even. The poles of $y$ are the zeros of $W_0$ with half their orders. At these points $x$ has the same pole order as $y$ by $100(x^2+31)=T p(y)$. At the poles of $T$, the value of $y$ is finite, nonzero and not a root of $p$, so $x$ has half the pole order of $T$. There are no other poles of $x$. Consequently
+$$
+b=\deg(x)=\deg(y)+\tfrac12\deg(T)=2a.
+$$
+
+For $a=2$ put $u=1/y=k/z$, an $S$-integer. Clearing powers of $u$ gives a quadratic in $x$ over $\mathbb Q[u]$. Completing the square and removing square factors yields $v^2=f(u)$ for a squarefree integral polynomial, after a constant rescaling. The finitely many exceptional fibres in this conversion are checked separately. The rational $v$ is an $S$-integer since its square is one. For $\deg f\ge3$ use [Bérczes–Evertse–Győry, Theorem 2.2](https://arxiv.org/pdf/1301.7168). In lower degree the normalization has genus zero, and $T$ has at least two geometric zeros and a pole, so the three-puncture unit argument of Section 2 applies. This proves (4).
+
+### Shape of the remaining equations
+
+There is an additional restriction on every curve avoiding (5). Write $a=2m$, $b=4m$, $d_x=x^2+31$, $j(y)=y^2p(y)$. Up to a nonzero rational scalar its equation has the form
+$$
+F=\sum_{i=0}^{m} d_x^i j(y)^{m-i}\big(A_i(y)+x B_i(y)\big),
+\quad \deg A_i\le2i,\quad \deg B_i\le2i-1,\quad B_m=0,\quad A_0\in\mathbb Q^\times. \tag{6}
+$$
+In particular the first remaining bidegree $(4,8)$ requires only
+$$
+C_4(k,z)+X C_1(k,z)+C_2(k,z)+C_0=0,\qquad C_0\ne0,
+$$
+where the $C_i$ are homogeneous of degree $i$. Indeed $d_x/j=k^2/100$, and one clears constant denominators. This space has $11$ coefficients before scaling, compared with $45$ for unrestricted bidegree $(4,8)$.
+
+**Proof.** At a pole of $y$, the ratio $x/y$ is finite. At every other point of the normalization where $x$ has a pole, $y$ is finite. To compute the total degree, the pole divisor of a generic affine linear form in $x,y$ therefore equals the pole divisor of $x$. The plane model is birational, so its total degree is $4m$.
+
+For each root $\alpha$ of $j$ let $e$ be its multiplicity, either two at zero or one at a root of $p$. On the fibre over $\alpha$, $W_0$ is finite and nonzero. Since $100d_x=W_0j$, the $2m$ roots of $F$ in $x$ near $y=\alpha$, counted with ramification, specialize to $s$ and $-s$ with $s^2=-31$. Exactly $m$ go to each sign by complex conjugation. None goes to infinity. Each root specializing to $s$ differs from $s$ by a quantity of order at least $e$ in $y-\alpha$, and likewise at $-s$. By multiplying these linear factors over Puiseux series, the coefficient of $(x\mp s)^i$ in the expansion at either sign is divisible by $(y-\alpha)^{e(m-i)}$ for $0\le i<m$.
+
+Now expand $F$ uniquely in powers of $d_x$ with coefficients linear in $x$. At either sign, $d_x$ is a local parameter. Starting at $i=0$ and proceeding upwards, the lower powers already have coefficients divisible by higher powers of $y-\alpha$. The two signs therefore give the asserted divisibility for both entries of the $i$th linear coefficient. Multiplication over $\alpha$ supplies $j^{m-i}$. Total degree gives the stated degree bounds since replacing $x^2$ by $d_x-31$ does not raise degree. The $x$-degree gives $B_m=0$, and $A_0=0$ would make $F$ divisible by $d_x$. This proves (6). The [SageMath check](../checks/ray24/joint_count.py) independently imposes the two-sign derivative conditions on all monomials of total degree at most $4m$ and $x$-degree at most $2m$. For $m=1,2,3,4$ the kernels have dimensions $4,11,22,37$, respectively, and equal the spans in (6).
+
+When $m=2$, the case $C_1=0$ can also be handled unconditionally. Divide by $z^4$ and set $u=k/z$, $v=1/z^2$. This gives
+$$
+C_0v^2+C_2(u,1)v+C_4(u,1)=0.
+$$
+The discriminant has degree at most four. After factoring and normalization one is exactly in the genus-zero or genus-one cases of Steps 3–4 of the explicit cubic argument in Section 2, including the two-puncture case. Thus the first remaining shape needs a nonzero linear coefficient of $X$.
+
+<a id="quartic-sieve"></a>
+### Uniform exclusion of small quartic relations
+
+**Theorem.** Suppose a first pair on any sign branch satisfies
+$$
+ C_4(k,z)+C_2(k,z)+X C_1(k,z)+C_0=0,\qquad
+ C_4(1,0)\ne0,\quad C_1\ne0,\quad C_0\ne0. \tag{7}
+$$
+Clear denominators and take the primitive integral coefficient vector $c$ with positive first entry, in the order
+$$
+(k^4,k^3z,k^2z^2,kz^3,z^4,\ k^2,kz,z^2,\ Xk,Xz,\ 1).
+$$
+Then **both** $\|c\|_\infty\ge7$ and $\|c\|_1\ge33$. The result applies to all $E\ge3$ and does not require irreducibility or a second solution. In (6) with $m=2$, $C_4(1,0)\ne0$ follows from $A_2(0)\ne0$, since otherwise $y$ divides $F$.
+
+**Real and decimal tests.** Section 1 handles $E<9$. Otherwise put $u=k/z$, so $5.39<u<5.49$. In either proposed coefficient range, division by $z^4$ gives
+$$
+ |C_4(u,1)|\le32\left(139\cdot7/z+43/z^2+1/z^4\right)<10^{-4}.
+$$
+Use interval Horner evaluation on twenty subintervals of width $1/200$, retaining intervals that meet $[-10^{-4},10^{-4}]$. The verifier scales the endpoints after step $i$ by $1000^i$. The two nonzero lower terms require at least two units of the remaining coefficient budget.
+
+At $M=256$ and $625$, $z\equiv0$ and $(z/2)^2\equiv0$. Since $k$ is a unit, the contact identity gives $s=X/k$ with $s^2=-31$ modulo $M$. Write $w=k^2$. Each modulus must admit a unit square $w$ and one of the roots $s$ with
+$$
+ c_0 w^2+(c_5+c_8s)w+c_{10}\equiv0\pmod M
+$$
+using zero-based indices. The two root choices can be independent. This test retains every sign branch.
+
+**One exponent across all other primes.** For $p\nmid10$ set $t=100^E$, $h=X/z$ and use $u=k/z$ in $\mathbb F_p$. Equations (1) and (7) imply
+$$
+\begin{aligned}
+ h^2 &= (t/100)(65975u^2+372000u-2214144)-31u^2=:q_t(u),\\
+ 0 &=t^2 C_4(u,1)+t(C_2(u,1)+h C_1(u,1))+C_0.
+\end{aligned}
+$$
+If $p\equiv3\pmod4$, skip $u=0$ by Section 1. At $31$, require also $h=10^E u$ since $X=31N-30zk$. The order of $10$ here equals that of $100$. For the larger primes the second equation divided by $t$ reads $A+hB=0$. Test $A^2=q_t B^2$ and if $B=0$ also test that $q_t$ is a square, including zero.
+
+Start with the unique class modulo one. At each period $m$ in the table, lift every surviving class modulo the preceding period to **all** its classes modulo $m$. Retain a lift only if each new prime has a local point for that same exponent class. The [C++ verifier](../checks/ray24/quartic_sieve.cpp) checks primality and $100^m\equiv1$ for every prime added at that stage. Thus if a solution exists its class survives by induction. The two runs overlap and their counts are separate. From period one onwards the entries count pairs of a coefficient vector and an exponent class.
+
+| Test or period | $\|c\|_\infty\le6$ | $\|c\|_1\le32$ |
+|---|---:|---:|
+| Leading quartics after real test | 185 | 4320 |
+| Full coefficient vectors | 819393120 | 800361336 |
+| Both decimal tests | 47210150 | 47762974 |
+| 1 | 25723398 | 26495040 |
+| 3 | 19800566 | 20551796 |
+| 30 | 8168839 | 8543132 |
+| 180 | 7312502 | 7732881 |
+| 1260 | 37384 | 44299 |
+| 2520 | 13501 | 18164 |
+| 27720 | 109 | 110 |
+| 360360 | 0 | 0 |
+
+The final row proves the theorem. [JointCount.lean](../checks/ray24/JointCount.lean) checks the rescaling identities. The enumeration uses C++17 integer arithmetic. From the repository root run
+
+```sh
+g++ -std=c++17 -O3 -fopenmp checks/ray24/quartic_sieve.cpp -o /tmp/ray24-quartic
+OMP_NUM_THREADS=12 /tmp/ray24-quartic
+```
+
+### A restriction independent of coefficient size
+
+For a specified curve (6) put $a=2m$ and $G(U)=U^a A_m(1/U)$. Unless $G$ is a scalar times a power of a single irreducible polynomial over $\mathbb Q$, the curve is effectively solvable. For (7), $G$ is proportional to $C_4(U,1)$. Thus the quartic cases left by this test have an irreducible quartic, a squared irreducible quadratic or a fourth power of a linear polynomial.
+
+To see this, stay on the normalization after the tests in (5). The poles of $T$ must form one closed point over $\mathbb Q$ for an unresolved curve. Indeed, given two different closed poles, use Riemann–Roch to construct two nonconstant rational functions $f,g$ over $\mathbb Q$, each with poles only at its respective point. They are integral over $\mathbb Q[T]$ since $T$ is a finite morphism and both functions are regular over the finite chart. At an integral value of $T$ this bounds their denominators by fixed integers. The image in $\mathbb P^1\times\mathbb P^1$ avoids $(\infty,\infty)$. Hence its affine equation has a nonzero coefficient of the monomial of simultaneous maximal degrees. Comparing this term with all other terms bounds $\min(|f|,|g|)$ effectively. Enumerating the finitely many possibilities for the bounded coordinate and its finite fibres suffices.
+
+The poles of $T$ are precisely the points with $x=\infty$ and $y$ finite. Their $y$-coordinates are exactly the roots of $A_m$, by bihomogenizing (6) and using surjectivity of normalization. The sum of the pole orders of $x$ at these points is $\deg(T)/2=a$. On the product model it equals the sum of intersection multiplicities with $x=\infty$ at finite $y$, which is $\deg A_m$ since the leading coefficient in $x$ is $A_m(y)$. Also $A_m(0)\ne0$ by irreducibility. Therefore the roots of $G$ are precisely the reciprocals of these finite values of $y$. A single closed pole gives only one Galois orbit.
+
+**An additional square test.** When $G$ is irreducible, write $\lambda$ for a root and $K=\mathbb Q(\lambda)$. The single pole $P$ of $T$ then has residue field $K$, since all the above intersection multiplicities are one. At $P$, $x$ has a simple pole and $T$ has a double pole. In the function field of the normalization,
+$$
+ T/x^2=100(1+31/x^2)/p(y),\qquad
+ (T/x^2)(P)=100/p(1/\lambda).
+$$
+If $T$ is not a square in that function field but $p(1/\lambda)$ is a square in $K$, the curve is effectively solvable. Indeed the normalization in the field obtained by adjoining $Z^2=T$ has two different closed points above $P$. The local equation for $Z/x$ has two distinct simple residue roots. Every candidate lifts rationally with $Z=z$, so the preceding two-pole argument applies on this cover. A nontrivial extension of the constant field would itself preclude rational points. In the reverse mismatch, a square $T$ and a nonsquare residue are impossible by specialization. This leaves the cases where the two square tests agree.
+
+### Consequence of the December 2026 preprint
+
+Assume Theorem A of the [December 11 manuscript](https://raw.githubusercontent.com/openai/math/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf). Use $K=\mathbb Q$, degree bound one and the product data in (2). The theorem explicitly permits prescribing the constant in positive dimension. Taking it to be zero computes a proper closed set containing every candidate for $E\ge6$. Enumerate its isolated points and apply the preceding curve tests. On each remaining normalization let $D_T$ be the reduced zero and pole divisor of $T$. It has at least three geometric points. The bundle $L=K_C+D_T$ has positive degree. Enlarge $S$ effectively to extend the morphism $T$ and its marked fibres. Then $N_S^{(1)}(D_T)=0$ on candidates since $T=10^{2E}$.
+
+Apply **the same Theorem A** on the curve with $A=L$, identical height presentations on both sides, $\varepsilon=1$ and prescribed constant $-1$. The height presentations can be obtained by writing $L$ as the difference of consecutive sufficiently high powers. Off the resulting finite set one would have $h_L\le h_L-1$. Thus the algorithm produces only finitely many rational points to check, with no separate effective Mordell hypothesis. Recover $z$ from $T$, then $k=z/y$ and $N=(kx+30zk)/31$, and check Section 1.
+
+This proves conditional computability of the complete list. It gives no numerical degree or coefficient bound for the first exceptional set. In §§2–7 the manuscript searches for proofs and uses auxiliary congruences to handle a single target. The adelic tensor comparison in §5 controls the increase from adjoining that target, and §§6–7 use simultaneous contacts and a nonvanishing test. The explicit thresholds of Lemma 5.4 concern this intermediate obstruction. Appendix A treats the three-marked line. Neither supplies the equations of the product exceptional set here. In particular the fixed-$E$ equation $100(x^2+31)-10^{2E}p(y)=0$ illustrates why degree alone would not settle the first pair.
+
+**Scale check for a direct tensor implementation.** The local-to-global comparison used in §5.1 comes from [*Adelic comparison for tensors and Hodge filtrations*, Theorem A.1](https://raw.githubusercontent.com/openai/math/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf). The single-target construction in Vojta Theorem 3.1(iii) needs at least $\exp(900\xi)$ distinct simulation primes with $\log\ell\le e^{-399\xi}H$, writing $\xi=nB$ for the paper's parameter. Counting even all positive integers up to that cutoff forces
+$$
+H\ge900\xi\exp(399\xi).
+$$
+For the direct choice $H=h_A=\log(|X|k)$ this already fails at $E=225001$ even with $\xi=1$, since $H<3E\log 10+\log 834<1.6\cdot10^6$. This is a constraint on that implementation only. The saving in (2) comes from shared prime support and holds without simulation primes.
+
+---
+
+## 4. Cayley Four-Nodal Cubic Surface, Blowups of $\mathbb{P}^2$, and Effective Vojta Reduction
 
 Put $`r_{\pm} = \frac{-7440 \pm \frac{11904}{5}\sqrt{51}}{2639}`$ for the roots of $q_0(x) = a_0 x^2 + b_0 x - c_0 = 0$, and $L = \mathbb{Q}(\sqrt{-31}, \sqrt{51})$.
 
@@ -265,9 +676,25 @@ $$
 
 All Cayley surface identities, Cremona coordinates, blowup points $`R_{\pm}`$, and the $+\frac{1}{3}$ height defect are symbolically verified in [cayley_vojta.py](../checks/ray24/cayley_vojta.py).
 
+### Discriminant cost of the two natural Mordell covers
+
+Write $b(z)=a z^2-31$ with $a=816$ or $2639/4$. For $E=3n+e$, $0\le e<3$, adjoining $\sqrt{b(z)}$ gives a point with $t=10^n$ on the fixed genus-two curve $C_{a,e}: Y^2=a10^{2e}t^6-31$. The polynomial has six simple roots. For every $E\ge3$ the point has degree exactly two over $\mathbb Q$, since $S_E\equiv2\pmod3$ and $d\equiv8\pmod{13}$. These points exist for every exponent, including those excluded by the original integer windows.
+
+Let $F_E=\mathbb Q(\sqrt{b(z)})$. Under rational $abc$, its logarithmic root discriminant satisfies
+
+$$
+\frac12\log |\mathrm{disc}(F_E)|=(1+o(1))\log z.
+$$
+
+Indeed, $31+b(z)=az^2$ is a coprime triple with the primes of $31az^2$ in a fixed finite set. For each $\eta>0$, $abc$ gives $\log\mathrm{rad}(b(z))\ge 2\log z/(1+\eta)-O_\eta(1)$. Writing $b(z)=D u^2$ with $D$ squarefree gives $\mathrm{rad}(b(z))^2\le D b(z)$ and $D\le b(z)$. Letting $\eta$ tend to zero gives the assertion. On the smooth projective curve let $\pi$ be the map to $t$ and $B=\pi^{-1}(\{0,\infty\})_{\mathrm{red}}$. The canonical class is $\pi^*\mathcal O(1)$ and $B\sim\pi^*\mathcal O(2)$. Consequently $h_{K_C+B}=3h(t)+O(1)=\log z+O(1)$. The quadratic discriminant pays the entire leading term in the curve's Vojta inequality, including ramification. For either cover the extension also costs as much, to leading order, as the eight-point blowup defect in absolute height.
+
+More precisely, $b(z)\equiv1\pmod4$, so $D\equiv1\pmod4$ and $\mathrm{disc}(F_E)=D$. The height left after subtracting the discriminant term is $\log u+O(1)$. The radical estimate above gives $\log u=o(\log z)$.
+
+There is a separate obstruction to an algebraic descent from one exponent progression to another. The generic fibre at $z$ is birational to the conic $U^2+V^2=S(z)=816z^2-31$, by $U=X/k$ and $V=744z^2/(5k)-25z/2$. Take distinct pairs $(a,m),(b,n)$ with $a,b\in\mathbb Z$ and $m,n>0$. In the function field of the source conic at $z=10^a t^m$, the target conic at $z'=10^b t^n$ has no rational point. To see this, take the positive algebraic root $t_0$ of $S(10^b t^n)$. A common root with the source would give $(31/816)^{m-n}=10^{2(bm-an)}$, forcing $m=n$ by the $31$-adic valuation and then $a=b$. The source fibre at $t_0$ is therefore smooth and geometrically integral. Its function field contains no square root of $-1$, since its constant field $\mathbb Q(t_0)$ is real and relatively algebraically closed. Along this fibre every nonzero sum of two squares has even valuation, whereas $S(10^b t^n)$ has valuation one. This rules out a uniform rational transfer between distinct progressions. A descent defined only on the primitive integer solutions would require additional arithmetic input.
+
 ---
 
-## 4. Gaussian Descent and Bi-Quaternionic Division-Algebra Lifts $`B_{377}, B_6`$
+## 5. Gaussian Descent and Bi-Quaternionic Division-Algebra Lifts $`B_{377}, B_6`$
 
 <a id="a2-g25"></a>
 ## A2-G25. Gaussian Descent, Synchronized Quaternion Division-Algebra Lifts, and the Local–Global Boundary
@@ -338,7 +765,7 @@ Positive-definite Gram factorizations $M = e Q^T Q$ of fixed determinant $(2 H \
 
 ---
 
-## 5. Proved Methodological Obstructions
+## 6. Proved Methodological Obstructions
 
 <a id="a2-g22"></a>
 ## A2-G22. Methodological Constraints Across the $r = 24$ Window
