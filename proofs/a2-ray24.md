@@ -6,7 +6,12 @@ $$
 b_1 = 1, \qquad a_1 = 2, \qquad b_2 = 24 \cdot 10^{2E-1}, \qquad b_3 = 8 \cdot 10^{3E-1}, \qquad (m_2, m_3) = (2E + 1, 3E), \qquad E \ge 3.
 $$
 
-The [finite certificate](#first-pair-certificate) excludes $3\le E\le225000$. For any exponent there are at most two solutions. Each branch has an [exact Euclidean test](#a-single-euclidean-stopping-test-for-the-first-pair) and an independent [shortest-vector test](#one-shortest-vector-obstruction-per-sign-branch) using a modulus proportional to $z^2$. The [six-dimensional reduction](#six-frame) excludes every hyperplane of sufficiently small height by a direct integer inequality. With Alpöge's announced effective subspace statement alone it gives $E<2^{2^{755}}$, still far beyond exhaustive search. The [polynomial avoidance argument](#stop-avoidance) applies even before the last equality at the Euclidean stop. It gives no explicit starting exponent.
+The [interval certificate](a2-ray24-gap.md#window-certificate) excludes $3\le E\le2418705$. For any exponent there are at most two solutions. Each branch has an [exact Euclidean test](#a-single-euclidean-stopping-test-for-the-first-pair) and an independent [shortest-vector test](#one-shortest-vector-obstruction-per-sign-branch) using a modulus proportional to $z^2$. The [six-dimensional reduction](#six-frame) excludes every hyperplane of sufficiently small height by a direct integer inequality. The [exterior-power calculation](a2-ray24-gap.md) reduces the remaining problem to five successive-minima gaps. Applying the stated intermediate height lemma from Sernau's rewrite gives $E<2^{2^{131}}$, still far beyond exhaustive search. The [dual counting test](a2-ray24-returns.md) gives an alternative to bounding all six minima. A solution in the window forces more than $z^{1/80}$ common residues of two explicit maps. The [polynomial avoidance argument](#stop-avoidance) applies even before the last equality at the Euclidean stop. It gives no explicit starting exponent.
+
+The [intersection estimate](a2-ray24-intersection.md) bounds the count in terms of the dimension and height of a rational space. At the exact centre, the [angular determinant](a2-ray24-angular-rank.md) gives an unconditional lower bound $5^{E/2}/2000$ on the largest minor of any three independent angular congruences. For [two congruences](a2-ray24-pencils.md) the case of two distinct rational determinant zeros also has an elementary bound. The [successive minima](a2-ray24-minima.md), [Gaussian coordinates](a2-ray24-angular.md) and [trace projection](a2-ray24-root-projection.md) give additional restrictions, some using Theorem 10.2 of the spectral height preprint. A [rotation of the Gaussian pairs](a2-ray24-rotated-gram.md) gives
+an unconditional degree-dependent bound on the height of homogeneous
+relations among three Gram entries. The uniform intersection bound
+remains open.
 
 The unconditional reductions bound the large-GCD subdomain and give algorithms on each specified curve of genus at most one and on each specified cubic section. In a multiplicative window $\bigl[E_1,\frac{38}{37}E_1-4\bigr]$, candidates on each sign branch lie on a common cubic section. The [joint count on two marked lines](#joint-count) excludes small polynomial relations and gives an algorithm for the entire ray assuming Theorem A of the December 2026 Vojta preprint. The [quartic sieve](#quartic-sieve) excludes the first remaining shape when $\|c\|_\infty\le6$ or $\|c\|_1\le32$ for all exponents. The equations of the full exceptional set have not been computed.
 
@@ -245,6 +250,8 @@ Thus both intervals and both reconstruction rules hold for every $E\ge3$. For an
 <a id="first-pair-certificate"></a>
 ### Finite first-pair certificate through $E=225000$
 
+The [interval method](a2-ray24-gap.md#window-certificate) now extends this range through $E=2418705$. The following is the original check by individual exponents.
+
 For $200010\le E\le220000$, the [first-pair verifier](../checks/ray24/first_pair.py) excludes $11203$ exponents by independently checking a prime $p\le300000$, $p\equiv3\bmod4$, with $v_p(S_E)=1$. The other $8788$ exponents give $35152$ sign tests. Only $24$ reconstructed pairs meet the original two inequalities for $k,N$. None passes all the coprimality, $93\mid L$ and third-block window checks. For $220001\le E\le225000$ there are $2818$ norm obstructions and $2182$ remaining exponents. Of the $8728$ sign tests, seven enter the two-variable box and none survives the other checks. Together with A2-F13 and the supplementary check through $200009$, this closes the interval $3\le E\le225000$.
 
 For reproducibility the implementation uses a smaller modulus for the Euclidean step. Write $3t=zA'+e'$ with $0\le e'<z$. The same integer $u=(tk-N)/D$ satisfies
@@ -353,7 +360,7 @@ with $h_i$ homogeneous of degree $i$. Putting $x = k/z$ and $y = z^{-2}$ produce
 
 ### Conditional Absolute Bound from the Announced Effective Subspace Statement
 
-Alpöge's December 2026 [statement archive](https://alpo.ge/statements_only.tar.gz) gives a number-field, nonarchimedean formulation in `EffectiveSubspace.lean`. Its theorem has an unfilled `sorry`. The calculation below assumes that statement in the usual normalization of number-field heights.
+Alpöge's December 2026 [statement archive](https://alpo.ge/statements_only.tar.gz) gives a number-field, nonarchimedean formulation in `EffectiveSubspace.lean`. The original archive contains statements only. [Sutherland’s verification report](https://math.mit.edu/~drew/alpoge-anon-claude/) records the subsequent proofs and independent checks. The calculation below uses the original statement in the usual normalization of number-field heights. The [direct lattice calculation](a2-ray24-gap.md#gap-test) uses a different intermediate lemma.
 
 Let $`K = \mathbb{Q}(\sqrt{-31})`$ and let $\mathbf{x}$ be the vector of the $19$ infinity-basis cubic monomials at $\mathbf{v}=(X,k,z^2k,z^3)$. Both $k^3$ and $z^9$ occur, so $\mathbf{x}$ is primitive and $`M = \lVert \mathbf{x} \rVert_{\infty}`$ satisfies $z^9 \le M \le 139^3 z^9$. Its absolute logarithmic height is $\log M$. Use the coordinate forms at infinity and the two adapted cubic bases, formed with $s=\pm\sqrt{-31}$, as the list of $R=57$ forms. At each of the four places over $2,5$, select the sign that matches $X/k$ in that completion. Write $h_L$ for the maximum absolute height of the coefficient vectors augmented by $1$.
 
@@ -381,7 +388,7 @@ $$
 E<6B<2^{2^{1352}}.
 $$
 
-This excludes the entire tail above the height threshold without enumerating any exceptional cubics. The interval starting at $E=225001$ is still too large to search.
+This excludes the entire tail above the height threshold without enumerating any exceptional cubics. The interval starting at $E=2418706$ is still too large to search.
 
 **Why one integral-point estimate covers every horizontal curve.** On the original surface, with $C=744z^2/5$, one has
 
@@ -474,6 +481,68 @@ $$
 \boxed{R^6 (|X|k)<(|X|k^2)^6.} \tag{2}
 $$
 It suffices that $J_0^6 < (|X|k)^5$, which follows from $100000^6 < 595^5 z^3$. Thus $h_{K+D}-N^{(1)}_S=\log(|X|k^2/R)\ge\log z+\log(595/100000)$. In particular (2) violates the inequality with $\varepsilon=1/6$ and additive constant zero. This works for a single pair on any sign branch. [JointCount.lean](../checks/ray24/JointCount.lean) checks the integer identity, bounds, prime divisibility equivalence outside $S$ and (2) with Lean 4.36.0 and Mathlib. Primitivity, the translation to heights and the geometric arguments are given here.
+
+<a id="marked-weights"></a>
+### Sharp weight bounds for projections to marked lines
+
+How much of (2) could one obtain from a **single** rational function, allowing arbitrary degrees and repeated factors? There is a sharp distinction between one and two functions. We measure only the powers of $z$ in the upper bounds supplied by factorization on the surface. This does not estimate extra common factors or unusually small values at individual integer points.
+
+Work over $\mathbb Q$ in
+$$
+ R=\mathbb Q[z,k,X]/(X^2-F),\qquad
+ G=a_0 k^2+b_0 kz-c_0z^2,\qquad F=z^2G-31k^2 .
+$$
+Write $w$ for weighted degree with weights $(1,1,2)$ in the normal form linear in $X$. It is additive on products since $X^2-z^2G$ is irreducible. Use coprime representatives $[A_i:B_i]$ in $R$, put $W_i=\max(w(A_i),w(B_i))$, and take a squarefree binary form $P_i$ of degree $r_i\ge3$ over $\mathbb Q$ to specify the marks. Write $p_i=P_i(A_i,B_i)$ and
+$$
+ H=\prod_{\pi\ne z,\ \pi\mid\prod_i p_i}\pi,
+$$
+with one representative per prime up to associates. At an integral candidate off the marks, all counted primes outside a fixed finite set divide the numerator of $H$. This follows by clearing the fixed denominators in the factorizations, including the units. Making the specialized pairs primitive can only remove primes. Thus the log count is at most $w(H)\log z+O(1)$, and the height of each map is at most $W_i\log z+O(1)$.
+
+**Theorem.**
+* For one nonconstant map that varies on the generic fibre of $z$,
+  $$w(H)\ \ge\ (r_1-2)W_1+1.$$
+  For a nonconstant map in $\mathbb Q(z)$ the same holds with $+1$ omitted.
+* For two algebraically independent maps,
+  $$w(H)\ \ge\ (r_1-2)W_1+(r_2-2)W_2-1.$$
+
+Both bounds for fibre-dependent maps are attained by the data in (1). For $[k:X]$ alone, take $p_1=k(X^2+31k^2)=z^2 kG$. For $[k:z]$ alone, take $p_2=zkG$. Here $G$ is prime in $R$ since its two slopes are real quadratic conjugates and $-31$ is not a square over their field. Thus each separate count costs weight $3$ against log canonical weight $2$. The joint count still costs $3$ against $4$. Even allowing arbitrary rational changes of maps and mark sets, one cannot raise this formal saving above $1$. The bound for a base map is attained by $[1:z]$ with marks $0,1,\infty$.
+
+**Factorization over the ground field.** The ring $R$ is factorial. For clarity, localize at the nonzero polynomials in $z$. The resulting affine conic over $\mathbb Q(z)$ is a smooth projective conic with one degree-two point deleted. Indeed $a_0z^2-31$ is nonsquare, and the discriminant in $k$ is $4c_0 z^4(816z^2-31)$. The projective conic has no rational point over $\mathbb Q(z)$, by real specialization at sufficiently small nonzero $z$. Its Picard group is generated by the degree-two hyperplane section. Degree zero classes are trivial by Riemann–Roch, and an odd degree class would give a degree-one class and hence a point. The affine conic therefore has trivial class group.
+
+Every irreducible in $\mathbb Q[z]$ stays prime. At $z=0$ the fibre is integral over $\mathbb Q$. At $816z^2=31$ the double root in $k$ has negative leading coefficient $a_0z^2-31$ in a real field, so the two lines are conjugate. All other fibres are geometrically integral, including the linear case $a_0z^2=31$. Factoriality follows by the localization criterion, or by clearing vertical prime factors in the localized factorizations. Additivity of $w$ shows that the only units are constants.
+
+**Logarithmic differentials.** Put
+$$
+ D=2X\partial_k+F_k\partial_X,\qquad
+ D_0=2Xz\partial_z+zF_z\partial_X,\qquad
+ \omega_i=(A_i\,dB_i-B_i\,dA_i)/p_i.
+$$
+The two derivations raise weight by at most $1,2$ respectively. At a prime $\pi\mid p_i$ at least one of $A_i,B_i$ is a unit. In that chart take the ratio $u$ with unit denominator. The dehomogenized mark polynomial has unit derivative there by separability. Differentiating its value $\pi^m$ times a unit shows that $\omega_i$ is a regular multiple of $d\pi/\pi$ plus a regular differential. This works also for a mark at infinity. At other primes $\omega_i$ is regular. The surface is smooth in codimension one, as the only possible singularity is the origin, by the discriminant and its simple nonzero roots.
+
+For a single map, $Q=H\omega_1(D)$ and $B=H\omega_1(D_0)$ belong to $R$. The omitted prime $z$ causes no pole since $Dz=0$, $D_0z=2Xz$. If $w(H)\le (r_1-2)W_1$, then $w(Q)\le1$ and $w(B)\le2$. Indeed, factor $P_1$ over a splitting field. At most one factor evaluated on the pair has weight $W_1-e<W_1$, since two independent linear combinations recover both entries. Use it as one coordinate in the alternating numerator. This saves the same $e$ there as in the denominator. The weight is still additive over this extension since $G$ has distinct roots.
+
+Reduce $F_k B-zF_z Q$ modulo $X$. It vanishes there since $F_kD_0-zF_zD$ is a multiple of $2X$ as a derivation into $R$, and $H\omega_1$ is regular at the generic points of $X=0$. Write $B_*$ for the part of $B$ free of $X$. By $kF_k+zF_z=4F+62k^2$ we get the polynomial identity
+$$
+ F_k T-62k^2 Q=L F,\qquad T=B_*+kQ,\quad
+ \deg T\le2,\quad\deg Q,\deg L\le1.
+$$
+Subscripts now denote homogeneous parts. Degrees five and four give $G_k T_2=L_1G$ and $G_k T_1=L_0G$. Since $\gcd(G_k,G)=1$, we have $T_2=cG$, $L_1=cG_k$ and $T_1=L_0=0$. Degree one gives $T_0=0$. Degree three forces $k\mid T_2$, hence $c=0$. This gives $Q=0$, impossible for a map varying along the smooth generic conic, since $D$ is a nonzero tangent derivation there. For a base map use a coprime univariate pair of degree $W_1$. On the projective $z$-line the inverse images of the marks have at least $r_1 W_1-(2W_1-2)$ distinct points by Riemann–Hurwitz. Discarding zero and infinity proves the claim.
+
+For two maps the function
+$$
+ J=H\,(\omega_1\wedge\omega_2)(D,D_0)/(2X)
+$$
+belongs to $R$. At a common factor the double pole disappears by $d\pi\wedge d\pi=0$. At $z=0$ the same logarithmic argument works. Division by $2X$ is harmless since on the coordinate pairs $(k,z),(k,X),(z,X)$ the determinant of the derivations divided by $2X$ is $2Xz,zF_z,-zF_k$, respectively. Algebraic independence gives $J\ne0$. Applying the same weight estimate to both numerators gives
+$$
+ 0\le w(J)\le w(H)+1-\sum_i(r_i-2)W_i .
+$$
+For the two original pairs $J=2$ exactly. The [symbolic check](../checks/ray24/marked_weights.py) verifies the discriminant, the full rank of the coefficient calculation and this equality.
+
+**Scope of the December 14 results.** The [absolute spectral height manuscript](https://raw.githubusercontent.com/openai/math/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf) estimates local approximation, with higher layers and shared inputs. Theorem 2.1 treats marks at disjoint frequency intervals on a projective line. It does not state a simultaneous truncated count on a product. In Theorem 8.4 the nonscalar blocks in Definition 8.3 use symmetric powers of two-dimensional flags. In particular the six finite weights in Section 3a cannot form a single such block. Even after translation and rescaling, $0,2,3,4,4,6$ is not an arithmetic progression. Lemma 8.6 uses that hypothesis to construct the auxiliary rows from two short rows. The [formalization scope](https://github.com/openai/math/blob/main/lean/docs/385.md) distinguishes the Lean proof of Beal from the other main theorems.
+
+The weight bounds above are unconditional. They address the factorization count for fixed rational projections. They leave open estimates with extra arithmetic cancellation, covers with algebraic points, other block decompositions, and direct bounds using higher local layers.
+
+A [separate check of the arbitrary-rank proposal](a2-ray24-spectral-frame.md) tests the six forms directly. The candidate line alone cannot give semistable data with these finite flags. A coordinate filtration restores stability, but the overlap at additional primes costs more than the gain for the tested intervals.
 
 ### A lower bound for small relations
 
@@ -620,6 +689,24 @@ $$
 $$
 If $T$ is not a square in that function field but $p(1/\lambda)$ is a square in $K$, the curve is effectively solvable. Indeed the normalization in the field obtained by adjoining $Z^2=T$ has two different closed points above $P$. The local equation for $Z/x$ has two distinct simple residue roots. Every candidate lifts rationally with $Z=z$, so the preceding two-pole argument applies on this cover. A nontrivial extension of the constant field would itself preclude rational points. In the reverse mismatch, a square $T$ and a nonsquare residue are impossible by specialization. This leaves the cases where the two square tests agree.
 
+**A second fibre.** The [decimal fibre test](a2-ray24-fibres.md)
+also handles any specified curve for which the zeros of $T$ include
+two closed points. On (6) this gives a second irreducible-power test,
+over $\mathbb Q(\sqrt{-31})$, and a square test on its residue field.
+For (7) the [uniform coefficient estimates](a2-ray24-fibres.md#consequences-for-the-quartic-relation)
+apply whenever a factor of the eliminant through the point has a
+split zero or infinity fibre. They apply in every coefficient range
+and leave the case with both fibres supported on single orbits open.
+For an irreducible simple zero fibre of degree at least four, a
+[conditional local expansion bound](a2-ray24-jets.md) uses flags
+of dimension at most six. Its exponent bound is quadratic in the
+logarithmic coefficient height at fixed degree. A
+[power substitution and a separate quadratic argument](a2-ray24-ramified.md)
+give the same dependence, with larger effective constants, for
+**every** nonzero polynomial relation on the surface. This last
+estimate is conditional on Chen's spectral inequality and allows
+ramification in both fibres. It does not produce the relation.
+
 ### Consequence of the December 2026 preprint
 
 Assume Theorem A of the [December 11 manuscript](https://raw.githubusercontent.com/openai/math/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf). Use $K=\mathbb Q$, degree bound one and the product data in (2). The theorem explicitly permits prescribing the constant in positive dimension. Taking it to be zero computes a proper closed set containing every candidate for $E\ge6$. Enumerate its isolated points and apply the preceding curve tests. On each remaining normalization let $D_T$ be the reduced zero and pole divisor of $T$. It has at least three geometric points. The bundle $L=K_C+D_T$ has positive degree. Enlarge $S$ effectively to extend the morphism $T$ and its marked fibres. Then $N_S^{(1)}(D_T)=0$ on candidates since $T=10^{2E}$.
@@ -692,6 +779,17 @@ Cancel the largest common power of the indeterminate. Modulo $z$ one obtains $z\
 
 One can also repeat the two-triple construction. For $n\ge1$ take $Z^i k,Z^i X$ for $0\le i\le n$, $Z^i z^3$ for $0\le i<n$ and $Z^{n+1}U$. The $3n+3$ coordinates are independent as functions on the surface by the nonsquareness of the quadratic in $k$ defining $X^2$ and comparison of coefficients. Replace the $Z^iX$ by $Z^ig_s$. The transformation has determinant $(8s)^{n+1}$, using $Z^{i+1}U=2639Z^{i+1}k+14880Z^i z^3$ for $i<n$. The $k$ columns lose $n+1$ units, the $X$ columns gain $2(n+1)$, the $z^3$ columns balance and the last column loses one. The net gain is $n$. Any relation of coefficient maximum $H$ gives a nonzero triple in (9) with coefficient maximum at most $14880H$. Increasing $n$ preserves nonvanishing but raises the dimension of the subspace input.
 
+The [minimal dimension theorem](a2-ray24-minimal-frame.md) rules out
+positive gain through dimension five for fixed functions of arbitrary
+degree on the surface. At dimension six it forces exactly the frame
+of Section 3a up to a common power of $z$ and a change of basis.
+
+The [optimal chain theorem](a2-ray24-optimal-chains.md) shows that
+a positive gain $D$ in any rational space linear in $1,k,X$ over
+$\mathbb Q[z]$ requires at least $3D+3$ coordinates. Equality forces
+the list above up to a common power of $z$ and a constant change of
+basis, including for spaces mixing even and odd parts in $X$.
+
 ### A quantitative single-target transference statement
 
 Here is an explicit specialization of the lattice step of [OpenAI, *Vojta's conjecture and strong Bombieri–Lang*, Lemma 7.1](https://raw.githubusercontent.com/openai/math/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf). For $v$ as above and any integer $t\ge 10^4z^6$, there are six independent integral rows $r_i$ satisfying
@@ -737,7 +835,7 @@ It follows that the coefficient conclusion $h(y)\le4^6\cdot7^2=200704$ of the an
 $$
  B_6^*=2^{272^{88}\cdot3^7\cdot6^6\cdot5^7}.
 $$
-The strict threshold holds when $5L>B_6^*(1+\log31+2\log10)$. Combining (10), (11) and the finite certificate gives $E<B_6^*<2^{2^{755}}$. This removes both the high-dimensional cubic and the separate integral-point bound from the conditional reduction. It does not give a practical search interval. The cited Lean file ends in `sorry`.
+The strict threshold holds when $5L>B_6^*(1+\log31+2\log10)$. Combining (10), (11) and the finite certificate gives $E<B_6^*<2^{2^{755}}$. This removes both the high-dimensional cubic and the separate integral-point bound from the conditional reduction. It does not give a practical search interval. The later verification record is linked in Section 2.
 
 ### An elementary constraint across exponents
 
@@ -1095,6 +1193,31 @@ with equality exclusively when $f = c z^W$ ($c \neq 0$). Consequently, single-br
 *Proof.* Since $F$ is squarefree over $\overline{\mathbb{Q}}(z)$, $\mathrm{Spec} R$ is normal (Serre $R_1$ and $S_2$). Expanding $e \bar{e} = z^4\bigl((a_0 k + b_0 z)^2 - 124 c_0\bigr)$ shows that $\mathrm{div}(e)$ consists of $X = +s k$ along $z = 0$ (multiplicity $4$) plus the two lines $a_0 k + b_0 z = \pm \sqrt{124 c_0}$, $X = s k + z^2(a_0 k + b_0 z)/(2 s)$ (multiplicity $1$). Any $`f \in R_{\le W}`$ with $`v_{+}(f) > W`$ vanishes identically on both lines (degree $\le W$ with order $\ge W + 1$ at $z = 0$), forcing $f / e \in R$ for $W \ge 3$ by normality (and checking $W \le 2$ directly). Since $\mathrm{wt}(e) = 3$ and $`(v_{+}(e), v_{-}(e)) = (4, 0)`$ while the weighted leading-term ring is an integral domain, factoring out $e^m$ ($`m = v_{+} - W`$) gives $g = a' + X b'$ of weight $`W' = 4 W - 3 v_{+}`$ with $`v_{+}(g) = W'`$ and $`v_{-}(g) = v_{-}(f)`$. Comparing degree and order of $g \bar{g}$ yields $`v_{-}(g) \le W'`$, i.e., $`3 v_{+} + v_{-} \le 4 W`$ (with equality forcing $b' = 0$ and $g = c z^{W'}$). Symmetrically $`v_{+} + 3 v_{-} \le 4 W`$, and summing gives $`v_{+} + v_{-} \le 2 W`$ with equality forcing $`v_{+} = v_{-} = W`$ and $f = c z^W$. $\square$
 
 ---
+
+### Combining the two short bases in arbitrary degrees
+
+The [joint contact theorem](a2-ray24-joint-contacts.md) treats polynomial
+expressions in any number of Gaussian columns of sizes $(z^{1/2},z^{3/2})$
+and cubic-precision columns of sizes $(z,z^2)$. For the two generic
+signed expansions the sum of the orders cannot exceed twice the real
+weight. Equality at both signs gives only products and linear combinations
+of the displayed quadratic form, linear determinant, polarizations, same-kind
+minors and powers of $z$. Extra divisibility at a particular solution is
+outside the scope of this bound.
+
+The [variable-precision theorem](a2-ray24-variable-columns.md)
+extends the bound to any number of two-coordinate columns with
+independent errors, arbitrary precisions, nonnegative size exponents
+summing to the precision, and arbitrary higher slope corrections
+depending on $z$ alone. It uses the two singular conic fibres to
+handle the last linear column.
+
+For fixed functions in the surface ring the
+[three-form argument](a2-ray24-three-forms.md) uses the singular
+fibres. The [projection at infinity](a2-ray24-minimal-frame.md)
+extends the obstruction through dimension five and proves uniqueness
+in dimension six. For functions linear on the generic conic the
+[sharp estimate](a2-ray24-optimal-chains.md) holds in every dimension.
 
 ## Six Structural Barriers Blocking Standard Unconditional Approaches
 
