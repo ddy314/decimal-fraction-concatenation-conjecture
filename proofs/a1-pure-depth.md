@@ -1,10 +1,10 @@
-# A1. Two bounds for pure equal prefixes with $\delta>g$
+# A1. Bounds for pure equal prefixes with $\delta>g$
 
 Use the [pure equal-prefix notation](a1-balanced-windows.md#pure).
 We consider $b_1=b_2=10^e$ with $e\ge1$, $b_3=10^{e+\delta}j$,
 $(j,10)=1$, and **$\delta>g$**. In particular this covers $g=1$
 by [A1-K06](a1.md#a1-k06). The result below concerns arbitrary
-exponents and uses no finite table.
+exponents and uses no finite table. The [complementary sign argument](#small-k) also gives an effective bound at small $k$ when the part of $j$ dividing $H-a_3$ is bounded.
 
 <a id="result"></a>
 
@@ -639,3 +639,188 @@ Together, the two lines of (1) rule out two ways of going to infinity
 in the pure family. Neither bound is uniform when both the
 divisor length and its distance from the other endpoint grow
 proportionally to $e$.
+
+<a id="small-k"></a>
+
+## 7. The other sign of the sphere for small $k$
+
+Return to $\delta>g$ and set
+
+$$
+ M=10^\delta,\quad E=10^e,\quad G=10^g,\quad Z=10^k,\quad
+ N=10E/M,\quad h=(10E+1)/j,\quad H=EMj\mathcal R .
+$$
+
+Put $x=a_1$, $y=a_2$ and define
+
+$$
+ U=(H-a_3)/M^2,\qquad D=\gcd(j,U).
+$$
+
+Here $U$ is a positive integer by
+[the two valuations of the word gap](a1.md#a1-k06).
+The new estimate is
+
+$$
+ \boxed{\delta\ll (NGZD)^{O(1)} .} \tag{16}
+$$
+
+The constants are absolute and effective. For fixed $g,k,e-\delta$
+and bounded $D$, this bounds **all** pure exponents, including
+the small $k$ range outside (1). In particular, if the exponents
+grow at fixed $g,k,e-\delta$, the part $D$ of $j$ assigned to
+$H-a_3$ must grow at least as a positive power of $\delta$.
+The part assigned to $H+a_3$ has size at least a constant times
+$\sqrt j$ in that situation. No restriction on the number of
+primes in either part is needed.
+
+### Two rational coefficients from the complementary sign
+
+Write $K=NGZD$. Call a rational number small in this section
+if its numerator and denominator in lowest terms are bounded
+in absolute value by $K^{O(1)}$. Recall $h<2N^2$ and $hj=NM+1$.
+By the sphere,
+
+$$
+ U(H+a_3)=j^2(x^2+y^2),\qquad
+ V_0:=\frac{H+a_3}{j^2}=\frac{x^2+y^2}{U}.
+$$
+
+For $p\mid j$, $H,a_3$ are units at $p$, so $p$ divides at
+most one of $U,H+a_3$. Thus $D$ contains entire prime powers
+of $j$, $D^2\mid U$ and $D^2 V_0$ is integral. Also
+
+$$
+ x,y,U,V_0\ll K^{O(1)}j .
+$$
+
+Indeed $M\le 2Nj$, $j\le NM+1$, $E=NM/10$,
+$x<11EG$, $y<10EGZ$ and $\mathcal R<22GZ$ by the
+[prefix bounds](a1-balanced-windows.md#pure). This proves
+the assertion about $j/D$ at fixed $N,G,Z$, since the bound
+for $U$ uses only these three parameters.
+
+The word gives $hH+U=(M/G)(10EGZx+y)$. Define
+
+$$
+ a=\frac{2Zx}{N}-\frac{hU}{N^2},\qquad b=\frac{2y}{NG}.
+$$
+
+Using $NM=hj-1$ yields
+
+$$
+ h j^2 V_0=(hj-1)^2 a+(hj-1)b-2U .
+$$
+
+Consequently the two quantities
+
+$$
+ \lambda=\frac{a-b-2U}{h j},\qquad \mu=V_0-ha,
+ \qquad j\mu=b-2a+\lambda
+$$
+
+are small. In fact $\lambda$ has bounded size in powers of $K$
+by its definition and bounded denominator by the last equality.
+For $\mu$ the two roles are reversed. We obtain
+
+$$
+ \begin{aligned}
+ a&=\lambda-j(h\lambda+\mu)-2U,\qquad b=2a+j\mu-\lambda,\\
+ V_0&=-2hU-N(h\lambda+\mu)M,\\
+ x&=\frac N{2Z}(a+hU/N^2),\qquad y=\frac{NG}2 b .
+ \end{aligned} \tag{17}
+$$
+
+View (17) as affine polynomials in $M,U$ by taking $j=(NM+1)/h$.
+The equation $x^2+y^2=UV_0$ becomes
+
+$$
+ x^2+y^2+2hU^2+N(h\lambda+\mu)MU=0 .
+$$
+
+The coefficient of $U^2$ is a positive constant. At $M=0$ the
+left side is strictly positive for **every real $U$**. Indeed a
+zero would require $U=0$, then $a=-\mu/h=0$ and
+$b=-\mu/h-\lambda=0$. But $\lambda=\mu=0$ would give
+$V_0=-2hU<0$ at the lift. Thus after clearing small denominators
+and completing the square in $U$, we get
+
+$$
+ z^2=A M^2+B M+C,\qquad C<0,\qquad
+ z,A,B,C\in\mathbb Z,\quad \max(|A|,|B|,|C|)\ll K^{O(1)} . \tag{18}
+$$
+
+The negative constant excludes a polynomial square even if
+the quadratic term disappears.
+
+<a id="pell"></a>
+
+### An effective bound for the remaining power of 10
+
+Here is a proof of the needed estimate for (18). Write
+$P=2+|A|+|B|+|C|$. We show $\delta\ll P^{O(1)}$.
+For $A<0$ positivity already bounds $M$. For $A>0$ use
+
+$$
+ X=2AM+B,\quad Y=2|z|,\quad
+ X^2-A Y^2=B^2-4AC>0.
+$$
+
+For $A=0$ we have $B>0$. Write $M=s10^{2t}$ with $s=1$ or
+$10$ and use $X=|z|$, $Y=10^t$, $X^2-BsY^2=C\ne0$.
+Thus in either case
+
+$$
+ X^2-dY^2=c,\qquad 1\le d\ll P^{O(1)},\qquad
+ 1\le |c|\ll P^{O(1)}
+$$
+
+and one of $X,Y$ is $a_0 10^t+b_0$, with $a_0$ a positive
+integer and $a_0,|b_0|\ll P^{O(1)}$. In the first case
+$t=\delta$. We may take $X,Y>0$ and $10^t$ larger than any
+required fixed power of $P$, since otherwise the desired bound
+already holds. If $d$ is a square, factoring the difference
+of squares suffices.
+
+For nonsquare $d$ we use a unit $\epsilon>1$ of norm 1 in
+$\mathbb Z[\sqrt d]$ with $\log\epsilon\ll P^{O(1)}$.
+For completeness, take $Q_i=(4d+4)^i$, $i=1,2,\ldots$.
+By the pigeonhole principle choose positive integers $p_i,q_i$
+with $q_i\le Q_i$ and $|p_i-q_i\sqrt d|\le 1/Q_i$.
+The nonzero norms $n_i=p_i^2-dq_i^2$ satisfy
+$|n_i|\le2\sqrt d+1$, and
+$2q_i\sqrt d+1\ge Q_i$ ensures $`q_i>Q_{i-1}`$.
+Among the first $O(d^2)$ pairs two have the same norm and
+the same two residues modulo its absolute value, since there
+are at most $`2\sum_{n\le2\sqrt d+1} n^2`$ choices.
+Divide the larger $p_i+q_i\sqrt d$ by the smaller.
+Multiplication by the conjugate shows that the quotient is
+integral in the stated ring and has norm 1. Its logarithm has
+the required bound, and $\epsilon+\epsilon^{-1}\ge4$.
+
+Write $\xi=X+Y\sqrt d=\eta\epsilon^m$ with $m\ge0$ and
+$1\le\eta<\epsilon$. Then $\eta$ is an algebraic integer with
+conjugate $c/\eta$. Both $\eta$ and $\epsilon$ have absolute
+logarithmic heights $\ll P^{O(1)}$, and $m\ll t+\log P$.
+Put $L=2a_0$ when $X$ is prescribed, and $L=2a_0\sqrt d$ when
+$Y$ is prescribed. From $\xi+c/\xi=2X$ and
+$\xi-c/\xi=2Y\sqrt d$ we have
+
+$$
+ 0<\left|\frac{\eta}{L}\epsilon^m10^{-t}-1\right|
+      \ll P^{O(1)}10^{-t}.
+$$
+
+Indeed equality to zero would force $\pm c/\xi$ to equal
+$2b_0$ or $2b_0\sqrt d$, impossible for large $10^t$ since
+$0<|c/\xi|<1$.
+
+Use [Matveev's product bound, Theorem 2](https://pure.mpg.de/rest/items/item_3181483_1/component/file_3181485/content#page=7)
+in the real quadratic field. There are at most three positive
+bases, dropping any trivial factors. The bases have absolute
+logarithmic heights and absolute real logarithms $\ll P^{O(1)}$,
+and the maximum exponent in absolute value is $\ll t+\log P$.
+Thus the logarithm of the last nonzero difference is at least
+$-P^{O(1)}\log(2+t+\log P)$. The upper bound gives
+$t\ll P^{O(1)}$ and hence (16). This effective estimate leaves
+open the case in which both parts of $j$ grow.

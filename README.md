@@ -39,7 +39,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a1-boundary-depth.md](proofs/a1-boundary-depth.md) | A1 relative bounds on the three first JS boundaries |
 | [proofs/a1-contact-windows.md](proofs/a1-contact-windows.md) | A1 contact wall, radius and curvature inequalities and finite checks |
 | [proofs/a1-balanced-windows.md](proofs/a1-balanced-windows.md) | A1 effective length bounds and pure equal prefixes |
-| [proofs/a1-pure-depth.md](proofs/a1-pure-depth.md) | Two effective estimates for the second numerator when $\delta>g$ |
+| [proofs/a1-pure-depth.md](proofs/a1-pure-depth.md) | Moving exponents and the two factors of the sphere when $\delta>g$ |
 | [proofs/window-arithmetic.md](proofs/window-arithmetic.md) | Exact ternary quadratic enumeration for both branches |
 | [proofs/a2-ray24-gap.md](proofs/a2-ray24-gap.md) | Exterior powers, successive minima and the interval certificate |
 | [proofs/a2-ray24-minimal-frame.md](proofs/a2-ray24-minimal-frame.md) | Minimal dimension for positive formal contact gain and uniqueness of the six forms |
