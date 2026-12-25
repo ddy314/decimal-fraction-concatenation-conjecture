@@ -665,7 +665,9 @@ $$
  \boxed{\delta\ll (NGZD)^{O(1)} .} \tag{16}
 $$
 
-The constants are absolute and effective. For fixed $g,k,e-\delta$
+At $g=0$ there is also a [strict half-slope bound](a1-pure-slope.md#result) even when $k$ moves.
+
+The constants in (16) are absolute and effective. For fixed $g,k,e-\delta$
 and bounded $D$, this bounds **all** pure exponents, including
 the small $k$ range outside (1). In particular, if the exponents
 grow at fixed $g,k,e-\delta$, the part $D$ of $j$ assigned to
