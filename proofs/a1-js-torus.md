@@ -15,9 +15,11 @@ of $b_3$, $P=10b+1$, and $D=\gcd(B,j)$.
 Consider the following families with $d_2=m-1$.
 
 * The **near-beta part of the first contact wall**, including $i=v_2(b)\ge\nu$.
-* The [shallow first radius and curvature families](a1-contact-windows.md#shallow)
-  with $i,v_5(b)<\nu$. For curvature we assume $s=2k+1$ and
-  $k\ge g$ here. In these two families $d_2=m-1$ is automatic.
+* Both [first shells](a1-contact-windows.md#shells) with
+  $b_2=10^\nu$, $i,v_5(b)<\nu$ and $d_2=m-1$. This includes
+  the **whole** curvature shell for these depth hypotheses.
+  The condition $d_2=m-1$ is [automatic](a1-contact-windows.md#shallow)
+  on radius and on curvature with $s=2k+1$, $k\ge g$.
 
 **Under (V), all these families are finite.** This includes
 both sides of $d_5=g$ and requires no cutoff on $r$ or $w$.
@@ -29,7 +31,7 @@ length bounds and the common input below. In the high case
 Sections 5 and 6 then exclude every resulting infinite sequence
 of exact lifts.
 
-1. The low case $d_5\le g$ on the wall is **finite**.
+1. The low case $d_5\le g$ in all three regions is **finite**.
 2. In the high case $d=d_5>g$, any infinite sequence with
    $k\to\infty$ satisfies
 
@@ -76,7 +78,8 @@ $$
 Here $v$ denotes a rational number, distinct from the integer
 $\nu-g$ in the wall calculation. In each family,
 $k,g$ are comparable by the [boundary bounds](a1-boundary-depth.md#bounds)
-and the shell inequalities. The lengths are $O(k)$ by
+and the shell inequalities. On curvature we use
+$2g+1\le3k$ and $2k+1\le4g$, with no ordering of $k,g$. The lengths are $O(k)$ by
 [C03](common.md#c03), and $\nu\ge g+1$. We have
 
 $$
@@ -95,7 +98,9 @@ $2^i\le w$ and $3r<g$. In the same depth test
 $s'_2-1\ge 2m-3-2t>n$ for large $g$, which gives precisely
 the same equality. On the wall the
 [5-adic beta exclusion](a1-contact-windows.md#wall) gives
-$d_5<m$. Thus $m=3d$ in every high case.
+$d_5<m$. On either shell $d_5=m$ would give $X=2$
+since $d_2=m-1$, contradicting $X>10^\nu$.
+Thus $m=3d$ in every high case.
 
 The bounds $X>10^\nu$ and $m-d_5\le m=g+n$ show
 $\beta n\ge\alpha g-O(1)$. We can therefore use both $n$
@@ -232,7 +237,7 @@ $$
  \alpha n\le \log_{10}\operatorname{rad}D+o(k). \tag{5}
 $$
 
-If $d_5\le g$ on the wall, the
+If $d_5\le g$ in any of these regions, the
 [5-adic depth comparison](a1-contact-windows.md#complement)
 gives $n\le2g$ and $d_5\ge n/2$. Then $D\le j$ gives
 $$
