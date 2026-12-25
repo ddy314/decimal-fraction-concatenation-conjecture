@@ -25,8 +25,14 @@ $$
  \boxed{2c_p+2\tau+a\le r+i_p+o(g),\qquad
           g+2c+\tau\le5r+o(g).} \tag{1}
 $$
-For example the last inequality sharpens $g<19r/3$
-asymptotically. No effective threshold is obtained.
+There is also an absolute $\epsilon>0$ such that outside
+a finite set
+$$
+ \boxed{g+(1+\log_{10}2)c+\tau\le (5-\epsilon)r.} \tag{1a}
+$$
+In particular the upper slope five is separated even
+when both $c$ and $\tau$ are small. No effective threshold
+is obtained.
 
 There is also a restriction on the underlying algebraic family.
 Over the [decimal torus at scale $g$](window-torus.md#scale)
@@ -35,7 +41,8 @@ and a generic point as there has one of two descriptions.
 
 * All three numerators and both $b=b_1$, $v=u/10^\nu$
   are Laurent polynomials in divided decimal powers.
-  In this case $i-f=o(g)$ and $d_2-d_5=o(g)$.
+  In this case the torus of the decimal length parameters
+  has **rank one**, $i-f=o(g)$ and $d_2-d_5=o(g)$.
   Moreover for some rational $0<\kappa<1$ along the
   chosen sequence,
   $$
@@ -235,6 +242,35 @@ Then $x=0$ there as well by (4) and the formula for $\rho$,
 using continuity from ordinary points. This contradicts
 coprimality. Thus $c_0>1$, proving (2) along the ultrafilter.
 
+In fact **all exponents in $b,v$ lie on the character line
+of $G$**. Take an integral direction keeping $G$ fixed, so
+it also keeps $Z$ fixed. Start at any positive base point
+where $Z<1$. By (6) we have
+$$
+ 100(1-Z^2)b^2+20b+1+2Pv\le G^{-2}.
+$$
+Thus both $b,v$ stay bounded along the direction, towards
+zero and towards infinity. A Laurent polynomial in one
+variable bounded at both ends is constant. The starting
+point ranges over an open set, so every monomial of $b,v$
+is constant in this direction. This proves the assertion
+by using a basis of directions.
+
+The largest limiting exponent of $v$ gives $-\lim\nu/g$.
+Its least gives $-\lim n/g$, since $\min(a_2,a_5)=n$
+by the regular table and their normalized values agree.
+Both ratios are therefore rational. The other decimal
+lengths $h,r,s,m,a$ follow by the length identities.
+Thus all decimal powers in Section 2 lie on the same
+character line modulo small constants. In the resulting
+single variable $w$ is an ordinary polynomial, by its
+nonnegative valuations at 2 and 5. It has positive leading
+coefficient at infinity since the original $w$ is positive.
+Its lowest coefficient must be negative, since $b=H-w$
+is nonnegative on the positive axis and the degree of $H$
+is strictly larger than that of $w$. In particular $w$
+cannot be a monomial.
+
 <a id="bounds"></a>
 
 ## 4. The two local estimates
@@ -275,3 +311,24 @@ and substitute $a=g-3r-\tau-1$ to get the second half.
 Any violation with a fixed positive margin times $g$
 could be taken as the initial sequence in the argument.
 This proves the simultaneous asymptotic estimates.
+
+### Separation of the upper slope
+
+Put $`\alpha=\log_{10}2`$ and $\beta=1-\alpha$.
+For some fixed $\epsilon_0>0$ we must have
+$$
+ \alpha i+\beta f\le r-\epsilon_0 g
+$$
+apart from finitely many lifts. Otherwise take an unbounded
+sequence with $r-\alpha i-\beta f=o(g)$. The separate upper
+bounds $i,f\le r+o(g)$ imply $i=r+o(g)$ and $f=r+o(g)$.
+The positive integer $w/(2^i5^f)$ is then of height $o(g)$,
+so $w/10^r$ belongs to the small field. This places $b$
+in the torus field, forcing the Laurent case of Section 2.
+It contradicts the last conclusion of Section 3.
+
+Finally $2(\alpha c_2+\beta c_5)\ge(1+\alpha)c$ since
+one of $c_2,c_5$ equals $c$ and the other is at least
+$c/2$. Take the weighted sum of the two estimates in (1).
+The strict saving $\epsilon_0 g$ absorbs the sublinear error,
+giving (1a).
