@@ -6,6 +6,9 @@ $u=b_3/10^m$ and $h=2k+r$. The following argument uses **both** directions of th
 For the qualitative bounds on the infinite tails, see
 [the two complementary divisors](a1-boundary-depth.md#bounds).
 The elementary bounds here are independent of that argument.
+Under the separate hypothesis (V), [the curve argument](a1-js-torus.md#result)
+gives finiteness for the full near-beta part of the contact
+wall and for the [shallow shell families](#shallow).
 
 <a id="complement"></a>
 

@@ -41,6 +41,8 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a1-contact-windows.md](proofs/a1-contact-windows.md) | A1 contact wall, radius and curvature inequalities and finite checks |
 | [proofs/a1-balanced-windows.md](proofs/a1-balanced-windows.md) | A1 effective length bounds and pure equal prefixes |
 | [proofs/a1-pure-depth.md](proofs/a1-pure-depth.md) | Moving exponents and the two factors of the sphere when $\delta>g$ |
+| [proofs/window-curve.md](proofs/window-curve.md) | Constant-term extraction on a relative curve with two missing points under (V) |
+| [proofs/a1-js-torus.md](proofs/a1-js-torus.md) | Conditional finiteness for the near-beta contact wall and two shallow JS shells |
 | [proofs/window-torus.md](proofs/window-torus.md) | A differential test and a torus reduction conditional on the truncated height inequality (V) |
 | [proofs/a1-pure-torus.md](proofs/a1-pure-torus.md) | Conditional finiteness for each fixed $g$ in the pure balanced family |
 | [proofs/a1-pure-slope.md](proofs/a1-pure-slope.md) | A strict half-slope bound at $g=0$ using the two factors of the sphere |
