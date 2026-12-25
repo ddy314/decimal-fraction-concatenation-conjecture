@@ -48,7 +48,9 @@ of these conditions fails throughout.
 
 In all applications one can take finitely many rays and finitely
 many divisor polynomials. The proof allows all three numerators
-to vary, with no primitivity assumption on their triple. We first
+to vary, with no primitivity assumption on their triple. See also the
+[extension with several free parameters](a1-pure-directions.md#result).
+We first
 obtain algebraicity of the **projective** point, using a linear
 approximation on the conic at infinity. The conclusion is
 ineffective.

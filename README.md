@@ -47,6 +47,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a1-wall-depth.md](proofs/a1-wall-depth.md) | Six-term endpoint estimate and conditional finiteness at high first-block depth on the wall with $n_3\le2g$ |
 | [proofs/a1-js-torus.md](proofs/a1-js-torus.md) | Conditional finiteness for the near-beta contact wall and two shallow JS shells |
 | [proofs/window-torus.md](proofs/window-torus.md) | A differential test and a torus reduction conditional on the truncated height inequality (V) |
+| [proofs/a1-pure-directions.md](proofs/a1-pure-directions.md) | Unconditional restrictions on simultaneous limiting directions with a prescribed divisor or cofactor |
 | [proofs/a1-pure-rays.md](proofs/a1-pure-rays.md) | Unconditional conic approximation for affine length families with a prescribed divisor polynomial |
 | [proofs/a1-pure-norm.md](proofs/a1-pure-norm.md) | Real and dyadic comparison on pure A1 rays and conditional separation at equal word depth |
 | [proofs/a1-pure-torus.md](proofs/a1-pure-torus.md) | Conditional finiteness for each fixed $g$ in the pure balanced family |
