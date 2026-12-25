@@ -15,8 +15,7 @@ $w=2n-2$ or $w\ge2n$.
   $p_0,q_0$ and fixed $A$ contains only finitely many lifts
   satisfying $U\le ZD/2$. In particular this holds for
   bounded $D$ and $b_1\ge b_2$. Any infinite sequence in
-  a strip with $D,U$ bounded and $U/D\equiv1\bmod4$
-  requires the reduced fraction
+  a strip with $D,U$ bounded requires the reduced fraction
   $p_0/q_0$ to have even numerator and odd denominator.
 * **Under [(V)](window-torus.md#scope)**, if $\log(DU)=o(t)$,
   then eventually
@@ -27,7 +26,8 @@ $w=2n-2$ or $w\ge2n$.
   Also $`U\ll_\epsilon D^{3+\epsilon}`$ for each $\epsilon>0$
   along such a sequence. These conclusions apply to $c=5$
   with $5\nmid D$ and $5\mid b_1 b_2$ assuming only
-  $\log D=o(t)$.
+  $\log D=o(t)$. The reduced fraction of each limiting slope
+  $k/(t+1)$ in this setting has even numerator and odd denominator.
 
 The proof of the obstruction (1) for polynomial identities
 is independent of (V). It uses the two prefix signs together.
@@ -35,6 +35,8 @@ Whichever sign is chosen at a root, an inner product loses
 its pole if the sign at the reflected root agrees. This
 permits descent to odd degree in the case needed for the stronger
 [dyadic displacement estimate](dd-power-test.md#shift).
+The [odd-prime argument](#inert) also forces every prime
+of $DU/\gcd(D,c)^2$ to be $1\bmod4$ in these identities.
 These bounds do not decide the remaining reversed order.
 
 <a id="square"></a>
@@ -185,10 +187,44 @@ $$
 and at a zero of $X$ or $Y$ one of the first two terms
 is nonzero. Thus $2d+m=\deg\alpha$ is even, so $m$ is even.
 
+<a id="inert"></a>
+
+### The odd primes in the common parameters
+
+First, every prime of $D'$ is $1\bmod4$. At such a prime
+the two prefix denominators have equal depth strictly
+greater than that of $c$, since $X,Y$ are units. The
+valuation of $\beta$ is that of $c$, so on clearing that
+common prefix depth the sphere equates the sum of two
+nonzero squares to zero modulo the prime.
+
+We use the [rational function norm](dd-power-test.md#shift)
+$$
+ \begin{aligned}
+ r&=DT/U,\qquad Q=cR/(DU)=CR'/(D'U'),\\
+ \Phi&=(10(1+r)+Q)^2\big(r^2L^2-(1+r)^2\big)
+          +Z^2(1+r)^2+Q^2 .
+ \end{aligned} \tag{6}
+$$
+For a prime $p\equiv3\bmod4$ and an irrational real
+weight on $s$, the unique term of least weight in $\Phi$,
+including coefficient valuations at $p$, has even exponent
+and even coefficient valuation. Indeed the prime stays
+prime in $\mathbb Z[i]$. In the product $f\bar f$ of
+rational functions the leading terms are conjugate for
+this valuation, with integral coefficient valuations.
+
+If $p\mid U'$, put $h=v_p(U')>0$. Then $v_p(Q)=-h$
+by Section 2. The constant term of $\Phi$ is
+$Z^2-100-20Q$, of valuation $-h$. Give $s$ sufficiently
+large positive weight. The constant term leads and hence
+$h$ is even. Thus $U/D=U'/D'\equiv1\bmod4$.
+
+### The reflection
+
 We need the stronger displacement inequality
 [(9) in the power test](dd-power-test.md#shift).
-It applies already if $d$ is odd or $U/D\equiv3\bmod4$.
-Suppose therefore that $d$ is even and $U/D\equiv1\bmod4$.
+For odd $d$ it applies directly. Suppose $d$ is even.
 At the original argument, $t+1\equiv a\bmod2$ since it
 differs from $a$ by a multiple of $d$. Also
 $$
@@ -230,9 +266,30 @@ so $v(s)=v(-s)$ identically. Hence $x,y$ are even as well.
 Replace $s$ by the parameter $s^2$, halving $d,m$.
 The same proof applies again if $d$ is still even, since
 the new argument remains a power of 10. Thus we reach
-odd $d$ and still have even $m$. If $U/D\equiv3\bmod4$
-the displacement inequality needed no descent, and we make
-no assertion on the parity of the reduced slope in that case.
+odd $d$ and still have even $m$. In particular the slope
+in lowest terms has even numerator and odd denominator.
+
+### A second use of the odd primes
+
+In fact no prime $p\equiv3\bmod4$ divides $U'$. Otherwise,
+with $h$ as above, give $s$ weight $(h+\theta)/d$ for
+irrational $0<\theta<h$. Then $r$ has weight $\theta$
+and $L$ has positive weight. The term linear in $r$ in
+the part of (6) independent of $L$ is
+$$
+  2\big(Z^2-(10+Q)(20+Q)\big) r .
+$$
+It has weight $-2h+\theta<-h$. Every other nonconstant
+term has weight at least $-2h+2\theta$. This gives a
+unique leading term of odd exponent $d$, impossible.
+
+Similarly **no prime $p\equiv3\bmod4$ divides both $CR'$
+and $Z^2-100$**. Such a prime is coprime to $D'U'$.
+In (6) the constant term vanishes modulo $p$ and the linear
+coefficient just displayed is $-200\bmod p$. Giving $s$
+a sufficiently small positive irrational weight again
+selects the odd exponent $d$. In particular $3\nmid CR'$
+since $Z=10^n$.
 
 ### The displacement
 
@@ -293,12 +350,9 @@ $$
 Indeed $C_Y=U'/D'$ and $C_X=N/(D')^2$ are in lowest terms.
 The primes divide $t+1$ and $t+2$ respectively because
 $p\mid\gcd(d,a)$ and $q\mid\gcd(d,a+1)$.
-Moreover every prime of $D'$ is $1\bmod4$. At such a prime
-the two prefix denominators have equal depth strictly
-greater than that of $c$, since $X,Y$ are units. The
-valuation of $\beta$ is that of $c$, so on clearing that
-common prefix depth the sphere equates the sum of two
-nonzero squares to zero modulo the prime.
+The parity conclusion for limiting slopes follows from
+Section 4, since the slope of the polynomial powers is
+the limiting ratio in the torus reduction.
 
 Assume (V) and $\log(DU)=o(t)$. For sequences with $D$
 bounded, $U$ stays bounded by
