@@ -41,6 +41,8 @@ $$
 Both polynomials are positive just to the right of zero,
 and $1-F_1,F_2$ are nonnegative on the entire positive axis.
 The list and the finite exceptional set are ineffective.
+The [square obstruction and pole signs](a1-js-rays.md#result)
+extend this to fixed polynomial parametrizations of all six blocks.
 
 In more detail, given any unbounded sequence, pass to
 a subsequence with convergent normalized lengths and depths
