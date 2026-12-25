@@ -34,6 +34,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/dd-odd-depth.md](proofs/dd-odd-depth.md) | DD complementary divisibilities, the tail 5 and prime powers of both prefix factors |
 | [proofs/dd-first-factor.md](proofs/dd-first-factor.md) | Removing the surplus from the bound on the first prefix factor |
 | [proofs/dd-odd-slope.md](proofs/dd-odd-slope.md) | DD joint asymptotic bound at 2 and 5 |
+| [proofs/dd-slope-directions.md](proofs/dd-slope-directions.md) | Unconditional restrictions on limiting directions and rational strips for odd DD tails |
 | [proofs/dd-odd-torus.md](proofs/dd-odd-torus.md) | Conditional reduction for small common divisors and finiteness of the tail-5 progression |
 | [proofs/dd-odd-windows.md](proofs/dd-odd-windows.md) | DD dyadic factors, finite exclusions and a canonical calculation |
 | [proofs/a1-two-denominators.md](proofs/a1-two-denominators.md) | General A1 finiteness for fixed prefix denominators |
