@@ -8,7 +8,7 @@ This note assumes **[(V)](window-torus.md#scope)**, the truncated
 height inequality of the December 2026 preprint. The
 [explicit estimates](a1-balanced-windows.md#pure),
 [complementary sign bound](a1-pure-depth.md#small-k) and
-[strict half-slope argument](a1-pure-slope.md#result) are independent
+[strict half-slope argument](a1-moving-slope.md#result) are independent
 of this hypothesis.
 
 Take $b_1=b_2=10^e$, $b_3=10^{e+\delta}j$, $e\ge1$,

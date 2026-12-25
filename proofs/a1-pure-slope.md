@@ -17,6 +17,8 @@ $$
 In particular the limiting upper slope is **strictly below**
 $1/2$ when $e-\delta+\log D=o(\delta)$. The argument is elementary.
 It uses no finite enumeration and we do not compute the constants.
+There is also a [moving-depth version](a1-moving-slope.md#result)
+and an [argument below the half-slope](a1-slope-directions.md#statement).
 Only the part of $j$ assigned to $H-a_3$ enters the error term.
 Indeed [the complementary sign](a1-pure-depth.md#small-k)
 assigns the whole of every prime power of $j$ to one of

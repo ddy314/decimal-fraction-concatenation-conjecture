@@ -45,6 +45,8 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a1-js-torus.md](proofs/a1-js-torus.md) | Conditional finiteness for the near-beta contact wall and two shallow JS shells |
 | [proofs/window-torus.md](proofs/window-torus.md) | A differential test and a torus reduction conditional on the truncated height inequality (V) |
 | [proofs/a1-pure-torus.md](proofs/a1-pure-torus.md) | Conditional finiteness for each fixed $g$ in the pure balanced family |
+| [proofs/a1-moving-slope.md](proofs/a1-moving-slope.md) | The strict half-slope with moving $g$ |
+| [proofs/a1-slope-directions.md](proofs/a1-slope-directions.md) | Unconditional finiteness in every fixed rational strip and finitely many positive limiting directions away from zero for bounded sign data |
 | [proofs/a1-pure-slope.md](proofs/a1-pure-slope.md) | A strict half-slope bound at $g=0$ using the two factors of the sphere |
 | [proofs/window-arithmetic.md](proofs/window-arithmetic.md) | Exact ternary quadratic enumeration for both branches |
 | [proofs/a2-ray24-gap.md](proofs/a2-ray24-gap.md) | Exterior powers, successive minima and the interval certificate |
