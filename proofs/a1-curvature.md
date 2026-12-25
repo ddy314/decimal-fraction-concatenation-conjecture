@@ -21,13 +21,12 @@ $\epsilon>0$ such that, apart from finitely many lifts,
 $$
  \boxed{\begin{aligned}
  &d_2,d_5\le g,\qquad c=2g-n_3\ge1,\qquad \tau=\nu-g\ge1,\\
- &g-k\ge\tau+\tfrac12(1+\log_{10}2)c+\epsilon k,\\
+ &g-k\ge\tau+c+\epsilon k,\\
  &s=2k+1\quad\Longrightarrow\quad 3g\ge4k+\epsilon k.
  \end{aligned}} \tag{1}
 $$
 When $\mathcal K=3$ and $s<2k+1$, we also have
-$3g\ge4k+2\tau+c-o(k)$ on sequences on which $(\tau+c)/k$
-is bounded below by a positive constant. We do not claim
+$3g\ge4k+2\tau+c-o(k)$. We do not claim
 a numerical cutoff.
 Here $d_p=v_p(b_3)-\nu$. In particular no bound on $r$
 or assumption that $s$ realizes the maximum is needed for
@@ -157,17 +156,16 @@ nor a pair of distinct real conjugate ends is possible.
 Consequently we have the
 [regular-function estimate](window-units.md#lemma) and
 $i_p=v_p(b)\le r+o(k)$ by applying it to $w$, since
-$h=2k+r$. As on the wall there is an $\epsilon_0>0$
-with
+$h=2k+r$. In fact by
+[the argument on the real circle](a1-wall-curve.md#circle)
+there is an $\epsilon_0>0$ with
 $$
- \alpha i+\beta f\le r-\epsilon_0 k \tag{3}
+ i_p\le r-\epsilon_0 k \qquad (p=2,5) . \tag{3}
 $$
-outside a finite set. Indeed equality up to $o(k)$ would
-make $w/10^r$ a small coefficient. Then $b$ would be
-algebraic, forcing the Laurent case. But
-$b=10^r(Z^2-w/10^r)$ would become negative for small
-positive $Z$ in the torus, contradicting
-[positivity on the orthant](a1-wall-curve.md#sign).
+Indeed equality up to $o(k)$ would make $w/10^r$ either
+a small coefficient or a function of the angle alone.
+In both cases $b=10^r(Z^2-w/10^r)$ would be negative for
+small positive $Z$ with the coefficient or angle fixed.
 
 ### Both local constraints
 
@@ -178,83 +176,66 @@ $$
 Its real logarithm in base ten is at most
 $-h-\nu-\min(\nu,2k)+O(1)$. At either prime its valuation
 is at least $-\max(2a_p+i_p,a_p+h)$.
-If the second term suffices for the real estimate, we need
-$2g\ge a_p\ge\nu+\min(\nu,2k)-o(k)$. Because $g\le3k/2$
-and $\nu\ge g+1$, this is possible only for
-$a_p=2g+o(k)$ and $\nu=g+o(k)$. Since
-$c_p=2g-a_p\ge c/2$ in every row of the regular table,
-this requires $c+\tau=o(k)$.
-
-First take a sequence where $(c+\tau)/k$ has positive
-limit. Thus for both primes
+We claim that **both** primes must satisfy
 $$
  2a_p+i_p\ge h+\nu+\min(\nu,2k)-o(k) .
 $$
-If $\nu\ge2k$, then $k\ge g$ since $\nu\le3k-g$,
-and this inequality would give $4g\ge6k-o(k)$ by
-$i_p\le r+o(k)$. Hence $\nu<2k$, and
-$$
- 2(g-k)\ge 2\tau+2c_p+r-i_p-o(k).
-$$
-Averaging at the two primes with weights $\alpha,\beta$
-and using (3) gives the middle inequality of (1), since
-$2(\alpha c_2+\beta c_5)\ge(1+\alpha)c$.
-For $\mathcal K=3$, $s<2k+1$, the
-[contact integer formula JS5](a1.md#a1-04) gives
-$x\equiv2\bmod10$, so $i=0$ by reduction. Using
-$r=2k-g$ in the displayed inequality at 2 gives the
-extra conclusion in Section 1.
+To prove it, suppose this fails for one prime by a positive
+multiple of $k$. The other term must then give
+$2g\ge a_p\ge\nu+\min(\nu,2k)-o(k)$.
+Since $g\le3k/2$, $\nu\ge g+1$, we need
+$\nu=g+o(k)<2k$ and $a_p=2g+o(k)$.
 
 <a id="limit"></a>
 
-### When $c+\tau=o(k)$
+### The one-prime equality case
 
-We prove that $g-k$ is still bounded below by a positive
-multiple of $k$. Otherwise we can take a sequence with
-$g\le k+o(k)$. Now $\nu=g+o(k)<2k$, $a_p\le2g$ and
-$i_p\le r+o(k)$, so for both primes
+Define the positive regular function $I=E^2 H F$.
+It is bounded at infinity and satisfies
 $$
- 2a_p+i_p\le h+2\nu+o(k),\qquad a_p+h\le h+2\nu .
+ v_p(I)\ge-o(k),\qquad
+ v_p(I+E^2v)=2\nu+h-2a_p-i_p\ge\delta k
+ \tag{4}
 $$
-Thus
+for some fixed $\delta>0$ by the assumed violation.
+We have identically
 $$
- I=E^2 H F>0
-$$
-is bounded at infinity and has denominator of logarithmic
-size $o(k)$, since $F$ is integral outside 2 and 5.
-In particular $I$ belongs to the small field. Rearranging
-the definition gives
-$$
- b(v+I/E^2)=H v(1+v). \tag{4}
+ b(v+I/E^2)=H v(1+v).
 $$
 
-If $b$ were transcendental over the torus, so would $v$
-be by (4), since $0<I/E^2<1$. Then $v+I/E^2$ would be
-a nonconstant unit on the generic open curve. Indeed it
-cannot vanish there by (4). Its zero and pole distinguish
-the two ends, whereas they must be nonreal conjugates.
+If $I$ belongs to the small field and $b$ is transcendental
+over the torus, then $v$ is transcendental too by this
+identity and $0<I/E^2<1$. But $v+I/E^2$ cannot vanish on
+the generic open curve. Its zero and pole distinguish the
+two ends, whereas they must be nonreal conjugates.
 
-Consequently we are in the Laurent polynomial case.
-By (4) we have
-$$
- 0<I-u^2=(I+Eu)w/H\ll E\,10^{-2k}. \tag{5}
-$$
-The Laurent polynomial $u=Ev$ has largest limiting exponent
-zero and smallest limiting exponent at least
-$-\lim g/k$ by its two finite valuations. The leading
-coefficient $u_0$ is positive and belongs to the small
-field, since the exponent zero comes only from the constant
-monomial. Equation (5) gives $I=u_0^2$ in that field,
-since $\nu-2k\le-g+o(k)$ and the terms of negative
-limiting exponent are exponentially small. Thus $u-u_0$
-is nonzero, negative at the original point, and of size
-at most $10^{-g+o(k)}$. All its monomials have limiting
-exponent exactly $-\lim g/k$, so it is a single monomial.
-Its coefficient is negative. Letting that monomial grow
-on the positive orthant contradicts $u=Ev\ge0$ there.
-This proves the required separation.
+In the Laurent case $I$ is a small coefficient by its
+real and finite bounds. In the remaining nonreal case
+with $I$ outside the small field, the
+[one-prime equality lemma](window-units.md#equality)
+makes $I$ a function of the angle alone. In either case
+keep $I$ positive, fixing an angle if needed. By (4)
+every torus exponent of $I+E^2v$ is strictly positive
+in the direction of the length vector. Take a nearby
+integral direction with the same strict inequalities
+and let its parameter tend to zero through positive
+values. This would give $E^2v\to-I<0$, contradicting
+[positivity on the real product](a1-wall-curve.md#circle).
+This proves the claim.
 
-Combining the two cases by taking convergent subsequences
-gives a uniform positive $\epsilon$ in the second line of
-(1). When $s=2k+1$, substitute $\tau=3k-2g$ to obtain
-the last line. This completes the proof.
+### Deducing the bounds
+
+If $\nu\ge2k$, then $k\ge g$ since $\nu\le3k-g$,
+and the claim would give $4g\ge6k-o(k)$ by (3).
+Hence $\nu<2k$. Put $c_p=2g-a_p$. We obtain
+$$
+ 2(g-k)\ge 2\tau+2c_p+r-i_p-o(k).
+$$
+Choose a prime with $c_p=c$ and use (3). This proves
+the second line of (1) with a uniform positive $\epsilon$.
+When $s=2k+1$, substitute $\tau=3k-2g$ to obtain
+the last line. For $\mathcal K=3$, $s<2k+1$, the
+[contact integer formula JS5](a1.md#a1-04) gives
+$x\equiv2\bmod10$, so $i=0$ by reduction. Using
+$r=2k-g$ and $2c_2\ge c$ at 2 gives the extra conclusion
+in Section 1. This completes the proof.

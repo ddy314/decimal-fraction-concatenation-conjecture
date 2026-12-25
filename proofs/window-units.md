@@ -208,3 +208,116 @@ is at least its smallest, and these give respectively the
 normalized real logarithm and both normalized valuations.
 Applying the local bounds of that lemma to $f^2$ gives
 (1). This proves part 3.
+
+<a id="equality"></a>
+
+## 4. Equality at one finite place
+
+There is a stronger consequence when one regular function
+attains the bound (1) at a prime. We give it in a form
+that includes a sign test.
+
+In the nonreal case of part 3 suppose $f$ is regular and
+$$
+ \log_{10}|f|_\infty\le o(l),\qquad
+ v_p(f)\ge-o(l)\qquad(p=2\ \text{or}\ 5). \tag{3}
+$$
+Then either $f\in F$, or, after a fixed division of the
+torus powers, the following description holds.
+
+* Over an extension of the small constants the affine
+  coordinates are Laurent polynomials in the torus and
+  one extra parameter $t$. We may include $f$ as an
+  additional regular function in this list. Coprimality
+  of $b,x$ holds in the Laurent ring. The real locus of
+  the parameter can be written $|t|=1$ over a real closure.
+* The function $f$ depends **only on $t$**. At the chosen
+  prime $v_p(t)=o(l)$ in any extension of the evaluation.
+  For each regular coordinate $q\ne0$ the limiting
+  $p$-valuation divided by $l$ is the smallest normalized
+  exponent of its torus monomials, with like torus
+  monomials grouped using Laurent polynomials in $t$
+  as coefficients.
+
+For the case $f\in F$ the assertion about $t$ is unnecessary.
+In particular if $q$ is regular and
+$$
+ v_p(q+f)\ge\delta l
+ \quad\text{for some fixed }\delta>0, \tag{4}
+$$
+then for a fixed angle $t$ the value of $q$ tends to $-f$
+when the torus tends to zero in the direction of the
+length exponents, in the nonconstant case. One may use
+a nearby integral direction so that every monomial of
+$q+f$ has strictly positive order. In the split Laurent
+description without any relative parameter, (3) simply
+gives $f\in F$, and (4) gives the same limit using just
+the torus. For $f\in F$ on a nonreal curve one may also
+apply (1) directly to $q+f$.
+
+### Proof
+
+After Section 3 the splitting extension is $F'/F$ on
+constants, quadratic and nonreal in the given ordering.
+We may apply the Laurent coordinate construction of Section 3
+over $F'$. Indeed above each prime of the torus over $F$
+choose $D$ of (2). After extending the constants, the
+components of its pullback still have multiplicity one
+and are away from the zeros of the squared form and the
+common locus of $b,x$ at their generic points. They
+dominate the prime or primes above the given one,
+using conjugation if needed. This is an étale base change.
+The same rescaling therefore gives Laurent coefficients
+over $F'$ for all regular functions in the finite list.
+The horizontal coprimality was geometric.
+
+Write $z$ for this coordinate and $\bar z=A/z$ for its
+conjugate, with $A\in K^\times$. For any regular coordinate
+$q$ write
+$$
+ q=\sum_j m_j,\qquad m_j=a_j z^j,\qquad
+ a_j\in F'[\mathbb T].
+$$
+Every term has real absolute value at most
+$`|q|_\infty\exp(o(l))`$ and $p$-valuation at least
+$v_p(q)-o(l)$ at each extension of the place. To check
+this, use the [derivative estimate](window-curve.md#height)
+for $`\partial=z\,d/dz`$. The bound for $\partial q/q$
+comes from its square downstairs, and iterating on
+even derivatives gives the same bounds for any fixed
+derivative, including odd orders. Each $m_j$ is a fixed
+rational linear combination of those derivatives by
+interpolation on the finite set of integer exponents.
+
+For $q=f$ the opposite modes are conjugate. Their product
+$`a_j a_{-j}`$ lies in $F[\mathbb T]$ and satisfies (3).
+It must be in $F$ since the largest limiting exponent
+is nonpositive and the smallest nonnegative. The same
+holds for the constant term of $f$. Unless $f\in F$
+there is a nonzero pair, and each coefficient in every
+nonzero pair is a unit of $F'[\mathbb T]$, hence a
+monomial times a constant. From $`a_{-j}=\bar a_j A^j`$
+it follows that $A$ itself is a monomial times a constant.
+The constant is positive in the given ordering by
+$z\bar z=A$ at the evaluated point.
+
+Take square roots of the monomial by a fixed division
+of powers and of its positive constant by a constant field
+extension. Absorb the scaling into $t=z/\sqrt A$.
+Then $\bar t=1/t$. The new opposite coefficients of $f$
+are conjugate Laurent monomials with constant product,
+so their torus exponents are zero. At the chosen prime
+the two terms of each such pair have valuations at least
+$-o(l)$ and their product has valuation $o(l)$. A nonzero
+pair with $j\ne0$ now gives $v_p(t)=o(l)$. Here the fixed
+algebraic extensions of the small field have valuations
+of size $o(l)$ on any fixed nonzero element, by the local
+root bounds for its polynomial and the reciprocal polynomial.
+
+Finally for any $q$ the bounds on the individual modes
+still apply after this rescaling, since the evaluated modes
+are unchanged. Within each $a_j$ the torus exponents are
+separated, and $v_p(t)=o(l)$. The term bounds and the
+triangle inequality therefore identify $v_p(q)/l$ in
+the limit with the least torus exponent. This proves the
+assertions and the stated consequence of (4).

@@ -28,7 +28,7 @@ $$
 There is also an absolute $\epsilon>0$ such that outside
 a finite set
 $$
- \boxed{g+(1+\log_{10}2)c+\tau\le (5-\epsilon)r.} \tag{1a}
+ \boxed{g+2c+\tau\le (5-\epsilon)r.} \tag{1a}
 $$
 In particular the upper slope five is separated even
 when both $c$ and $\tau$ are small. No effective threshold
@@ -327,8 +327,55 @@ so $w/10^r$ belongs to the small field. This places $b$
 in the torus field, forcing the Laurent case of Section 2.
 It contradicts the last conclusion of Section 3.
 
-Finally $2(\alpha c_2+\beta c_5)\ge(1+\alpha)c$ since
-one of $c_2,c_5$ equals $c$ and the other is at least
-$c/2$. Take the weighted sum of the two estimates in (1).
-The strict saving $\epsilon_0 g$ absorbs the sublinear error,
-giving (1a).
+This gives a strict improvement in the weighted sum of
+the two estimates in (1). To retain the full coefficient
+of $c$ we separate the two primes next.
+
+<a id="circle"></a>
+
+## 5. Equality at one prime
+
+We record a strengthening which also applies with the
+same conic and affine identity on the curvature shell.
+When a regular function satisfies
+[(3) of the equality lemma](window-units.md#equality)
+at either prime and lies outside the small field, that
+lemma gives Laurent polynomials on a torus times a
+**fixed real circle** in the nonreal case. The positivity
+argument of Section 3 then holds on the entire product
+of the positive orthant and that circle.
+
+Indeed over a real closure write the circle as $|t|=1$
+and parametrize it by $t=(1+\mathrm i q)/(1-\mathrm i q)$
+with $q$ real and $\mathrm i^2=-1$.
+After this substitution the affine coordinates are real
+rational functions, with denominators nonvanishing on
+the real chart. The change of parameter is birational,
+and $b,x$ have no common divisor on this chart by the
+geometric coprimality of the lemma. We can use the
+two-segment argument in the variables of the positive
+orthant together with $q$. A positive instance exists in
+the chart by transfer, since the original parameter is
+generic and the additional constants are algebraic.
+This proves nonnegativity of $b,v$ everywhere on the
+product, including the omitted point by continuity.
+Any strict sign of the function depending only on $t$
+at the original point can be realized by fixing an angle
+in the chart, again by transfer.
+
+It follows that for some $\epsilon_1>0$ and both primes
+separately,
+$$
+ i_p\le r-\epsilon_1 g
+$$
+outside a finite set on the regular wall. Otherwise take
+$i_p=r+o(g)$ and apply the equality lemma to $w/10^r$.
+If this is small in height then $b$ is algebraic and we
+are in the Laurent case, already excluded for a monomial
+$w$. Otherwise fix a real angle where $w/10^r$ is positive.
+Then $b=10^r(Z^2-w/10^r)$ becomes negative for small positive
+$Z$, a contradiction. Using the prime with $c_p=c$ in (1) and absorbing
+the sublinear error now gives (1a). The argument proves the
+same separation of $i_p$ from $r$ with $k$ as scale whenever the conclusions
+of Sections 2 and 3 about the fibre hold and $k,g$ are
+comparable.
