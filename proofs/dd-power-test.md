@@ -43,6 +43,9 @@ Here are consequences for actual lifts.
   the set of length pairs $(t+1,k)$ is a
   [finite union of arithmetic progressions up to a finite set](#progressions).
 
+A further [descent by reflection](dd-odd-descent.md#result)
+extends the high-depth strip theorem to arbitrary bounded $D$
+and gives $t\ll\log(2D)$ there under (V) when $b_1\ge b_2$.
 The finiteness statements have no explicit cutoff. In particular
 they do not prove emptiness. The two arithmetic tests below are
 independent of (V) once a polynomial identity is given.

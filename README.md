@@ -35,6 +35,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/dd-first-factor.md](proofs/dd-first-factor.md) | Removing the surplus from the bound on the first prefix factor |
 | [proofs/dd-odd-slope.md](proofs/dd-odd-slope.md) | DD joint asymptotic bound at 2 and 5 |
 | [proofs/dd-slope-directions.md](proofs/dd-slope-directions.md) | Unconditional restrictions on limiting directions and rational strips for odd DD tails |
+| [proofs/dd-odd-descent.md](proofs/dd-odd-descent.md) | Reflection of the sphere, exclusion of square constants, and bounds on the prefix ratio at high depth |
 | [proofs/dd-power-test.md](proofs/dd-power-test.md) | Two binomial tests, displacement on a ray, and a conditional bound on the last length at arbitrary dyadic depth |
 | [proofs/dd-odd-torus.md](proofs/dd-odd-torus.md) | Conditional reduction for small common divisors and finiteness of the tail-5 progression |
 | [proofs/dd-odd-windows.md](proofs/dd-odd-windows.md) | DD dyadic factors, finite exclusions and a canonical calculation |
