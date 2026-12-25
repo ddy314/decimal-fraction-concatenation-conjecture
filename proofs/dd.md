@@ -41,6 +41,8 @@ For the following refinements write $D=\gcd(b_1,b_2)$, $X=b_1/D$, $Y=b_2/D$, $U=
 - In the high ranges let $P_1,P_2$ be the largest prime powers in $X,Y$ respectively, with value 1 at the integer 1. The [first factor](dd-first-factor.md#result) and [second factor](dd-odd-depth.md#second) bounds give $`m_2\ll 1+\log_{10}(DU\min(X/P_1,Y/P_2))`$ even for unbounded surplus. If $\log(DU)=o(m_2)$, both $X$ and $Y$ must split into two coprime factors of exponentially growing size.
 - At arbitrary prefix ratio and surplus, the [joint slope bound](dd-odd-slope.md#statement) applies when $\log D=o(m_2)$. Put $`\alpha_0=\log_{10}2`$ and $`\lambda_0=(\log_{10} b_1)/m_2`$. Then $\alpha_0 w+(1-\alpha_0)v_5(b_1)\le\lambda_0(1-\lambda_0)m_2+o(m_2)\le m_2/4+o(m_2)$. Under $\log(DU)=o(m_2)$ in the high ranges the [surplus bound](dd-odd-slope.md#surplus) gives $`k_{12}\le(7/4+o(1))m_2`$ for any splitting of $X,Y$. Both asymptotic bounds are ineffective.
 
+**Conditional reduction.** Assuming [the truncated height inequality (V)](window-torus.md#scope), the [one-variable argument](dd-odd-torus.md#results) gives $n_3=o(m_2)$ and positive rational limiting ratios for $`(\log_{10} b_1)/m_2`$ and $`k_{12}/m_2`$ on convergent sequences with $\log D=o(m_2)$. The possible $m_2\equiv33\bmod42$ progression above is then finite. This gives no explicit cutoff.
+
 <a id="suffix"></a>
 **3. Closed finite-suffix sublayers (unbounded $b_1$ and numerator lengths).**
 - One-digit even tail $b_3 \in \lbrace 2, 4, 6, 8 \rbrace$ with $v_2(b_3) > \max(v_2(b_1), v_2(b_2))$: reduced to $4$ triples and cleared across $7{,}020$ rows.

@@ -34,12 +34,15 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/dd-odd-depth.md](proofs/dd-odd-depth.md) | DD complementary divisibilities, the tail 5 and prime powers of both prefix factors |
 | [proofs/dd-first-factor.md](proofs/dd-first-factor.md) | Removing the surplus from the bound on the first prefix factor |
 | [proofs/dd-odd-slope.md](proofs/dd-odd-slope.md) | DD joint asymptotic bound at 2 and 5 |
+| [proofs/dd-odd-torus.md](proofs/dd-odd-torus.md) | Conditional reduction for small common divisors and finiteness of the tail-5 progression |
 | [proofs/dd-odd-windows.md](proofs/dd-odd-windows.md) | DD dyadic factors, finite exclusions and a canonical calculation |
 | [proofs/a1-two-denominators.md](proofs/a1-two-denominators.md) | General A1 finiteness for fixed prefix denominators |
 | [proofs/a1-boundary-depth.md](proofs/a1-boundary-depth.md) | A1 relative bounds on the three first JS boundaries |
 | [proofs/a1-contact-windows.md](proofs/a1-contact-windows.md) | A1 contact wall, radius and curvature inequalities and finite checks |
 | [proofs/a1-balanced-windows.md](proofs/a1-balanced-windows.md) | A1 effective length bounds and pure equal prefixes |
 | [proofs/a1-pure-depth.md](proofs/a1-pure-depth.md) | Moving exponents and the two factors of the sphere when $\delta>g$ |
+| [proofs/window-torus.md](proofs/window-torus.md) | A differential test and a torus reduction conditional on the truncated height inequality (V) |
+| [proofs/a1-pure-torus.md](proofs/a1-pure-torus.md) | Conditional finiteness for each fixed $g$ in the pure balanced family |
 | [proofs/a1-pure-slope.md](proofs/a1-pure-slope.md) | A strict half-slope bound at $g=0$ using the two factors of the sphere |
 | [proofs/window-arithmetic.md](proofs/window-arithmetic.md) | Exact ternary quadratic enumeration for both branches |
 | [proofs/a2-ray24-gap.md](proofs/a2-ray24-gap.md) | Exterior powers, successive minima and the interval certificate |
