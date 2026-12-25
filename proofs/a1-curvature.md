@@ -30,7 +30,10 @@ $3g\ge4k+2\tau+c-o(k)$. We do not claim
 a numerical cutoff.
 Here $d_p=v_p(b_3)-\nu$. In particular no bound on $r$
 or assumption that $s$ realizes the maximum is needed for
-the finiteness assertion.
+the finiteness assertion. In the residual range the
+[fixed plane curve argument](a1-js-polynomial.md#result)
+reduces the two normalized denominators to finitely many
+pairs of rational polynomials and forces rank one.
 
 We retain $H=10^h$, $h=2k+r$, $G=10^g$, $Z=10^k$,
 $E=10^\nu$, $P=10b+1$, $m=m_3$, $n=n_3=m-g$,

@@ -37,7 +37,7 @@ is obtained.
 There is also a restriction on the underlying algebraic family.
 Over the [decimal torus at scale $g$](window-torus.md#scale)
 of the length parameters, every sequence after taking limits
-and a generic point as there has one of two descriptions.
+and a generic point as there first gives one of two descriptions.
 
 * All three numerators and both $b=b_1$, $v=u/10^\nu$
   are Laurent polynomials in divided decimal powers.
@@ -56,8 +56,9 @@ and a generic point as there has one of two descriptions.
 
 The proof rules out a split multiplicative group as generic
 fibre. On such a fibre it matters that $b,x$ come from
-a reduced fraction. We do not rule out the two alternatives
-in this statement.
+a reduced fraction. The [fixed plane curve argument](a1-js-polynomial.md#fibre)
+then rules out the second alternative, using just the results
+of this note and a two-dimensional differential over $\mathbb Q$.
 
 <a id="fibre"></a>
 
