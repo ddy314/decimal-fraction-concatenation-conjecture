@@ -30,6 +30,9 @@ $$
  B=(10b+5)/3,\qquad n=2 .
 $$
 
+The [dyadic coefficient descent](dd-dyadic-gap.md#result)
+subsequently rules out the one-variable identity in full,
+giving $t\ll\log(2D)$ under (V).
 No explicit cutoff or emptiness of that progression is asserted.
 The [two binomial tests and second height scale](dd-power-test.md#result)
 give further conclusions, including $n\ll1+\log(DU)$ at every depth.

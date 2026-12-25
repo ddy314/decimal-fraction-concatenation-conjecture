@@ -24,8 +24,9 @@ $w=v_2(5(10^t b_1+b_2)+c)$.
   the bound improves to $t\ll\log(2D)$ in this range
   by [the cofactor estimate](dd-power-test.md#radical).
 
-These are ineffective results. In particular (1) still
-allows $D$ or $U$ to grow exponentially in $t$.
+These are ineffective results. The separate
+[coefficient argument](dd-dyadic-gap.md#result) removes
+the restriction $w\ge2$ and removes $U$ from (1).
 The proof excludes the reversed order left by
 [the reflection estimate](dd-odd-descent.md#result).
 It uses the **coordinates on the sphere**, including the
