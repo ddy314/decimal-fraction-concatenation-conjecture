@@ -45,6 +45,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a1-balanced-windows.md](proofs/a1-balanced-windows.md) | A1 effective length bounds and pure equal prefixes |
 | [proofs/a1-pure-depth.md](proofs/a1-pure-depth.md) | Moving exponents and the two factors of the sphere when $\delta>g$ |
 | [proofs/window-units.md](proofs/window-units.md) | Relative Laurent coordinates and reduction of the two missing points under (V) |
+| [proofs/a1-shell-low.md](proofs/a1-shell-low.md) | Reduction to shallow first depths on both pure-second-block shells with $n_3\le2g$, $v_5(b_3)\ge\nu$ under (V) |
 | [proofs/a1-shell-depth.md](proofs/a1-shell-depth.md) | Conditional finiteness on both first shells for exceptional tail depths with arbitrary first dyadic depth |
 | [proofs/a1-js-polynomial.md](proofs/a1-js-polynomial.md) | Fixed polynomial parametrizations and exclusion of nonreal ends on the ordinary JS boundaries under (V) |
 | [proofs/a1-curvature.md](proofs/a1-curvature.md) | Conditional finiteness on both sides of the shallow first curvature shell for $k\ge g$ |
