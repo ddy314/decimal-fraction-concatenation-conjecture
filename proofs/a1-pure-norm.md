@@ -23,6 +23,10 @@ On the other side $\delta>g$ one still needs
 $L=2\delta$ and $\delta-g=o(e)$ on any infinite sequence
 by that inequality. No effective threshold is obtained.
 
+The [odd-prime and angular tests](a1-pure-inert.md#result)
+further separate $L/e$ from 2 and give two displacement
+restrictions on these polynomial identities.
+
 The argument after the reduction to one variable is independent
 of (V). It compares the real and dyadic sizes at the *same*
 normalization of the word, where $10EGZ$ has size one.
