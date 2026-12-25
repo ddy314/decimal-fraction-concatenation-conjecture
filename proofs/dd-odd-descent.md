@@ -37,7 +37,9 @@ permits descent to odd degree in the case needed for the stronger
 [dyadic displacement estimate](dd-power-test.md#shift).
 The [odd-prime argument](#inert) also forces every prime
 of $DU/\gcd(D,c)^2$ to be $1\bmod4$ in these identities.
-These bounds do not decide the remaining reversed order.
+The [two-weight argument](dd-two-weights.md#result)
+uses the reflection step here and rules out the reversed
+order as well when $\log(DU)=o(t)$ under (V).
 
 <a id="square"></a>
 
