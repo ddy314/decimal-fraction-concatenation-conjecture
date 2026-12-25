@@ -8,7 +8,10 @@ For the qualitative bounds on the infinite tails, see
 The elementary bounds here are independent of that argument.
 Under the separate hypothesis (V), [the curve argument](a1-js-torus.md#result)
 gives finiteness for the full near-beta part of the contact
-wall and for the [shallow shell families](#shallow).
+wall and for the [shallow shell families](#shallow). The
+[depth argument](a1-wall-depth.md#result) under the same
+assumption treats failure of `(2S)` with $n\le2g$.
+Its [six-term estimate](a1-wall-depth.md#six) is unconditional.
 
 <a id="complement"></a>
 
