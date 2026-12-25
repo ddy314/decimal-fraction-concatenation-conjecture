@@ -35,6 +35,12 @@ rational slope. It reduces the exceptional sequences to
 **one-variable rational identities**, even when all numerators
 and the coprime part of the third denominator move.
 
+The [real and dyadic norm comparison](a1-pure-norm.md#result)
+sharpens (1) for $\delta\le g$ and gives a parity restriction
+for every $g$. On prescribed arithmetic rays a
+[separate homogeneous argument](a1-pure-rays.md#result)
+can give the rational point reduction unconditionally.
+
 ### The conic
 
 Use $E=10^e$, $M=10^\delta$, $G=10^g$, $Z=10^k$ and
