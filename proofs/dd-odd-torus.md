@@ -31,6 +31,8 @@ $$
 $$
 
 No explicit cutoff or emptiness of that progression is asserted.
+The [two binomial tests and second height scale](dd-power-test.md#result)
+give further conclusions, including $n\ll1+\log(DU)$ at every depth.
 
 ### Parameters
 
