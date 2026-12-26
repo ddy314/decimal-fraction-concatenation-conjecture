@@ -37,6 +37,9 @@ Passing those tests suffices. The outstanding problem is to exclude
 the band $5z<k<174z/31$ together with the remaining tests for this
 vector. Its first coordinate must be of order $1/z$ even though (2)
 only bounds it by a constant.
+For the original point the [scalar rotation](a2-ray24-compact-direction.md)
+gives an effective lower bound on the coefficient height of every
+additional projective equation on a fixed quadric.
 
 ## A fixed volume and a fixed norm
 

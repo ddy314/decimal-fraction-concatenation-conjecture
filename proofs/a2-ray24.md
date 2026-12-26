@@ -50,6 +50,11 @@ In a [ternary lattice of fixed covolume](a2-ray24-compact.md) even
 a relaxation that allows the branch offset to vary has at most one
 point in the target region per sign branch and odd offset class.
 Only one such class is needed for the original problem.
+Rotating the scalar $X+sk$ gives a [fixed projective quadric](a2-ray24-compact-direction.md).
+On it every additional homogeneous equation at a solution obeys
+an unconditional power lower bound for its coefficient height at
+fixed degree. There is also a two-exponent bound for all bilinear
+forms on the three rotated coordinates.
 For angular vectors the [two-logarithm bound](a2-ray24-angular-effective.md)
 grows effectively with $E$. A [binary quartic](a2-ray24-angular-thue.md)
 removes $E$ from the equation for the Gaussian pair and gives an

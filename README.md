@@ -80,6 +80,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-fourth-root.md](proofs/a2-ray24-fourth-root.md) | A scalar residue, square test and exact Gaussian image of the fourth-precision lattice |
 | [proofs/a2-ray24-fourth-sieve.md](proofs/a2-ray24-fourth-sieve.md) | All-exponent short-vector exclusion and reconstruction by two centred residues |
 | [proofs/a2-ray24-compact.md](proofs/a2-ray24-compact.md) | A ternary lattice of fixed covolume and a separation bound with variable branch offset |
+| [proofs/a2-ray24-compact-direction.md](proofs/a2-ray24-compact-direction.md) | One congruence at 5, arbitrary projective equations and bilinear relations between two scalar rotations |
 | [proofs/a2-ray24-angular-effective.md](proofs/a2-ray24-angular-effective.md) | Effective angular growth and spacing from a reduced pair of 5-adic logarithms |
 | [proofs/a2-ray24-angular-thue.md](proofs/a2-ray24-angular-thue.md) | An angular Thue equation and a uniform power bound in the split case |
 | [proofs/a2-ray24-angle-directions.md](proofs/a2-ray24-angle-directions.md) | Seven split directions at most in the stated ball, and a forced dihedral quartic on a smooth genus-one curve |
