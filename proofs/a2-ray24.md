@@ -1140,6 +1140,14 @@ $$
 
 lifts into the discriminant $6$ division quaternion algebra $B_6 = (-1, 51)/\mathbb{Q}$ with bounded denominator and constant reduced norm $31/m$ ($m = -31 \beta \neq 0$). Any fixed rational lift $u = P(\Theta, \bar{\Theta})$ along a congruence $E \equiv e \pmod{3 d}$ or fixed cyclic unit orbit $q_0 \varepsilon^j$ in $B_6$ is effectively bounded via valuation parity on $Q[a, b]$ and $S$-unit approximation via [Calegari–Dimitrov–Tang Theorem 1.1](https://arxiv.org/abs/2510.04156).
 
+The [ideal-class calculation](a2-ray24-digit-quaternion-templates.md)
+certifies the coverage by 480 templates. In each of their
+[congruence lattices](a2-ray24-digit-quaternion.md) two coprime
+homogeneous equations on a short vector give an effective upper
+bound on the exponent. On any [single rational plane](a2-ray24-digit-quaternion-planes.md)
+a second independent short vector would supply the second equation.
+One isolated direction remains possible.
+
 ---
 
 ### Quartic Reciprocity and Global Unbounded Integer Counterexample at $E = 3$
