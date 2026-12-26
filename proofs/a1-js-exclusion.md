@@ -20,12 +20,13 @@ $S=10^q$, and $b=b_1$. In both ranges,
 $$
  \boxed{M<2m,\qquad \deg \gcd(b,TV)\ge M-m.} \tag{1}
 $$
-On the **first wall**, [Section 9](#square) proves
-$$
-                             \boxed{s'=2k'.}
-$$
-In particular $2k-s$ is bounded on the stated wall under
-[(V)](window-torus.md#scope), by the finite list of families.
+On the **first wall**, [Section 9](#square) forces
+$s'=2k'$ and [Section 11](#equal) excludes this equality.
+Thus **there are no such polynomial families on the first
+wall with $n_3\le2g$**. In particular the lifts in this
+range form a finite set under [(V)](window-torus.md#scope)
+by the fixed-family theorem. The cutoff is ineffective.
+
 On the **curvature shell** [Section 7](#twosides) gives
 $k\le(13/16-\epsilon_2)g$ outside a finite set under the
 same hypothesis, for an absolute $\epsilon_2>0$.
@@ -1097,3 +1098,357 @@ $$
 $$
 which is impossible since $N_Y=h'+e>3h'/2$
 and $\deg\bar A\le h'$. This proves (18).
+
+<a id="numerator"></a>
+
+## 10. The numerator of the limiting third denominator
+
+In **both** ranges of Section 1, let $u_0=u(0)$ in the variable
+$t$. Then
+$$
+               \boxed{\quad v_\ell(u_0)\le0\quad(\ell\ne2,5).\quad} \tag{24}
+$$
+This uses coprimality at the integer evaluations. It is
+important here to include the small odd primes as well.
+
+For suppose $`v_\ell(u_0)>0`$. At any nonnegative weight with
+$v(A)=0$ we have $`v(u)=v_\ell(u_0)`$. Indeed $D$ and $B/u_0$
+from Section 6 have constant term 1 and divide $A$ and
+$A+1/(10H)$ respectively, both of Gauss valuation zero.
+Thus $`w_\ell\ge0`$ would give $v(V)>0$ at $`w_\ell`$,
+contrary to (12). Hence $`w_\ell<0`$ and at weight zero
+$$
+                    \bar A=1,\qquad \bar V=0 .
+$$
+Now $b_3=EGTV$ has positive valuation at every integer
+evaluation in the family, so the Gauss valuation of $z$ is
+at most zero. Consequently $X_3=z/(TV)$ has negative valuation.
+The affine intercept $10^s(C-W)$ of
+[the word identity](a1-js-rays.md#setup) has nonnegative
+valuation since $A$ is integral at this weight and the length
+monomials are units. Thus the
+[homogeneous reduction of the sphere](a1-js-rays.md#square)
+applies verbatim and would make
+$$
+ \Phi=(10H+1)^2+20HZ^2(1-G^{-1})+Z^2-Z^2/G^2
+$$
+a square over the algebraic closure of the residue field,
+as a Laurent polynomial in $S$.
+
+To see directly why this is impossible in every such
+characteristic, the square root with leading sign $10H$
+starts at infinity with
+$$
+                 10H+Z^2-Z^4/(20H).
+$$
+These three coefficients are nonzero since $\ell\ne2,5$.
+At zero the expansion up to degree $2k'+a$ is, up to sign,
+$$
+       \sqrt{-1}\,\frac ZG
+                    \left(\sqrt{1-G^2/Z^2}-G^2/2\right)
+$$
+as in the linked calculation. Formal square roots of series
+with constant 1 require only division by 2. All terms below
+degree $2k'+a$ have degrees odd multiples of $a$. Thus $2k'$
+is an odd multiple of $a$ by the second term at infinity.
+But $2k'-r'$ occurs as well, so $r'$ must be an even
+multiple of $a$. This leaves the even multiple $2k'+a$
+strictly between $2k'$ and $h'=2k'+r'$, where there are
+no terms. Yet $-G^2/2$ gives a nonzero coefficient there.
+This proves (24).
+
+<a id="equal"></a>
+
+## 11. The first wall has no polynomial family
+
+Assume now that we have a family on the first wall in
+Section 1. By (18), $s'=2k'$. We continue to use
+(5) and (19) and write
+$$
+ \begin{gathered}
+ L=2k',\qquad J=2k-s\ge0,\qquad d=10^{-J},\qquad
+ \Lambda=10^J\varepsilon^2,\qquad J\ \text{constant},\\
+ p=3a+\tau,\quad e=3a+2\tau,\quad
+ L=4a+2\tau,\quad h'=L+a,\quad
+ N_Y=2L,\quad N_X=2L-\tau .
+ \end{gathered} \tag{25}
+$$
+In particular the order of $A^2K^2$ in (19) is at least
+$2N_X=4L-2\tau$. From Section 4 we have
+$$
+      5/8\le u_0=1-d\big(1/8+(1/2-W_0)f_0\big)<1 .
+$$
+Its reduced numerator exceeds 1. Therefore (24) gives
+a prime **2 or 5** with $`v_\ell(u_0)>0`$. We exclude both
+possibilities.
+
+### The weights
+
+Use $w_A,w_H,w_Z,w_G$ from Section 9 at the chosen prime,
+and put
+$$
+              w_B=\max(w_A,w_H),\qquad
+              w_0=\max(w_B,w_Z).
+$$
+For $w\ge w_B$ we have
+$$
+                    v(u)=v_\ell(u_0)>0
+$$
+by the same two factors as in Section 10. If $w_A\ge w_H$
+then (12) gives $`\nu_v\ge v_\ell(u_0)`$ at $w_A$. In
+particular if $w_A\ge\max(w_H,w_Z)$, then at $w_A$
+$$
+             v(\delta)=2v(\varepsilon)+J+\nu_v
+                         >2v(\varepsilon)\ge0 . \tag{26}
+$$
+
+The coefficients $b(0),x(0),y(0)$ taken in $S$ are integral
+at 2 and 5 by the integer evaluations. In addition
+$$
+             y(0)\equiv-1\pmod\ell . \tag{27}
+$$
+Indeed (19) gives $y=(E/G)(x+1)-1-10^s l$.
+Since $\deg l\le a<L$, the last term vanishes at $S=0$.
+The first also vanishes if $\tau>0$ and has constant
+coefficient divisible by $\ell$ if $\tau=0$, since then
+$E/G$ is a fixed decimal power at least 10.
+
+<a id="positive-two"></a>
+
+### The prime 2
+
+At $w_Z$ we claim $v(V)>v(P)$, where $P=10b+1$.
+Write $d_g=-g_v(w_Z)>0$, using $w_G<w_Z$. Then
+$v(\delta)=d_g-1$ and $v(\Lambda)=J$ there. At every weight
+$$
+              v(P)=\min(0,v(A)-v(\delta))
+$$
+since $1+10b(0)$ is a unit.
+
+If $w_Z\ge w_H$ then $v(u)-v(A)\ge v_2(u_0)$ at $w_Z$.
+This is immediate when $w_Z\ge w_A$. Otherwise move from
+$w_A$ down to $w_Z$. The valuation of $u$ decreases by
+at most $m(w_A-w_Z)$ and that of $A$ by at least
+$L(w_A-w_Z)$, where $m<L$. Thus
+$$
+            v(V)-v(P)=J+v(u)-v(A)>0.
+$$
+If $w_Z<w_H$ then $w_A<w_H$ by (26), and
+$w_H-w_Z=(1-d_g)/h'<1/h'$. Hence at $w_Z$
+$$
+             v(u)\ge v_2(u_0)-m(w_H-w_Z)>0,\qquad
+             \nu_v=d_g-1-J<0 .
+$$
+This also gives the claim.
+
+Now move a little below $w_Z$, keeping $g_v<0$ and
+$v(V)>v(P)$ by continuity. Since $k_v>0$, both $10bZ$
+and $G^{-1}$ have valuation strictly above $v(P)$.
+The [dyadic conic test](window-dyadic-norm.md#conic)
+contradicts the [norm identity for the discriminant](a1-js-rays.md#offsets).
+Thus the prime must be 5.
+
+<a id="positive-five"></a>
+
+### The first nonconstant reduction of $Y$ at 5
+
+We prove
+$$
+                       v(Y)\ge0\quad\text{at }w_0. \tag{28}
+$$
+At 5 use the substitution $t=10^w z_*$ from Section 9.
+Write $j$ for the residue of $10^J$, so $j=0$ or 1.
+For any $w>w_0$ we have
+$$
+ \bar A=1,\quad v(\delta)>0,\quad g_v<0,\quad
+ E_*=v(\varepsilon)>0,\quad v(\Lambda)=2E_*+J .
+$$
+The coefficient of $t^a$ in $l=1/2+\theta-W$ is the
+coefficient of $\theta$ multiplied by $1+10b(0)$, since
+$W=(H-b)/10^r$. This is a unit multiplier. Thus
+$$
+       v(l)\le v(\theta)<v(\chi),\qquad
+       \mu=v(\varepsilon l)>0
+$$
+where for positivity use $\varepsilon l=J_1-1+\varepsilon/2$.
+
+If (28) fails, continuity and $Y(0)=1$ in $t$ give a
+weight $w>w_0$ with $v(Y-1)=0$. Then $\bar Y$ is nonconstant,
+with $\deg\bar Y<2L$ as the top term $y(0)\Lambda$ has
+positive valuation. In (19) the terms through value
+$\min(\mu,2E_*)$ in $K^2$ are
+$$
+          -2Y\varepsilon l(Y-1)+2Y\Lambda-\varepsilon^2Y^2/4 .
+          \tag{29}
+$$
+Indeed use
+$$
+ \begin{aligned}
+ X+\delta Y/G&=Y+\varepsilon l+\varepsilon\chi(Y-1)+\Lambda,\\
+ J_1&=1+\varepsilon l-\varepsilon/2 .
+ \end{aligned}
+$$
+In the sphere term $\varepsilon J_1^2(X/A)^2$ one can
+replace $X$ by $Y$ and $J_1/A$ by 1 since
+$v(X-Y)\ge\min(\mu,2E_*)$ and $v(\delta)\ge\mu$.
+Also $v(\delta V)=v(\Lambda u)>2E_*$.
+
+The reduction at the indicated value must vanish modulo
+$z_*^{2N_X}$ by (19), since $\bar A=1$.
+If $\mu<2E_*$ this is impossible. After removing the unit
+$\bar Y$, the first term in (29) reduces up to a scalar to
+a nonzero polynomial of degree at most $3L+a<2N_X$.
+Otherwise write $L_1$ for the reduction of $10^{-E_*}l$
+of degree at most $a$, and put $Q=(\bar Y-1)/z_*^L$,
+a polynomial of degree less than $L$. Dividing by
+$2\cdot10^{2E_*}\bar Y$ in the leading calculation gives
+$$
+              (L_1+z_*^L/8)Q
+                     \equiv j-1/8\pmod{z_*^{2L-2\tau}} . \tag{30}
+$$
+The right side is nonzero in $\mathbb F_5$ for both $j$.
+Write $L_1Q=j-1/8+z_*^L B_1$ with $\deg B_1\le a$.
+Then $B_1+Q/8$ vanishes modulo $z_*^{L-2\tau}$.
+Multiplying by $L_1$ gives the exact identity
+$$
+                         L_1B_1=-(j-1/8)/8 ,
+$$
+since $L-2\tau=4a>2a$. Thus $L_1,B_1$ are nonzero
+constants, impossible in $L_1Q=j-1/8+z_*^L B_1$ by the
+degree of $Q$. This proves (28).
+
+<a id="above-Z"></a>
+
+### If the maximum weight exceeds $w_Z$
+
+Take $w=w_0>w_Z$ at 5. Then $E_*=v(\varepsilon)>0$,
+$v(\delta/G)>0$, $v(\Lambda)=2E_*+J$ and
+$v(\Lambda u)>2E_*$. Write $h_1=\bar J_1-1$.
+By (26) there are just two possibilities.
+
+* If $w=w_A$ then $v(\delta)>2E_*$ and $h_1=\bar A-1\ne0$.
+* If $w=w_H$ then $w_A<w_H$ and $h_1=z_*^{h'}$.
+
+In both cases (28) and (19) yield
+$$
+     (\bar Y+h_1)^2-(1+h_1)^2\bar Y^2
+                               \equiv0\pmod{z_*^{2N_X}}.
+$$
+Taking the sign at zero gives $h_1(\bar Y-1)=0$ exactly
+since $h'+2L<2N_X$. Hence $\bar Y=1$.
+
+First take $w=w_A$. Set $F=Y-1+\varepsilon/2$.
+Then $v(F)>0$ and $X=A+F+\Lambda+\delta-\delta/G$.
+The terms in (19) through value $\min(v(F),2E_*)$
+give
+$$
+               K^2\equiv
+          2A\big((1-A)F+\Lambda-\varepsilon^2 A/8\big)
+$$
+up to terms of strictly larger value. Indeed
+$Y^2+\varepsilon(X/A)^2$ agrees with
+$1+2F+\varepsilon^2/4$ to this precision.
+If $v(F)<2E_*$, reduction would make the product of $h_1$
+and the leading part of $F$ vanish modulo $z_*^{2N_X}$,
+again impossible by degree. Thus $v(F)\ge2E_*$.
+Write $h_1=z_*^L H_1$ and
+$\overline{10^{-2E_*}F}=z_*^L Q_1$, with $Q_1$ of
+degree at most $L$. Using $h'+2L<2N_X$ once more gives
+the polynomial identity
+$$
+                     H_1(Q_1+z_*^L/8)=j-1/8.
+$$
+This forces the coefficient of degree $L$ in $Q_1$ to be
+$-1/8$. But that coefficient is $-j$ by (27), impossible.
+
+Next take $w=w_H$. Put $F=Y-1$. In this case $\bar A=1$
+and $\bar X=\bar J_1$. The terms in (19) through value
+$\min(v(F),E_*)$ give
+$$
+         K^2\equiv
+           2J_1\big((1-J_1)F+\varepsilon(1-J_1^3)/2\big)
+$$
+up to terms of strictly larger value. Here use
+$X+\delta Y/G=J_1+F+\varepsilon/2+\Lambda+(\delta/G)F$.
+As before $v(F)\ge E_*$. Now
+$$
+           h_1\,\overline{10^{-E_*} F}
+             \equiv z_*^L(1-(1+h_1)^3)/2
+                           \pmod{z_*^{2N_X}} .
+$$
+But the coefficient on the right at degree $L+2h'$
+is $-3/2$, nonzero at 5, and
+$$
+                        h'+2L<L+2h'<2N_X .
+$$
+This also contradicts the degree on the left.
+
+<a id="at-Z"></a>
+
+### If the maximum weight is $w_Z$
+
+It remains to take $w=w_0=w_Z$ at 5. Now $\varepsilon$
+reduces to $z_*^L$, $\delta/G$ has positive valuation
+and $v(\Lambda u)>0$. For this calculation use only
+reductions, omitting bars. Thus
+$$
+ \begin{gathered}
+       A=1-\varepsilon W,\qquad J_1=A+\varepsilon\theta,
+       \qquad \theta\in\{0,z_*^a\},\qquad \theta W=0,\\
+       l=1/2+\theta-W,\qquad X=Y+\varepsilon l+j\varepsilon^2 .
+ \end{gathered}
+$$
+Indeed if $\theta\ne0$ then $w_H=w_Z$ and $w_A<w_H$
+by (26). Use (28) and set
+$$
+             P_1=(Y-1)/\varepsilon+1/2,\qquad
+             \deg P_1\le L,\qquad [z_*^L]P_1=-j
+$$
+by (27). In (19) take the formal square root of constant
+term 1 to get
+$$
+         X\sqrt{1-\varepsilon(J_1/A)^2}
+                       \equiv J_1 Y\pmod{z_*^{2N_X}} .
+$$
+The square root through the cubic term in $\varepsilon$ is
+$$
+ 1-\varepsilon/2-\varepsilon^2(\theta+1/8)
+          -\varepsilon^3(\theta^2/2+\theta/2+1/16).
+$$
+Here $\theta W=0$ removes the other cubic contribution.
+Substitute $X,Y$ and divide through by $\varepsilon^2$.
+With $c_1=j-1/8\ne0$ this gives
+$$
+ \begin{aligned}
+ l P_1+\theta
+ &\equiv c_1-z_*^L\big(j/2+(\theta+1/8)(P_1+l)+\theta^2/2\big)
+                    \pmod{z_*^{2L-2\tau}} .
+ \end{aligned} \tag{31}
+$$
+Thus $lP_1+\theta=c_1+z_*^L B_1$ with $\deg B_1\le a$.
+In the remaining congruence modulo $z_*^{L-2\tau}$
+multiply by $l$ to replace $lP_1$ by $c_1-\theta$.
+This is an exact identity since all degrees are at most
+$3a<L-2\tau$. It gives
+$$
+                       l\mid(\theta+1/8)(c_1-\theta).
+$$
+If $\theta=z_*^a$ then $l=1/2+\theta$, and neither
+factor vanishes at $\theta=-1/2$, a contradiction.
+
+If $\theta=0$ then $l$ is a nonzero constant.
+Consequently $P_1=c_1/l-jz_*^L$, and (31) at degree
+$L$ requires
+$$
+                        (8j-1)l^2-4jl-c_1=0 .
+$$
+For $j=0$ this requires $l^2=1/8=2$ in $\mathbb F_5$.
+For $j=1$ the equation is $2l^2+l+1=0$ with discriminant 3.
+Both are impossible. This excludes the final case and
+proves that no first-wall family in Section 1 exists.
+
+For arbitrary lifts, assuming [(V)](window-torus.md#scope),
+the [fixed-family theorem](a1-js-rays.md#result) now gives
+finiteness for $n_3\le2g$. The [derivative argument](a1-js-deep.md#result)
+handles $n_3>2g$. Together they give **finiteness on the entire
+first contact wall** without a cutoff.
