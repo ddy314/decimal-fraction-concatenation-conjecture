@@ -72,6 +72,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-intersection.md](proofs/a2-ray24-intersection.md) | Joint counting bounds, their rank restrictions and the remaining estimate |
 | [proofs/a2-ray24-diagonal.md](proofs/a2-ray24-diagonal.md) | One scalar test, with uniform asymptotics for shifted and weakened congruences |
 | [proofs/a2-ray24-fourth-root.md](proofs/a2-ray24-fourth-root.md) | A scalar residue, square test and exact Gaussian image of the fourth-precision lattice |
+| [proofs/a2-ray24-fourth-sieve.md](proofs/a2-ray24-fourth-sieve.md) | All-exponent short-vector exclusion and reconstruction by two centred residues |
 | [checks/ray24/](checks/ray24/cayley_vojta.py) | Symbolic, quaternion, Bruhat, Cayley–Vojta, and C++/GMP 2D lattice audits for $r=24$ |
 | [checks/a2/](checks/a2/rational_recovery.py) | Audits for special second denominators, Bugeaud exponent cycles, and quartic transport $\mathcal{H}_4$ |
 | [checks/dd/canonical_asymptotics.py](checks/dd/canonical_asymptotics.py) | Shared-budget, two-sheet projection, and $Z \equiv 3 \pmod{4}$ audits for DD |
@@ -82,13 +83,15 @@ The global conjecture states that this equation has no solutions in positive red
 ## Verification
 
 The optional [marked-line audit](checks/ray24/joint_count.py) runs with `python3 checks/ray24/joint_count.py` in a SageMath Python environment. The [integer lemmas](checks/ray24/JointCount.lean) use Lean 4.36.0 with Mathlib on the import path.
+The [modular exclusion](checks/ray24/FourthSieve.lean) was checked with Lean and Mathlib 4.33.1 using `lean checks/ray24/FourthSieve.lean` with Mathlib on the import path.
 
 The interval generators also require `cypari2` and `fpylll`. The quick coverage check reads the saved endpoints. The full run reconstructs six witnesses for each lattice. Run all three generators in the block below to cover the prefix, the next 34 centres and the final eight. The last generator also verifies the dual bound at its centres.
 
 The following checks cover the contact and intersection arguments, including the algebra used in the conditional estimates. They do not verify the external preprints.
 
 ```bash
-for check in angular angular_rank double_cover dual_returns fibre_bounds intersection \
+for check in angular angular_rank diagonal double_cover dual_returns fibre_bounds \
+    fourth_root fourth_sieve intersection \
     jet_flags joint_contacts kummer minima minimal_frame octic optimal_chains pencils \
     ramified_jets root_projection rotated_gram singular spectral_frame three_forms \
     variable_columns weighted_fibres; do

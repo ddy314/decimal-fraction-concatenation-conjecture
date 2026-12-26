@@ -16,6 +16,10 @@ short vectors that can be excluded by elementary estimates. A
 uniform exclusion of the first residue or of the ensuing square
 has not been proved.
 
+A [finite sieve independent of the exponent](a2-ray24-fourth-sieve.md)
+justifies centring at **both** reduced basis vectors. With these
+two residues the reconstruction avoids even the square test.
+
 ## The branch and the shortest vector
 
 For $E\ge3$ put $z=10^E$ and
