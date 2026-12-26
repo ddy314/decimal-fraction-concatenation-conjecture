@@ -16,6 +16,8 @@ Thus any interval $[e,25e/24-9]$ contains at most **three solutions
 in each pair, six in total**. In particular this applies to all
 $e\ge2418706$. The estimate is elementary and uniform in all four
 points. No coefficient bound for a Subspace Theorem is used.
+For a [single solution](a2-ray24-digit-single.md) one can use
+auxiliary bases with a trace error and bound that error from below.
 
 The proof uses the same Gaussian columns that give the
 [quadratic-precision test](a2-ray24.md#reconstruction-at-quadratic-precision-by-a-reduced-gaussian-basis).
