@@ -67,6 +67,11 @@ For the resulting family over the direction line, the
 [all rational sections of the two squares](a2-ray24-angle-joint-sections.md).
 The parameter degrees are exactly $6j(j+1)$ for integers $j\ge0$.
 Only the initial point and its sign changes give constant sections.
+One can choose a [family of directions](a2-ray24-angle-integral-isolation.md)
+in which the first square alone forces the original decimal exponent
+for all but a small fraction of directions. The second square then
+determines the sign of the first root. This isolates the original
+exponent and still allows its constant section.
 
 The unconditional reductions bound the large-GCD subdomain and give algorithms on each specified curve of genus at most one and on each specified cubic section. In a multiplicative window $\bigl[E_1,\frac{38}{37}E_1-4\bigr]$, candidates on each sign branch lie on a common cubic section. The [joint count on two marked lines](#joint-count) excludes small polynomial relations and gives an algorithm for the entire ray assuming Theorem A of the December 2026 Vojta preprint. The [quartic sieve](#quartic-sieve) excludes the first remaining shape when $\|c\|_\infty\le6$ or $\|c\|_1\le32$ for all exponents. The equations of the full exceptional set have not been computed.
 
