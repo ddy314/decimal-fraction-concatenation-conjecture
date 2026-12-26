@@ -687,3 +687,264 @@ $$
        p+3\tau+3c+4\omega\le4a+2R .
 $$
 Adding twice (11) gives the second inequality of (15).
+
+<a id="compressed"></a>
+
+## 8. The indices at the first root
+
+Use Section 6, write $`w_\ell=s_0/d_0`$ in lowest terms with
+$d_0>0$, and let $j$ run over the positive indices in (12).
+Then
+$$
+ \begin{aligned}
+ -v(V)>0 &\ \Longrightarrow\ \ell d_0\mid j,\\
+ \ell=2,\quad -v(V)>1
+   &\ \Longrightarrow\ d_0\text{ even},\quad
+                              j\equiv2d_0\pmod{4d_0}.
+ \end{aligned} \tag{17}
+$$
+
+Put $\alpha=-v(V)>0$. As in Section 6 scale $u$ and
+$\varepsilon E W$ by the same constant to get polynomials
+$U_*,\xi$ of valuations 0 and $\alpha$. Scale $C^\circ$
+by the square of this constant to get $C_*$, so that
+$$
+                A C_*=U_*^2+\xi U_* .
+$$
+Thus $v(C_*)=0$. Reduce after the substitution $t=\sigma z$
+from Section 6. By rationality of the original coefficients
+the nonzero terms of $\bar U_*$ all have exponents in one
+class $j_0\bmod d_0$. Similarly $\bar A$ has exponents
+divisible by $d_0$. Therefore
+$$
+ \bar A=A_0(z^{d_0}),\quad
+ \bar U_*=z^{j_0} U_0(z^{d_0}),\quad A_0\mid U_0^2 ,
+ \qquad 0\le j_0<d_0 .
+$$
+For divisibility use $A_0(0)=1$ and polynomial division before
+substituting $z^{d_0}$. If the derivative of $A_0$ were nonzero,
+its product with the variable would be supported in degrees
+at least $2k'/d_0$. Hence
+$$
+       \deg\gcd(A_0,A_0')\le\deg A_0-2k'/d_0 .
+$$
+This requires at least $2k'/d_0$ distinct roots of $A_0$,
+yet $\deg U_0\le m/d_0<2k'/d_0$. Consequently $A_0'=0$,
+proving the first line of (17).
+
+### The terms of valuation one
+
+Now take $\ell=2$ and $\alpha>1$. Over an algebraic closure
+of the residue field write
+$$
+        \bar A=(1+H_1)^2,\qquad
+        \bar U_*=(1+H_1)C_1,\qquad \bar C_*=C_1^2 .
+$$
+This is possible by the first line of (17) and
+$\bar A\bar C_*=\bar U_*^2$. The exponents of $H_1$ lie in
+$[k',k'+R/2]$ and $\deg C_1\le b_*/2$, using $b_*$
+from Section 7. Thus $C_1$ is exactly the part of $\bar U_*$
+below degree $k'$, and the nonzero product $H_1 C_1^2$
+lies entirely in the interval
+$$
+                         b_*<j<2k' .
+$$
+Indeed $R+b_*\le2a\le k'$ and $R>0$.
+
+The polynomial $A C_*$ has no terms in this interval even
+before reduction, so each such coefficient of $U_*^2$
+has valuation greater than 1 after substituting $t=\sigma z$.
+In these degrees the cross terms of that square, divided by
+2 and reduced, are exactly $H_1 C_1^2$. Products within
+the lower or within the higher part of $\bar U_*$ cannot
+contribute by their degrees. Accordingly, whenever
+$[z^j]\,(H_1 C_1^2)\ne0$, the square term at degree $j$ must
+have valuation exactly 1. In particular $j$ is even and
+the coefficient of $z^{j/2}$ in $U_*(\sigma z)$ has
+valuation $1/2$.
+
+The latter valuation requires $d_0$ even and
+$j/2\equiv j_0+d_0/2\bmod d_0$, by comparing to a coefficient
+of valuation zero. Hence the exponents of $H_1 C_1^2$ lie in
+the class $2j_0+d_0\bmod 2d_0$. Those of $C_1^2$ lie in
+the class $2j_0\bmod 2d_0$, forcing all exponents of $H_1$
+to be $d_0\bmod 2d_0$. Squaring proves (17).
+
+<a id="square"></a>
+
+## 9. A square at the other end of the wall
+
+On the first wall suppose $s'<2k'$ and $W(0)>0$ in the
+reciprocal variable $t$. Then
+$$
+                         \boxed{2c\le a.} \tag{18}
+$$
+Thus under (V) on this wall with $n_3\le2g$ a sequence
+satisfying $2k-s\to\infty$ and $\liminf w/10^r>0$
+must have $2(2g-n_3)\le r+O(1)$, by the fixed list.
+
+### A prime and a weight
+
+Here $u(0)=1$, $c>0$ and $W(0)\le1/2$ by Sections 3 and 4.
+As $W=Z^2(1-A)$, Section 3 gives a prime $\ell\in\{2,5\}$
+such that $`v_\ell(W(0))\le-1`$. Write $G=G_0t^{-p}$,
+$Z=Z_0t^{-k'}$ and put
+$$
+ w_G=v_\ell(G_0)/p,\qquad w_Z=v_\ell(Z_0)/k',
+ \qquad w_A=w_\ell\quad\text{from Section 6}.
+$$
+We have
+$$
+               w_G<w_Z,\qquad
+               w_A\ge w_Z+1/(2k'). \tag{19}
+$$
+Indeed at the positive real argument with $G=1$, the
+[discriminant inequality](a1-js-rays.md#offsets) forces
+$Z>1$ since $b,V>0$. The coefficients $G_0,Z_0$ are
+decimal powers, giving the first comparison. For the
+second use the term of degree $2k'$ of $A$.
+
+Give $t$ weight $w$ and denote the resulting Gauss valuation
+by $v$. Within this argument use lower-case letters with
+subscript $v$ for the values of the length powers,
+$$
+ g_v=p(w_G-w),\qquad k_v=k'(w_Z-w),\qquad
+ \nu_v=v(E),\qquad r_v=g_v-k_v .
+$$
+At $w=w_A$ we have $g_v<k_v\le-1/2$. Thus $v(10H)<0$,
+since $H=GZ$. In the factorization of Section 6, $B$ has
+constant 1 and divides $A+1/(10H)$ by (3). Hence $v(B)=0$
+at $w_A$ by multiplicativity and the constant terms. Since
+$u=DB$ this gives $v(u)=0$ there. Now (12) gives
+$\nu_v=-v(V)\ge0$ there, so $\nu_v>g_v$ for all $w\le w_A$
+by $e\ge p$.
+
+For $w<w_A$ we have
+$$
+ v(V)<v(A)\le-2k_v-1 .
+$$
+The first inequality holds since $V/A=t^e B/(E_0 A_1)$
+has valuation at most zero at $w_A$ and all slopes of
+this valuation as a function of $w$ are at least
+$e-\deg A_1\ge e-m>0$. For the second use (19) and the
+exponents of $A$ that can give the least weight below $w_A$.
+
+Set $P=10b+1$, $\gamma=G^2 V$ and $`\lambda_* = v_\ell(2)`$.
+There is a unique weight $w<w_A$ with
+$$
+                        v(P\gamma)=\lambda_* . \tag{20}
+$$
+Indeed $P\gamma$ is a polynomial in $S=1/t$ of order
+$c>0$ and its valuation at $w_A$ is negative. Here $v(P)\le0$
+since the constant of $b$ in $S$ is integral at $\ell$
+by evaluation. In the rest of the proof use the weight (20)
+and put $b_v=v(b)$, $P_v=v(P)=\min(0,1+b_v)$. We have
+$$
+ b_v\le r_v-1,\qquad
+ \lambda_*< P_v+2r_v-1,\qquad
+ g_v+P_v>\lambda_* . \tag{21}
+$$
+The first two follow from the bounds on $v(A),v(V)$.
+In particular $r_v>0$, so $g_v>0$ by (19), and
+$k_v>(k'/p)g_v\ge2g_v/3$. This gives the last inequality.
+
+### The degree of the initial polynomial
+
+Take initial polynomials in the **growing** variable $S$,
+substituting $S=\sigma^{-1}z_*$ with $`v_\ell(\sigma)=w`$
+and scaling each polynomial to valuation zero before
+reduction. Use a bar for these polynomials up to a nonzero
+constant. We claim
+$$
+        \operatorname{ord}_0\overline{P\gamma}\ge c,\qquad
+        \deg\overline{P\gamma}\le a . \tag{22}
+$$
+The order is immediate. For the degree, $v(V)<v(A)<0$
+implies that $u$ dominates $E(1-A)$ in
+$A C^\circ=u(u+E(1-A))$. In $t$, the smallest index of
+a least-weight term of $A$ is at least $2k'$. Hence that
+of $u$ is at least $k'$ by this identity and polynomiality
+of $C^\circ$. In $S$ this means
+$\deg\bar\gamma\le2p-e-k'=a-\tau$. Also $\deg\bar b\le a$
+as $b=H A$. This proves (22) if $b_v>-1$.
+
+Suppose $b_v\le-1$. In fact $\deg\bar b<a$. Otherwise
+the term of degree $a$ in $b$ gives
+$`b_v=r_v+v_\ell(W(0))`$. At $w_A$ one has
+$`\nu_v-g_v\ge-g_v>-k_v\ge-v_\ell(W(0))/2`$.
+This lower bound on $\nu_v-g_v$ persists at (20) since
+$e\ge p$. On the other hand $v(C^\circ)\le0$ by the
+constant term 1 in $t$. The same dominance as above gives
+$2v(u)\le v(A)=b_v-g_v-k_v$, and hence
+$$
+ \frac{r_v-b_v}2<\nu_v-g_v
+    \le\frac{r_v+b_v}2+P_v-\lambda_* ,
+$$
+impossible for $b_v\le-1$. Thus $\deg\overline{b\gamma}<2a$.
+
+For the remaining degrees use (10). The Laurent polynomial
+$$
+  \frac{T_*}{\chi}
+       =(G^2/E-\gamma)\big(3/2+5w_{\rm block}-W\big),
+       \qquad w_{\rm block}=H-b ,
+$$
+has no terms of degrees 1 through $a-1$ in $S$ since
+$`P_{\rm low}`$ has degree at most $p$ in $t$. The identity
+uses $`W=(Z/G)w_{\rm block}`$ in (5). The same gap holds for
+$$
+              -(Z/G)b\gamma-(3/2-5b)\gamma ,
+$$
+since the other terms have degrees at least $a$, using
+$p-\tau\ge3a$. The first summand has valuation
+$\lambda_*-1-r_v<0$, the second at least zero by
+$b_v\le-1$ and (20), for either choice of $\ell$.
+Consequently $\overline{b\gamma}$ has no degrees from $a+1$
+through $2a-1$, as $Z/G$ has degree $-a$ in $S$. This
+proves (22).
+
+### A square from the word
+
+Use the three numerator blocks $x,y,z$ of Section 4, and put
+$$
+    L=10EGZ,\qquad \Psi=1+Lx/y,\qquad A_*=\frac{Ex}{by}.
+$$
+We have $v(A_*)>0$ and $v(\Psi-1)>0$. Indeed $v(y)\le0$
+as its constant term in $S$ is a unit at $\ell$ by
+coprimality with $b_2$. On this wall the affine equation is
+$$
+    \frac E G x-y = 1-E/G+E+10(EG/Z)(1/2-W).
+$$
+Since $v(W)=b_v-r_v$ and $\nu_v>g_v>0$, this gives
+$$
+ v(A_*)\ge\min(g_v-b_v,1+g_v+\nu_v)>0 .
+$$
+For $\Psi-1=10b ZG A_*$ use the same bound, (21)
+and $b_v\ge P_v-1$.
+
+Now eliminate $\rho$ from the [word and sphere](a1-js-rays.md#setup)
+with $X_3/y$ as the unknown. The resulting quadratic has
+discriminant
+$$
+ 4(P+V)^2\big(\Psi^2-G^2P(P+2V)(1+A_*^2)\big).
+$$
+Thus for some rational function $R_*$,
+$$
+ R_*^2=1-U_*,\qquad
+ U_*=(2P\gamma+G^2P^2)(1+A_*^2)/\Psi^2 .
+$$
+By (20) and (21), $v(U_*)=2\lambda_*$ and
+$\overline{U_*/4}$ equals the reduction of $P\gamma/2$.
+Write $D_*$ for this nonzero polynomial, using the substitution
+of (22) without any further scaling.
+
+At $\ell=5$, $1-D_*$ is a square in the residue field, hence
+the square of a polynomial. Choose the square root with
+constant term 1. Its difference from 1 has order at least
+$c$, so $\deg D_*\ge2c$.
+At $\ell=2$, $v(R_*-1)\ge1$ since otherwise
+$(R_*-1)^2+2(R_*-1)$ would have valuation less than 2.
+Consequently the reduction $F_*$ of $(R_*-1)/2$ satisfies
+$F_*^2+F_*=D_*$. It too must be a polynomial, since a finite
+pole would persist in the sum. Add 1 if necessary to make
+its constant term zero. Its order is at least $c$, so again
+$\deg D_*\ge2c$. This proves (18) by (22).
