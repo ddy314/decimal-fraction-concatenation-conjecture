@@ -1167,7 +1167,17 @@ $$
 D = \frac{i \gamma}{t} u - \frac{H_+ z}{A f^{\tau}} u^{\ast}, \qquad v_6 = \frac{D}{e \Theta g} \in L' = \mathbb{Q}(i, T)
 $$
 
-lifts into the discriminant $6$ division quaternion algebra $B_6 = (-1, 51)/\mathbb{Q}$ with bounded denominator and constant reduced norm $31/m$ ($m = -31 \beta \neq 0$). Any fixed rational lift $u = P(\Theta, \bar{\Theta})$ along a congruence $E \equiv e \pmod{3 d}$ or fixed cyclic unit orbit $q_0 \varepsilon^j$ in $B_6$ is effectively bounded via valuation parity on $Q[a, b]$ and $S$-unit approximation via [Calegari–Dimitrov–Tang Theorem 1.1](https://arxiv.org/abs/2510.04156).
+gives a quaternion in the discriminant $6$ division algebra
+$B_6=(-1,51)/\mathbb Q$ by the [change of coordinates](a2-ray24-digit-biquaternion.md#denominators-and-the-quaternion-coordinates)
+$$
+ v_6=P+T Q,\qquad b_6=P+\frac{1581\epsilon}{m}Q+\frac{31\mu}{m}QJ,
+ \qquad J^2=51,\quad Ji=-iJ.
+$$
+Here $m=-31\beta\ne0$ and $\mu,\epsilon$ are
+[template constants](a2-ray24-digit-biquaternion.md#the-field-element).
+The denominator is bounded, $\operatorname{Nrd}(b_6)=31/m$ and a
+fixed positive definite quadratic form in $P,Q$ takes the value $z$.
+Any fixed rational lift $u = P(\Theta, \bar{\Theta})$ along a congruence $E \equiv e \pmod{3 d}$ or fixed cyclic unit orbit $q_0 \varepsilon^j$ in $B_6$ is effectively bounded via valuation parity on $Q[a, b]$ and $S$-unit approximation via [Calegari–Dimitrov–Tang Theorem 1.1](https://arxiv.org/abs/2510.04156).
 
 The [ideal-class calculation](a2-ray24-digit-quaternion-templates.md)
 certifies the coverage by 480 templates. In each of their
@@ -1176,6 +1186,10 @@ homogeneous equations on a short vector give an effective upper
 bound on the exponent. On any [single rational plane](a2-ray24-digit-quaternion-planes.md)
 a second independent short vector would supply the second equation.
 One isolated direction remains possible.
+On the second lift a [single plane](a2-ray24-digit-biquaternion-factors.md)
+requires a specific factorization and a square. A plane on each lift
+gives a [bilinear congruence](a2-ray24-digit-biquaternion-graphs.md)
+whose quotient belongs to an effective finite set for fixed planes.
 
 ---
 
@@ -1190,6 +1204,11 @@ $$
 (via $16 D_0 z^2 - 31^2 = 31 S$).
 
 At $E = 3$ ($z = 1000$), taking $\sigma_G = 7712 + 27505 i$ and its second primitive orbit $(a_0, b_0)$ solving $`Q_{\sigma_G}(a_0, b_0) = 74400000`$ ($721$- and $722$-digit integers) yields $k = a_0^2 + b_0^2$ ($1440$ digits), $X > 0$, $N = (X + 30 z k)/31 > 0$, and $a = \bigl(120 z^3 + 60 N z - (1 + 31 z^2 / 2) k\bigr)/93 > 0$ obeying $\gcd(N, M) = \gcd(a, b) = \gcd(k, 310) = 1$, $\gcd(X, T) = 1$, the full word/sphere system, and every quaternion equation—failing solely the upper real window $k < 174 z / 31$.
+
+For the convention $744z^2/5-(25/2)zk+iX=\sigma_G g^2$, use the
+conjugate data $\sigma_G=7712-27505i$, $g=a_0-i b_0$ on this orbit.
+The [reconstruction](../checks/ray24/digit_agent_biquaternion_witness.py)
+verifies both quaternion lifts and their common product.
 
 Positive-definite Gram factorizations $M = e Q^T Q$ of fixed determinant $(2 H \cdot 744 / 5)^2$ in $`B_{377}`$ independently verify zero solutions on $3 \le E \le 100$ in [quaternion_lifts.py](../checks/ray24/quaternion_lifts.py).
 
