@@ -28,23 +28,29 @@ the following conclusions hold **without (V)**. After discarding
 finitely many exceptions any lifts on this ray have
 $$
  \begin{gathered}
- 2\gamma\ge\ell,\qquad \kappa>0,\qquad j\equiv3\bmod4,
- \qquad e\ \text{even},\\
+ 2\gamma\ge\ell,\qquad \kappa>0,\qquad \ell<2,\\
  \xi=(e+1+g+k)/(1+\gamma+\kappa),\qquad
- g<\gamma\xi,\qquad \ell\xi\le L-1 .
+ g+\min(0,e+1-\xi)<\gamma\xi,\quad
+ \ell\xi<L+(2-\ell)\min(0,e+1-\xi),\\
+ L-\ell(e+1)\notin\{0,1,2\}
+    \quad\Longrightarrow\quad j\equiv3\bmod4,\quad e\ \text{even}.
  \end{gathered} \tag{2}
 $$
 In particular the ray gives only finitely many lifts if any
 of these conditions fails throughout.
 
 * For $\delta\le g$, (1) is automatic since $2g>L$ and
-  $\iota\le 2\mu$. Here one needs $2\gamma>\ell$ by (2).
+  $\iota\le 2\mu$. Here one needs $2\gamma>\ell$ by the
+  [comparison including the constant term](a1-pure-norm.md#comparison).
   In particular **bounded positive $2g-L$ gives finiteness**
   on each such ray.
 * For $\delta>g$ one has $L=2\delta$, so (1) reads
   $2\gamma+\kappa>\mu$. This gives finiteness if $\gamma<\mu$.
-  The fixed difference $\delta=g+1$ also gives finiteness
-  by (2) and [the local condition](a1.md#a1-k05).
+  For the fixed difference $\delta=g+1$, the
+  [endpoint and displacement tests](a1-pure-next.md#result),
+  [ordinary divisor argument](a1-pure-ordinary.md#result) and
+  [split divisor argument](a1-pure-split.md#finish) give
+  **finiteness throughout** on every such prescribed ray.
 
 In all applications one can take finitely many rays and finitely
 many divisor polynomials. The proof allows all three numerators

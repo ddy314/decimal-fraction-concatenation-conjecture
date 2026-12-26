@@ -23,6 +23,7 @@ The global conjecture states that this equation has no solutions in positive red
 
 | Path | Responsibility and Contents |
 |---|---|
+| [docs/dd-a1-handoff.md](docs/dd-a1-handoff.md) | DD and A1 proof dependencies, open cases and starting points for further work |
 | [docs/frontier.md](docs/frontier.md) | Three-tier open frontier map, six proven $r=24$ barriers, and paper outline |
 | [proofs/common.md](proofs/common.md) | Carrier partition, integer sphere recovery, prime-power complement divisibility, Gaussian norm, and height bounds |
 | [proofs/a2-reduction.md](proofs/a2-reduction.md) | A2 13 first blocks, odd-tail effective bound $m_2 < 10^{100000+32400 m_3}$, even-tail 2/5-adic split, and smooth closure |
@@ -36,6 +37,15 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/dd-odd-slope.md](proofs/dd-odd-slope.md) | DD joint asymptotic bound at 2 and 5 |
 | [proofs/dd-slope-directions.md](proofs/dd-slope-directions.md) | Unconditional restrictions on limiting directions and rational strips for odd DD tails |
 | [proofs/dd-moving-divisor.md](proofs/dd-moving-divisor.md) | Algebraicity of the projective numerator point under (V) for arbitrary common divisor |
+| [proofs/dd-sphere-image.md](proofs/dd-sphere-image.md) | Independence of the sphere coordinates and a joint estimate at both finite places |
+| [proofs/dd-radical.md](proofs/dd-radical.md) | A uniform bound in terms of the distinct prime factors of the common divisor away from 2 and 5 |
+| [proofs/dd-axis-independence.md](proofs/dd-axis-independence.md) | Independence of the first two numerator ratios from their own denominators |
+| [proofs/dd-gap-independence.md](proofs/dd-gap-independence.md) | Independence of the two pairs of signed gaps over the opposite denominator |
+| [proofs/dd-gap-projection.md](proofs/dd-gap-projection.md) | Transcendence of both scaled gaps for independent odd denominators |
+| [proofs/dd-moving-ratio.md](proofs/dd-moving-ratio.md) | The strict depth bound with only the two original denominators counted |
+| [proofs/dd-moving-surface.md](proofs/dd-moving-surface.md) | A log surface argument reducing algebraicity of both DD denominators to that of their common divisor |
+| [proofs/dd-common-moving.md](proofs/dd-common-moving.md) | Leading coefficients on relative curves and a strict depth bound for moving DD denominators |
+| [proofs/dd-common-growth.md](proofs/dd-common-growth.md) | The complementary bound for large common divisors and two unconditional ranges at fixed prefix ratio |
 | [proofs/dd-dyadic-gap.md](proofs/dd-dyadic-gap.md) | Both signs of the polynomial sphere at every dyadic depth, finite strips and $m_2\ll\log(2D)$ under (V) with a moving cofactor |
 | [proofs/dd-two-weights.md](proofs/dd-two-weights.md) | Two dyadic weights on the polynomial sphere, both prefix orders, and the bound $m_2\ll\log(2DU)$ for $w\ge2$ under (V) |
 | [proofs/dd-odd-descent.md](proofs/dd-odd-descent.md) | Reflection of the sphere, exclusion of square constants, and bounds on the prefix ratio at high depth |
@@ -50,6 +60,13 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/window-units.md](proofs/window-units.md) | Relative Laurent coordinates and reduction of the two missing points under (V) |
 | [proofs/a1-shell-low.md](proofs/a1-shell-low.md) | Reduction to shallow first depths on both pure-second-block shells with $n_3\le2g$, $v_5(b_3)\ge\nu$ under (V) |
 | [proofs/a1-shell-depth.md](proofs/a1-shell-depth.md) | Conditional finiteness on both first shells for exceptional tail depths with arbitrary first dyadic depth |
+| [proofs/a1-js-deep.md](proofs/a1-js-deep.md) | Finiteness on the deep first contact wall under (V) by logarithmic derivatives |
+| [proofs/a1-js-wronskian.md](proofs/a1-js-wronskian.md) | A Wronskian at fixed first denominator and the improved radius slope |
+| [proofs/a1-js-angles.md](proofs/a1-js-angles.md) | Shared prime contributions for the two signs on the first radius shell |
+| [proofs/a1-js-surface.md](proofs/a1-js-surface.md) | Sphere coordinates on the two high JS shells and the lower range of the 5-adic depth |
+| [proofs/a1-js-high.md](proofs/a1-js-high.md) | An affine conic and the exceptional depths on both first JS shells above twice the depth |
+| [proofs/a1-js-shells.md](proofs/a1-js-shells.md) | A 5-adic cancellation and comparison of both finite places on the first two JS shells |
+| [proofs/a1-js-exclusion.md](proofs/a1-js-exclusion.md) | Excluding every first-wall polynomial family and bounding the slopes on curvature |
 | [proofs/a1-js-rays.md](proofs/a1-js-rays.md) | Fixed polynomial families for all six blocks on the ordinary JS boundaries under (V), with a square obstruction and uniqueness for fixed signs |
 | [proofs/a1-js-polynomial.md](proofs/a1-js-polynomial.md) | Fixed polynomial parametrizations and exclusion of nonreal ends on the ordinary JS boundaries under (V) |
 | [proofs/a1-curvature.md](proofs/a1-curvature.md) | Conditional finiteness on both sides of the shallow first curvature shell for $k\ge g$ |
@@ -57,10 +74,18 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/window-curve.md](proofs/window-curve.md) | Constant-term extraction on a relative curve with two missing points under (V) |
 | [proofs/a1-wall-depth.md](proofs/a1-wall-depth.md) | Six-term endpoint estimate and conditional finiteness at high first-block depth on the wall with $n_3\le2g$ |
 | [proofs/a1-js-torus.md](proofs/a1-js-torus.md) | Conditional finiteness for the near-beta contact wall and two shallow JS shells |
+| [proofs/window-dyadic-root.md](proofs/window-dyadic-root.md) | A simple root excluding a Gaussian norm under every power substitution |
+| [proofs/window-dyadic-norm.md](proofs/window-dyadic-norm.md) | A dyadic trace test for quadratic norms at rational weights |
 | [proofs/window-torus.md](proofs/window-torus.md) | A differential test and a torus reduction conditional on the truncated height inequality (V) |
 | [proofs/a1-pure-directions.md](proofs/a1-pure-directions.md) | Unconditional restrictions on simultaneous limiting directions with a prescribed divisor or cofactor |
 | [proofs/a1-pure-rays.md](proofs/a1-pure-rays.md) | Unconditional conic approximation for affine length families with a prescribed divisor polynomial |
 | [proofs/a1-pure-inert.md](proofs/a1-pure-inert.md) | Separation from the large-divisor endpoint and dyadic restrictions on the displacements |
+| [proofs/a1-pure-binomial.md](proofs/a1-pure-binomial.md) | Exclusion of the first displacement using a binomial cofactor and a characteristic-two order constraint |
+| [proofs/a1-pure-split.md](proofs/a1-pure-split.md) | Finiteness at $\delta=g+1$ from two dyadic weights and the split cyclotomic factors |
+| [proofs/a1-pure-ordinary.md](proofs/a1-pure-ordinary.md) | Excluding all divisors defined over the odd part of the decimal degree |
+| [proofs/a1-pure-zero.md](proofs/a1-pure-zero.md) | Finiteness for even first depth one step above equal word depth |
+| [proofs/a1-pure-next.md](proofs/a1-pure-next.md) | Gap at the short-divisor endpoint one step above equal depth, and the odd denominator of the divisor slope |
+| [proofs/a1-pure-reflection.md](proofs/a1-pure-reflection.md) | Reflection of the three numerators and an odd-coefficient test for the limiting slopes |
 | [proofs/a1-pure-norm.md](proofs/a1-pure-norm.md) | Real and dyadic comparison on pure A1 rays and conditional separation at equal word depth |
 | [proofs/a1-pure-torus.md](proofs/a1-pure-torus.md) | Conditional finiteness for each fixed $g$ in the pure balanced family |
 | [proofs/a1-moving-slope.md](proofs/a1-moving-slope.md) | The strict half-slope with moving $g$ |

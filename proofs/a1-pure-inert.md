@@ -16,29 +16,31 @@ arbitrary lifts assume [the height inequality (V)](window-torus.md#scope).
   In particular a bounded cofactor gives only finitely many lifts
   at **all** $g,k$. For $\delta>g$ this separates $\delta/e$
   from 1 even when $g$ moves.
+  This is the [full-degree divisor exclusion](a1-pure-norm.md#cofactor).
 * In the [one-variable reduction](a1-pure-torus.md#rank) write
   $\ell,\gamma,\kappa$ for the limits of $L/e,g/e,k/e$.
-  The reduced denominator of $\ell$ is odd. The following
-  displacements, of size $o(e)$, are relevant:
+  Suppose $q=\gcd(a,d)$ in Section 2 is odd. This holds in
+  particular for **even $e$** or **odd $d$**. Then the reduced
+  denominator of $\ell$ is odd. For the displacements
   $$
     Y=g-\gamma(e+1),\qquad Z_0=k-\kappa(e+1),\qquad
-    R=L-\ell(e+1).
+    R=L-\ell(e+1)
   $$
-  On the sequence of polynomial identities, $R$ is an integer
-  and one needs
+  of size $o(e)$ on the polynomial identities, $R$ is an integer
+  and
   $$
    \boxed{\begin{gathered}
       Y<0\quad\text{or}\quad Z_0>0,\\
       R<2+2\max(0,Y,-Z_0),\\
-      Y\le0\quad\Longrightarrow\quad Z_0\le0,\qquad
-      \delta>g\quad\Longrightarrow\quad Y<0,\quad Z_0\le0 .
+      Y\le0,\ Z_0>0\quad\Longrightarrow\quad R=1,\qquad
+      \delta>g\quad\Longrightarrow\quad Y<0 .
    \end{gathered}} \tag{2}
   $$
   These are assertions on a set in the chosen ultrafilter.
-  Thus, for example, on any fixed ray in the range of
+  On a fixed ray in the range of
   [the homogeneous argument](a1-pure-rays.md#result) with
-  prescribed divisor polynomial, failure of (2) or $\ell=2$
-  gives finiteness **unconditionally**.
+  prescribed divisor polynomial, $\ell=2$ or failure of (2)
+  under the oddness hypothesis gives finiteness **unconditionally**.
 
 The new steps below are independent of (V) once the rational
 polynomial identities are available. In particular they concern
@@ -66,7 +68,7 @@ where $j_0>0$ and $J(0)=1$. We use the facts
 $$
  \begin{gathered}
  J\mid Q,\quad \deg J=l-d,\quad
- j_0\equiv3\bmod4,\quad e\text{ even},\\
+  v_2(j_0)=0,\quad \ell<2,\\
  \Delta=1+B^2-G^2Q^2-2G^2Q j_0 J/W
              \quad\text{is a sum of two squares in }\mathbb Q(s).
  \end{gathered} \tag{3}
@@ -75,7 +77,8 @@ These follow from [the balanced-point comparison](a1-pure-norm.md#comparison).
 The integer value $j(10^b)$ is denoted simply by $j$.
 
 Put $q=\gcd(a,d)$, $D=d/q$, $A=a/q$ and $T=10^A s^D$.
-Here $q$ divides $e+1$, so $q$ is odd. Then
+Assume $q$ odd from now on. Since $q$ divides $e+1$, even
+$e$ suffices. Then
 $$
  Q=1+T^q,\qquad J=J_*(T),\qquad Q/J=H_*(T),\qquad
  J_*,H_*\in\mathbb Z[T] . \tag{4}
@@ -114,14 +117,15 @@ weight has even $p_0$-valuation. This is the
 It gives (5).
 
 Write $j_0=m_0/n_0$ in lowest positive terms. Both integers
-are odd. By (5), $n_0\equiv1\bmod4$, so $m_0\equiv3\bmod4$.
-But
+are odd. By (5), $n_0\equiv1\bmod4$, so $m_0\equiv j_0\bmod4$.
+Also
 $$
  n_0\mid J_*(10^{(e+1)/q}),\qquad
- m_0\mid H_*(10^{(e+1)/q}),
+ m_0\mid H_*(10^{(e+1)/q})
 $$
-by integrality of $j,h_0$. Consequently $H_*$ is nonconstant,
-which rules out $\ell=2$. This also proves (1) by compactness.
+by integrality of $j,h_0$. We already know $H_*$ is nonconstant
+from $\ell<2$. This remains true without assuming a residue
+for $j_0$ modulo 4.
 Otherwise a sequence with $\log h_0=o(e)$ would have a
 subsequence with limiting ratios as in (3) and $\ell=2$.
 Here $`\log_{10}h_0=2e-L+O(1)`$, so one may decrease the
@@ -247,21 +251,20 @@ $$
  C_*&=1+2Y-R+(2\gamma-\ell)\lambda+\ell\min(0,\lambda).
  \end{aligned}
 $$
-As in [the balanced-point argument](a1-pure-norm.md#comparison),
+By the [sphere comparison](a1-pure-norm.md#comparison),
 $$
- A_*<\min(0,B_*)\quad\Longrightarrow\quad C_*\le A_* . \tag{10}
+ A_*<\min(0,B_*)\quad\Longrightarrow\quad C_*<A_*+1 . \tag{10}
 $$
-Indeed $-G^2Q^2$ alone cannot lead a dyadic norm. The
-left side holds at the weight with $B_*=0$ by the real
+The left side holds at the weight with $B_*=0$ by the real
 argument there. Thus $Y\ge0,Z_0\le0$ is impossible.
 For $\lambda\ge0$ we would have $A_*\ge0$, and for
 $\lambda<0$ we would have $A_*>B_*$.
 
 If $Y\le0$ and $Z_0>0$, the left side of (10) holds
 at all small **negative** $\lambda$. Consequently
-$R\ge1-2\lambda>1$. Integrality gives $R\ge2$,
-contrary to (7). Finally for $\delta>g$, we have
-$L=2\delta$ and $2\gamma=\ell$ in the reduction.
-Thus $R-1-2Y=2(\delta-g)-1\ge1$. If $Y\ge0$ then
-$Z_0>0$ as proved above, violating (7) once more.
+$R>-2\lambda>0$. Integrality gives $R\ge1$, while (7)
+gives $R<2$. Finally for $\delta>g$, we have $L=2\delta$
+and $2\gamma=\ell$ in the reduction. Thus
+$R-1-2Y=2(\delta-g)-1\ge1$. If $Y\ge0$ then $Z_0>0$
+as proved above, violating (7) once more.
 This gives all of (2).
