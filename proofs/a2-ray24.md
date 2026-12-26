@@ -15,7 +15,10 @@ matrix](a2-ray24-gram-congruences.md) apply to two independent linear
 congruences at 5 or a single congruence at 2 under a discriminant
 condition. Given a [second equation on the original coordinates](a2-ray24-gram-elimination.md),
 one congruence at 5 suffices for an unconditional height bound for
-arbitrary discriminant and degree. The uniform intersection bound
+arbitrary discriminant and degree. For one fixed non-trace row at
+both primes the [local square test](a2-ray24-gram-local.md)
+is periodic and bounds the number of candidate integers independently
+of the exponent. The uniform intersection bound
 remains open. A [three-dimensional restriction](a2-ray24-diagonal.md)
 gives a separate test using one integer. Its box estimate is uniform
 over changes of exponent and divisors of the link modulus, with an
