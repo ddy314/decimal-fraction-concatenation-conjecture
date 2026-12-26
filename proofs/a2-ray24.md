@@ -33,6 +33,10 @@ columns](a2-ray24-digit-plane.md), the only possible factor at a
 solution is the simple linear factor at that radix. A [four-point
 gap](a2-ray24-digit-window.md) limits each interval
 $[e,25e/24-9]$ to six solutions in total.
+For [three occurrences](a2-ray24-rank-three-height.md#three-exponents)
+in one pair of branches there is an unconditional bound for the first
+exponent in terms of the two gaps. It comes from a height estimate
+for every four-dimensional lift in the intersection count.
 Starting with just one point, [rational changes of its Gaussian basis](a2-ray24-digit-single.md)
 at three further scales force a large trace error. A construction at
 [seven decimal scales](a2-ray24-digit-single-chain.md) gives a lower bound

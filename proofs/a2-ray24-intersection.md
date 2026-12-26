@@ -137,6 +137,15 @@ values. The trace identity then yields a linear equation with moving
 coefficients, and homogeneous relations on the Gram entries obey
 a uniform logarithmic estimate at fixed degree.
 
+## Four-dimensional lifts
+
+For every rank-three intersection in the same windows, the
+[unconditional height bound](a2-ray24-rank-three-height.md) gives
+$\log z<(10^5 H')^{1000000}$. The argument works for all projections
+and covers both singular and nonsplit fibres. For singular or deficient
+projections the exponent drops to 450, with a power saving in $z$ for
+the [square determinant case](a2-ray24-parametric-basis.md).
+
 ## Size of the remaining estimate
 
 When (6) does not occur at rank two, (2), (4), (5) give the common bound
