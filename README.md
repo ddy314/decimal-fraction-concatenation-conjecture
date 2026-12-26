@@ -79,6 +79,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-digit-quaternion.md](proofs/a2-ray24-digit-quaternion.md) | Effective avoidance of curves for [all 480 templates](proofs/a2-ray24-digit-quaternion-templates.md) and a [second-minimum bound on every plane](proofs/a2-ray24-digit-quaternion-planes.md) |
 | [proofs/a2-ray24-digit-biquaternion.md](proofs/a2-ray24-digit-biquaternion.md) | Both quaternion lifts, [moving lines](proofs/a2-ray24-digit-biquaternion-lines.md), [unit powers](proofs/a2-ray24-digit-biquaternion-units.md) and [simultaneous directions](proofs/a2-ray24-digit-biquaternion-directions.md) |
 | [proofs/a2-ray24-digit-synchrony.md](proofs/a2-ray24-digit-synchrony.md) | Uniqueness of a projection coincidence, [mixed linear equations](proofs/a2-ray24-digit-synchrony-linear.md), [Gaussian interpolation](proofs/a2-ray24-digit-synchrony-interpolation.md) and [generic orders](proofs/a2-ray24-digit-synchrony-torus.md) |
+| [proofs/a2-ray24-digit-projective-curves.md](proofs/a2-ray24-digit-projective-curves.md) | Unconditional coefficient bounds on every projective curve in the decimal and Gaussian coordinates |
 | [proofs/a2-ray24-digit-single.md](proofs/a2-ray24-digit-single.md) | Trace errors forced by one solution at [seven scales](proofs/a2-ray24-digit-single-chain.md) and for a [common projection](proofs/a2-ray24-digit-single-scales.md) |
 | [proofs/a2-ray24-fourth-root.md](proofs/a2-ray24-fourth-root.md) | A scalar residue, square test and exact Gaussian image of the fourth-precision lattice |
 | [proofs/a2-ray24-fourth-sieve.md](proofs/a2-ray24-fourth-sieve.md) | All-exponent short-vector exclusion and reconstruction by two centred residues |
@@ -92,6 +93,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-angle-joint.md](proofs/a2-ray24-angle-joint.md) | Simultaneous two-descent, [denominator rigidity](proofs/a2-ray24-angle-joint-rigidity.md), the [Mordell–Weil group](proofs/a2-ray24-angle-joint-rank.md) and [all rational sections](proofs/a2-ray24-angle-joint-sections.md) |
 | [proofs/a2-ray24-angle-integral-isolation.md](proofs/a2-ray24-angle-integral-isolation.md) | All-exponent isolation on a family of directions, [specialized subgroups](proofs/a2-ray24-angle-integral.md), [sections over a quadratic field](proofs/a2-ray24-angle-integral-sections.md) and [their heights](proofs/a2-ray24-angle-integral-heights.md) |
 | [proofs/a2-ray24-angle-basis.md](proofs/a2-ray24-angle-basis.md) | Sign restrictions on a full basis and in a [ball of directions](proofs/a2-ray24-angle-basis-ball.md), [real approximation](proofs/a2-ray24-angle-basis-height.md) and [imaginary class orders](proofs/a2-ray24-angle-basis-class.md) |
+| [proofs/a2-ray24-angle-approx.md](proofs/a2-ray24-angle-approx.md) | Separation of exceptional short vectors by cancellation at two scales |
 | [proofs/a2-ray24-rotated-gram.md](proofs/a2-ray24-rotated-gram.md) | Effective coefficient bounds for polynomial relations modulo the fixed determinant |
 | [proofs/a2-ray24-gram-congruences.md](proofs/a2-ray24-gram-congruences.md) | Two linear congruences at 5, one at 2 under a discriminant condition, and a bound for collinear residues |
 | [proofs/a2-ray24-gram-elimination.md](proofs/a2-ray24-gram-elimination.md) | Effective joint bound for an arbitrary curve and one linear congruence of any discriminant on the rotation |
@@ -102,6 +104,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-spectra-mixed-pade.md](proofs/a2-ray24-spectra-mixed-pade.md) | Conditional bounds for exact prime multiplicities in the quadratic factor, a [uniform version](proofs/a2-ray24-spectra-mixed.md) and the [limit for squarefree values](proofs/a2-ray24-spectra-mixed-limit.md) |
 | [proofs/a2-ray24-spectra-both-shape.md](proofs/a2-ray24-spectra-both-shape.md) | Unconditional shape at a single point, [conditional bounds through first degree three](proofs/a2-ray24-spectra-both-overlap.md) and [limits of the simultaneous comparison](proofs/a2-ray24-spectra-both-powers.md) |
 | [proofs/a2-ray24-spectra-shape-power.md](proofs/a2-ray24-spectra-shape-power.md) | Conditional power bound in all bidegrees, [local contact](proofs/a2-ray24-spectra-shape-contact.md), [unconditional factor compression](proofs/a2-ray24-spectra-shape-compression.md) and a [conditional square-value test](proofs/a2-ray24-spectra-shape-square.md) |
+| [proofs/a2-ray24-spectra-threshold-centres.md](proofs/a2-ray24-spectra-threshold-centres.md) | Conditional bounds at two conjugate centres and a [third-order angular and multiplicity estimate](proofs/a2-ray24-spectra-threshold-pell.md) |
 | [checks/ray24/](checks/ray24/cayley_vojta.py) | Symbolic, quaternion, Bruhat, Cayley–Vojta, and C++/GMP 2D lattice audits for $r=24$ |
 | [checks/a2/](checks/a2/rational_recovery.py) | Audits for special second denominators, Bugeaud exponent cycles, and quartic transport $\mathcal{H}_4$ |
 | [checks/dd/canonical_asymptotics.py](checks/dd/canonical_asymptotics.py) | Shared-budget, two-sheet projection, and $Z \equiv 3 \pmod{4}$ audits for DD |
@@ -119,13 +122,17 @@ The [ternary enumeration](checks/ray24/compact.py) uses `cypari2` for basis redu
 The following checks cover the contact and intersection arguments, including the algebra used in the conditional estimates. They do not verify the external preprints.
 
 ```bash
-for check in angular angular_effective angular_rank angular_thue compact diagonal \
+for check in angular angular_effective angular_rank angular_thue compact compact_direction diagonal digit_gap \
     double_cover dual_returns fibre_bounds \
-    fourth_root fourth_sieve intersection \
+    fourth_root fourth_sieve gram_congruences gram_elimination gram_local graph_height intersection \
     jet_flags joint_contacts kummer minima minimal_frame octic optimal_chains pencils \
-    ramified_jets root_projection rotated_gram singular spectral_frame three_forms \
+    ramified_jets rank_three_height root_projection rotated_gram signed_fibre signed_order \
+    singular spectral_frame three_forms \
     variable_columns weighted_fibres; do
     python3 "checks/ray24/$check.py" || exit 1
+done
+for check in checks/ray24/{angle,digit,spectra}_agent*.py; do
+    python3 "$check" || exit 1
 done
 ```
 

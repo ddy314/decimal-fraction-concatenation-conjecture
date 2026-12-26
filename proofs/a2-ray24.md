@@ -82,6 +82,9 @@ changes are excluded on each of the two rows. In the entire
 one primitive direction up to sign permits the opposite first
 root in the second square. [Rational approximation](a2-ray24-angle-basis-height.md)
 also restricts the original signs.
+A [two-scale estimate](a2-ray24-angle-approx.md) cancels the cubic
+correction and separates exceptionally short vectors on each pair
+of sign branches. It leaves a possible first exceptional exponent.
 
 The unconditional reductions bound the large-GCD subdomain and give algorithms on each specified curve of genus at most one and on each specified cubic section. In a multiplicative window $\bigl[E_1,\frac{38}{37}E_1-4\bigr]$, candidates on each sign branch lie on a common cubic section. The [joint count on two marked lines](#joint-count) excludes small polynomial relations and gives an algorithm for the entire ray assuming Theorem A of the December 2026 Vojta preprint. The [quartic sieve](#quartic-sieve) excludes the first remaining shape when $\|c\|_\infty\le6$ or $\|c\|_1\le32$ for all exponents. The equations of the full exceptional set have not been computed.
 
@@ -623,6 +626,10 @@ the primes of $k$ instead. Under the stated spectral inputs it gives
 $\operatorname{rad}(k)>z^{1/750}$ and a separate lower bound
 on prime factors of $J_0$ outside twelfth powers. The comparison
 still permits squarefree $k$.
+A [third-order comparison](a2-ray24-spectra-threshold-pell.md)
+under the absolute spectral height inequality gives an angular
+minimum greater than $z^{1/8}$ and a joint restriction on the
+prime multiplicities in $k,J_0$.
 The [two radicals](a2-ray24-spectra-both-harmonic.md) share part
 of the ramification. The [four-dimensional calculation](a2-ray24-spectra-both.md)
 and its [symmetric powers](a2-ray24-spectra-both-powers.md) give a
@@ -648,6 +655,9 @@ the full family (6) below. The constants depend on that degree.
 One sufficient [additional contact](a2-ray24-spectra-shape-contact.md)
 is approximation to $k$ of order $1.086E$ at both decimal primes
 by bounded-degree polynomials in a fixed root of the scale.
+With [two conjugate centres](a2-ray24-spectra-threshold-centres.md)
+the same conditional argument requires only the first block at one
+prime and any fixed positive extra fraction at the other.
 No such approximation is known for a general candidate.
 
 ### A lower bound for small relations
@@ -1203,6 +1213,9 @@ Here $m=-31\beta\ne0$ and $\mu,\epsilon$ are
 [template constants](a2-ray24-digit-biquaternion.md#the-field-element).
 The denominator is bounded, $\operatorname{Nrd}(b_6)=31/m$ and a
 fixed positive definite quadratic form in $P,Q$ takes the value $z$.
+The [second-lift audit](../checks/ray24/spectra_agent_threshold_lift.py)
+checks denominator estimates over all 480 templates and the
+two-column determinant formula.
 Any fixed rational lift $u = P(\Theta, \bar{\Theta})$ along a congruence $E \equiv e \pmod{3 d}$ or fixed cyclic unit orbit $q_0 \varepsilon^j$ in $B_6$ is effectively bounded via valuation parity on $Q[a, b]$ and $S$-unit approximation via [Calegari–Dimitrov–Tang Theorem 1.1](https://arxiv.org/abs/2510.04156).
 
 The [ideal-class calculation](a2-ray24-digit-quaternion-templates.md)
@@ -1222,6 +1235,10 @@ Even without planes there is at most one inequivalent small
 bounds the exponent in terms of two coprime quadrics through
 the four rational coordinates of the decimal and Gaussian factors.
 A single equation bilinear in the two pairs suffices as well.
+Using both rotated coordinates extends the bound to
+[any two coprime homogeneous equations of fixed degrees](a2-ray24-digit-projective-curves.md)
+on those four coordinates. The argument does not provide the
+equations at a general solution.
 
 ---
 
