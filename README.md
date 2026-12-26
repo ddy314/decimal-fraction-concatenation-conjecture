@@ -23,6 +23,7 @@ The global conjecture states that this equation has no solutions in positive red
 
 | Path | Responsibility and Contents |
 |---|---|
+| [docs/dd-a1-handoff.md](docs/dd-a1-handoff.md) | DD and A1 proof dependencies, open cases and starting points for further work |
 | [docs/frontier.md](docs/frontier.md) | Three-tier open frontier map, six proven $r=24$ barriers, and paper outline |
 | [proofs/common.md](proofs/common.md) | Carrier partition, integer sphere recovery, prime-power complement divisibility, Gaussian norm, and height bounds |
 | [proofs/a2-reduction.md](proofs/a2-reduction.md) | A2 13 first blocks, odd-tail effective bound $m_2 < 10^{100000+32400 m_3}$, even-tail 2/5-adic split, and smooth closure |
@@ -60,6 +61,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a1-shell-low.md](proofs/a1-shell-low.md) | Reduction to shallow first depths on both pure-second-block shells with $n_3\le2g$, $v_5(b_3)\ge\nu$ under (V) |
 | [proofs/a1-shell-depth.md](proofs/a1-shell-depth.md) | Conditional finiteness on both first shells for exceptional tail depths with arbitrary first dyadic depth |
 | [proofs/a1-js-deep.md](proofs/a1-js-deep.md) | Finiteness on the deep first contact wall under (V) by logarithmic derivatives |
+| [proofs/a1-js-wronskian.md](proofs/a1-js-wronskian.md) | A Wronskian at fixed first denominator and the improved radius slope |
 | [proofs/a1-js-angles.md](proofs/a1-js-angles.md) | Shared prime contributions for the two signs on the first radius shell |
 | [proofs/a1-js-surface.md](proofs/a1-js-surface.md) | Sphere coordinates on the two high JS shells and the lower range of the 5-adic depth |
 | [proofs/a1-js-high.md](proofs/a1-js-high.md) | An affine conic and the exceptional depths on both first JS shells above twice the depth |
