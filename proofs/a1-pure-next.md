@@ -33,7 +33,9 @@ $$
 $$
 Here $\kappa=\lim k/e$. The [binomial cofactor and crossing
 argument](a1-pure-binomial.md#result) excludes the alternative $R=1$.
-The case of growing divisors with $R=0$ remains open.
+The [zero-displacement test](a1-pure-zero.md#result)
+then gives finiteness for even $e$. Growing divisors at
+odd $e$ remain open.
 
 <a id="odd"></a>
 
