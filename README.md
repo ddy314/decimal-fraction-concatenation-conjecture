@@ -84,6 +84,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-compact.md](proofs/a2-ray24-compact.md) | A ternary lattice of fixed covolume and a separation bound with variable branch offset |
 | [proofs/a2-ray24-compact-direction.md](proofs/a2-ray24-compact-direction.md) | One congruence at 5, arbitrary projective equations and bilinear relations between two scalar rotations |
 | [proofs/a2-ray24-signed-fibre.md](proofs/a2-ray24-signed-fibre.md) | Unconditional coefficient bound on all rational curves and on curves with bounded torsion of the signed zero divisor |
+| [proofs/a2-ray24-signed-order.md](proofs/a2-ray24-signed-order.md) | Effective test for the signed class in every genus and a polynomial bound in the logarithmic coefficient height for every torsion order |
 | [proofs/a2-ray24-angular-effective.md](proofs/a2-ray24-angular-effective.md) | Effective angular growth and spacing from a reduced pair of 5-adic logarithms |
 | [proofs/a2-ray24-angular-thue.md](proofs/a2-ray24-angular-thue.md) | An angular Thue equation and a uniform power bound in the split case |
 | [proofs/a2-ray24-angle-directions.md](proofs/a2-ray24-angle-directions.md) | Seven split directions at most in the stated ball, and a forced dihedral quartic on a smooth genus-one curve |

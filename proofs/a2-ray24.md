@@ -678,6 +678,12 @@ fixed first degree. This includes every geometrically integral curve
 of genus zero. The following argument instead asks for an algorithm
 on a specified equation.
 
+The [order test](a2-ray24-signed-order.md) removes the need to
+supply a torsion order. On a curve of genus $g$ with torsion
+signed class and $b_0=1+\log\|F\|_1$, it gives
+$\log z\ll_a b_0^{g+1}(1+\log b_0)^2$ unconditionally.
+Both finite and infinite orders occur in genus two.
+
 Let $F$ be a specified irreducible equation in these coordinates, of bidegree $(a,b)=(\deg_x F,\deg_y F)$. There is an unconditional algorithm on this curve unless
 $$
 a\ge4,\qquad a\text{ even},\qquad b=2a. \tag{4}
