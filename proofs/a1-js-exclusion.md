@@ -367,3 +367,179 @@ is negative. Indeed $-\theta W$ leads in the middle factor of
 $T_*$ with a positive coefficient, whereas $C_*=(1-u)/d$ has
 negative leading coefficient since $u$ is nonconstant and
 positive. This proves (4).
+
+<a id="derivative"></a>
+
+## 5. A slope bound on the whole shallow curvature shell
+
+In either range of Section 1 use
+$$
+ a=p-k',\qquad \tau=e-p,\qquad c=2p-n',\qquad
+ R=r'-i',\qquad \omega=\operatorname{ord}_0 W,\qquad W=Z^2 U .
+$$
+Then
+$$
+            \boxed{p+R+\tau+3c+2\omega\le6a.} \tag{11}
+$$
+In particular under (V) there is an absolute $\epsilon_1>0$
+such that, outside a finite set on the stated curvature shell,
+$$
+                     k\le(5/6-\epsilon_1)g .
+$$
+Indeed $R>0$ for each family by the sign of the lowest
+coefficient of $w$ in $S$ and its positivity at infinity.
+Use the finite list once more. This estimate includes the side
+$s<2k+1$ and $\mathcal K=2$.
+
+Keep $\varepsilon=Z^{-2}$. In the notation of Section 2 put
+$$
+        C^\circ=E_0^2 C,\qquad Q=2u+\varepsilon E W .
+$$
+These are polynomials with nonzero constants, of degrees
+$2a-R-2\tau-2c$ and $m=p-\tau-c$ respectively.
+In fact the first degree is positive by (1). This also gives
+$\deg(\varepsilon E W)=2k'-e+R<m$.
+The identity defining $C$ gives
+$$
+             Q^2-4C^\circ=(\varepsilon E W)^2
+                                      -4\varepsilon W C^\circ .
+$$
+The two terms on the right have orders
+$2(2k'-e)+2\omega$ and $2k'+\omega$.
+The first is strictly smaller since
+$\omega<R<2a-2\tau-2c\le 2(e-k')$.
+Thus the logarithmic derivative
+$$
+ t\frac{d}{dt}\log(Q^2/C^\circ)=
+     \frac{2tQ'C^\circ-tQ(C^\circ)'}{Q C^\circ}
+$$
+has order exactly $2(2k'-e)+2\omega$ at zero.
+The numerator has degree at most $m+\deg C^\circ$.
+Substitution yields (11).
+
+<a id="radius"></a>
+
+## 6. A local bound at the first root of the denominator
+
+For any rational prime $\ell$ give $t$ the rational weight
+$$
+         w_\ell=\max_{j>0,\ A_j\ne0} -v_\ell(A_j)/j,
+                     \qquad A_j=[t^j]A ,
+$$
+and use the corresponding Gauss valuation $v$. Thus $v(A)=0$
+and the reduction is nonconstant. Equivalently, substitute
+$t=\sigma z$ with $`v_\ell(\sigma)=w_\ell`$ in a finite extension
+of $`\mathbb Q_\ell`$ before taking the usual coefficient
+valuation. Write $`A^\bullet=t\,dA/dt`$.
+We claim that
+$$
+ \boxed{\quad 0\le-v(V)\le v(A^\bullet)
+          \le\max_{A_j\ne0,\ v_\ell(A_j)+j w_\ell=0,\ j>0}v_\ell(j).\quad}
+ \tag{12}
+$$
+At $\ell=2$ one has in fact
+$$
+                   v(A^\bullet)\ge -v(V)+1/2
+                          \qquad\text{if }v(V)<0. \tag{13}
+$$
+For example, if $v(V)<0$ then every positive index $j$
+shown in (12) must be divisible by $\ell$. At the dyadic
+place it must even be divisible by 4, as proved below.
+
+### The two complementary factors
+
+Use $D$ from Section 2 and write $A=D A_1$, $u=D B$.
+Both $D,A_1$ have constant term 1 and Gauss valuation zero
+by multiplicativity. The polynomial
+$$
+                Y=(u+\varepsilon E W)/A_1
+$$
+exists by $A C^\circ=u(u+\varepsilon EW)$ and
+$\gcd(A_1,B)=1$. The degrees satisfy
+$$
+           \deg B=m-\deg D,\qquad
+           \deg Y=m-\deg A_1 .
+$$
+If $v(V)>0$, then $A\mid J(1+V)$ in (3) gives
+$\bar A\mid\overline{J_*}$ where $J_*$ is $J$ scaled to
+Gauss valuation zero. The divisibility reduces as in Section 3,
+since $1+V$ has reduction 1. This contradicts
+$\deg\bar A\ge2k'>m$. The last inequality in (12) holds by
+looking at the indicated terms of $A^\bullet$.
+
+Suppose $\alpha=-v(V)>0$. Scale $u,B,Y$ by the same
+constant to make $v(u)=0$ in this paragraph. Write $\xi$
+for the corresponding multiple of $\varepsilon E W$.
+Then
+$$
+         A_1Y=DB+\xi,\qquad v(\xi)=\alpha,\qquad v(B)=v(Y)=0 ,
+$$
+since $v(\varepsilon W)=v(1-A)=0$ and before scaling
+$u=EV$. Define $L=D^\bullet B+A_1^\bullet Y$.
+The product rule gives
+$$
+       A^\bullet Y=D L+D^\bullet\xi,\qquad
+       A^\bullet B=A_1 L-A_1^\bullet\xi . \tag{14}
+$$
+
+We prove
+$$
+              v(A^\bullet)\ge
+                   \alpha+\min(v(D^\bullet),v(A_1^\bullet)).
+$$
+If this fails then $v(L)=v(A^\bullet)$ and therefore, with
+$A^\bullet_*$ scaled to valuation zero,
+$$
+  \bar D\mid\overline{A^\bullet_*}\,\bar Y,\qquad
+  \bar A_1\mid\overline{A^\bullet_*}\,\bar B.
+$$
+Both divisors have nonzero constant term, so we can remove
+$z^{2k'}$ from $\overline{A^\bullet_*}$. The remaining
+degree is at most $R$. This requires
+$$
+ \begin{aligned}
+  \deg\bar A
+       &=\deg\bar D+\deg\bar A_1\\
+       &\le 2R+\deg Y+\deg B
+        =2R+2m-M=R+2m-2k'.
+ \end{aligned}
+$$
+But $R\le r'\le2k'-p$ and $m\le p<2k'$, so the right
+side is at most $p<2k'\le\deg\bar A$. This contradiction
+proves (12).
+
+### The dyadic gain
+
+The strict inequality
+$v(A^\bullet)>\min(v(D^\bullet),v(A_1^\bullet))$
+forces equality of the two valuations in the minimum, by
+$A^\bullet=D^\bullet A_1+D A_1^\bullet$.
+At 2, write $D=F\overline F$ over $\mathbb Q(\mathrm i)$
+by Section 2, using the bar here for complex conjugation.
+Then $v(F)=0$ and
+$D^\bullet=\operatorname{Tr}(F^\bullet\overline F)$
+has valuation at least $1/2$ by
+[the trace bound](window-dyadic-norm.md#trace).
+This proves (13).
+
+Return to reduction modulo the maximal ideal, now at 2.
+As $\alpha>0$, (14) and the preceding calculation give
+$\bar D=D_1^2$, $\bar A_1=A_2^2$ in the algebraic closure
+of the residue field. In fact both derivatives vanish
+on reduction. Also $\bar D\bar B=\bar A_1\bar Y$, so
+$$
+ \begin{aligned}
+ 4\deg\gcd(D_1,A_2)
+     &\ge(\deg\bar A_1-\deg B)+(\deg\bar D-\deg Y)\\
+     &\ge2k'-(2m-M)=2(2k'-m)+R>2R .
+ \end{aligned}
+$$
+Here $2k'-m\ge R>0$ as above.
+
+Now $D_1A_2$ has constant term 1 and is the square root
+of $\bar A$. Its other terms have indices between $k'$
+and $k'+R/2$. The derivative times $z$ is divisible by
+$\gcd(D_1,A_2)$ and supported on the same interval.
+Removing $z^{k'}$ leaves degree at most $R/2$, hence this
+derivative vanishes as well. Therefore $\bar A$ is a fourth
+power, proving the divisibility by 4.
