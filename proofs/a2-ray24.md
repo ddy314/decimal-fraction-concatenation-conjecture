@@ -11,7 +11,10 @@ The [interval certificate](a2-ray24-gap.md#window-certificate) excludes $3\le E\
 The [intersection estimate](a2-ray24-intersection.md) bounds the count in terms of the dimension and height of a rational space. At the exact centre, the [angular determinant](a2-ray24-angular-rank.md) gives an unconditional lower bound $5^{E/2}/2000$ on the largest minor of any three independent angular congruences. For [two congruences](a2-ray24-pencils.md) the case of two distinct rational determinant zeros also has an elementary bound. The [successive minima](a2-ray24-minima.md), [Gaussian coordinates](a2-ray24-angular.md) and [trace projection](a2-ray24-root-projection.md) give additional restrictions, some using Theorem 10.2 of the spectral height preprint. A [rotation of the Gaussian pairs](a2-ray24-rotated-gram.md) gives
 an unconditional degree-dependent bound on the height of homogeneous
 relations among three Gram entries. The uniform intersection bound
-remains open.
+remains open. A [three-dimensional restriction](a2-ray24-diagonal.md)
+gives a separate test using one integer. Its box estimate is uniform
+over changes of exponent and divisors of the link modulus, with an
+ineffective starting exponent.
 
 The unconditional reductions bound the large-GCD subdomain and give algorithms on each specified curve of genus at most one and on each specified cubic section. In a multiplicative window $\bigl[E_1,\frac{38}{37}E_1-4\bigr]$, candidates on each sign branch lie on a common cubic section. The [joint count on two marked lines](#joint-count) excludes small polynomial relations and gives an algorithm for the entire ray assuming Theorem A of the December 2026 Vojta preprint. The [quartic sieve](#quartic-sieve) excludes the first remaining shape when $\|c\|_\infty\le6$ or $\|c\|_1\le32$ for all exponents. The equations of the full exceptional set have not been computed.
 
