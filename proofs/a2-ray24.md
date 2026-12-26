@@ -18,7 +18,10 @@ one congruence at 5 suffices for an unconditional height bound for
 arbitrary discriminant and degree. For one fixed non-trace row at
 both primes the [local square test](a2-ray24-gram-local.md)
 is periodic and bounds the number of candidate integers independently
-of the exponent. The uniform intersection bound
+of the exponent. At intersection rank two, the
+[exceptional graphs](a2-ray24-graph-height.md) have an unconditional
+height bound depending on the ideal class of two decimal primes.
+The uniform intersection bound
 remains open. A [three-dimensional restriction](a2-ray24-diagonal.md)
 gives a separate test using one integer. Its box estimate is uniform
 over changes of exponent and divisors of the link modulus, with an
