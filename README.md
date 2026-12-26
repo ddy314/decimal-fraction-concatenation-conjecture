@@ -36,6 +36,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/dd-odd-slope.md](proofs/dd-odd-slope.md) | DD joint asymptotic bound at 2 and 5 |
 | [proofs/dd-slope-directions.md](proofs/dd-slope-directions.md) | Unconditional restrictions on limiting directions and rational strips for odd DD tails |
 | [proofs/dd-moving-divisor.md](proofs/dd-moving-divisor.md) | Algebraicity of the projective numerator point under (V) for arbitrary common divisor |
+| [proofs/dd-sphere-image.md](proofs/dd-sphere-image.md) | Independence of the sphere coordinates and a joint estimate at both finite places |
 | [proofs/dd-radical.md](proofs/dd-radical.md) | A uniform bound in terms of the distinct prime factors of the common divisor away from 2 and 5 |
 | [proofs/dd-moving-ratio.md](proofs/dd-moving-ratio.md) | The strict depth bound with only the two original denominators counted |
 | [proofs/dd-moving-surface.md](proofs/dd-moving-surface.md) | A log surface argument reducing algebraicity of both DD denominators to that of their common divisor |
@@ -72,6 +73,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a1-pure-rays.md](proofs/a1-pure-rays.md) | Unconditional conic approximation for affine length families with a prescribed divisor polynomial |
 | [proofs/a1-pure-inert.md](proofs/a1-pure-inert.md) | Separation from the large-divisor endpoint and dyadic restrictions on the displacements |
 | [proofs/a1-pure-binomial.md](proofs/a1-pure-binomial.md) | Exclusion of the first displacement using a binomial cofactor and a characteristic-two order constraint |
+| [proofs/a1-pure-zero.md](proofs/a1-pure-zero.md) | Finiteness for even first depth one step above equal word depth |
 | [proofs/a1-pure-next.md](proofs/a1-pure-next.md) | Gap at the short-divisor endpoint one step above equal depth, and the odd denominator of the divisor slope |
 | [proofs/a1-pure-reflection.md](proofs/a1-pure-reflection.md) | Reflection of the three numerators and an odd-coefficient test for the limiting slopes |
 | [proofs/a1-pure-norm.md](proofs/a1-pure-norm.md) | Real and dyadic comparison on pure A1 rays and conditional separation at equal word depth |
