@@ -205,6 +205,8 @@ $$
 This last bound is conditional and still below the natural scale in
 (1). None of these tests excludes the generic case in which both
 quantities in (12) have nonsquare leading coefficients.
+In the generic case the [two-logarithm estimate](a2-ray24-angular-effective.md)
+gives an unconditional effective lower bound on $V/z^2$ tending to infinity.
 
 The [checker](../checks/ray24/fourth_root.py) uses both basis vectors
 on the known $E=3$ integral conic point outside the real window.

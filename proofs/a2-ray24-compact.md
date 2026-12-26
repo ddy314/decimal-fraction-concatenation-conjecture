@@ -103,6 +103,9 @@ $$
        n\le\frac9A |x_1-x_2|^2\le\frac{36(74^2-D)}A<31.
 $$
 Thus (5) proves the theorem.
+For the original fixed offset $j_1=j_2=-1$, the
+[Pell determinant](a2-ray24-angular-effective.md#uniform-estimate-and-applications)
+even forces $n$ to tend effectively to infinity with $E$.
 
 ### At 2 and 5
 
