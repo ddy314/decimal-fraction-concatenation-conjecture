@@ -159,13 +159,18 @@ Thus $v(C)\le v(P)$ by the word. This gives $`w_\lambda\ge0`$
 on the indicated open interval by continuity. The function
 is strictly increasing there, proving (6) and (4).
 
-When $2\gamma=\ell$, (4) gives
+Suppose $2\gamma=\ell$ and $\delta\le g$. We have $L<2g$
+by [the three regimes](a1.md#a1-k06). If $x\ge0$, (4)
+gives $g<\gamma\xi<L/2$, a contradiction. If $x<0$, (4)
+gives $R>-2x>0$. At the original decimal argument we have
+$j\ge10^{L-e-1}$ and $J=10^{(\ell-1)(e+1)}(1+o(1))$
+by the leading coefficient and the small heights.
+Thus $j_0\ge(1-o(1))10^R$. But $2f=l$ and evaluating
+the polynomial (3) at zero gives
 $$
-              g<\gamma\xi< L/2 .
+                 0\le\Delta(0)=1-2j_0\,10^{2g-L},
 $$
-For $\delta=g$ we have $L\le2g-1$, and for $\delta<g$ we
-have $L=g+\delta<2g$ by [the three regimes](a1.md#a1-k06).
-This rules out equality of limiting slopes in both cases.
+which is impossible. This rules out equality of limiting slopes.
 
 <a id="sign"></a>
 
