@@ -1,5 +1,10 @@
 # A finite-place test for the rank-two exception
 
+An [unconditional alternative](a2-ray24-graph-height.md) uses
+the ideal class of a product of primes over 2 and 5 in the field
+of the quadratic. It gives a weaker uniform bound and a power
+saving when that field is fixed and quadratic.
+
 This argument uses **Theorem 10.2** of OpenAI,
 [*Absolute spectral height inequalities on the projective line*](https://raw.githubusercontent.com/openai/math/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf),
 December 14, 2026, pp. 194–196, together with its local definitions.

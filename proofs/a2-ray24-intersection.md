@@ -122,8 +122,13 @@ $$
  L(A)\binom{-A_2}{A_1}=4D B.                              \tag{7}
 $$
 The last equation uses $B^t(-A_2,A_1)^t=Z$. In particular the
-quartic determinant is nonzero as a polynomial. Equation (6) alone
-does not bound solutions of (7) uniformly.
+quartic determinant is nonzero as a polynomial. Together with (7)
+it now gives an [unconditional height estimate](a2-ray24-graph-height.md)
+for every graph when $K\le z^{1/50}$. With $T=H'$ and $b=\log(10^5T)$
+we have $\log z<10^{82}T^{12}b^8$. Unless $F$ is a repeated line
+and the determinant quartic irreducible, one has
+$\log z<10^{39}T b^3$. These give logarithmic savings in (2)
+at fixed $K$. The bounds (4) and (5) remain stronger wherever applicable.
 
 At the exact centre a [different Gram matrix](a2-ray24-rotated-gram.md)
 is obtained by dividing the complexified Gaussian pairs by a power
@@ -131,6 +136,15 @@ of a fixed element of norm 1000. Its determinant takes one of three
 values. The trace identity then yields a linear equation with moving
 coefficients, and homogeneous relations on the Gram entries obey
 a uniform logarithmic estimate at fixed degree.
+
+## Four-dimensional lifts
+
+For every rank-three intersection in the same windows, the
+[unconditional height bound](a2-ray24-rank-three-height.md) gives
+$\log z<(10^5 H')^{1000000}$. The argument works for all projections
+and covers both singular and nonsplit fibres. For singular or deficient
+projections the exponent drops to 450, with a power saving in $z$ for
+the [square determinant case](a2-ray24-parametric-basis.md).
 
 ## Size of the remaining estimate
 

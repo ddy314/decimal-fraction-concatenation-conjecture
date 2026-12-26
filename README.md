@@ -70,6 +70,41 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-gap.md](proofs/a2-ray24-gap.md) | Exterior powers, successive minima and the interval certificate |
 | [proofs/a2-ray24-minimal-frame.md](proofs/a2-ray24-minimal-frame.md) | Minimal dimension for positive formal contact gain and uniqueness of the six forms |
 | [proofs/a2-ray24-intersection.md](proofs/a2-ray24-intersection.md) | Joint counting bounds, their rank restrictions and the remaining estimate |
+| [proofs/a2-ray24-diagonal.md](proofs/a2-ray24-diagonal.md) | One scalar test, with uniform asymptotics for shifted and weakened congruences |
+| [proofs/a2-ray24-digit-gap.md](proofs/a2-ray24-digit-gap.md) | A polynomial approximation test with a common exceptional factor of degree at most five |
+| [proofs/a2-ray24-digit-plane.md](proofs/a2-ray24-digit-plane.md) | A gap after the first direction and at most one simple root with additional rational columns |
+| [proofs/a2-ray24-digit-window.md](proofs/a2-ray24-digit-window.md) | At most six solutions per interval $[e,25e/24-9]$ by comparing four Gaussian bases |
+| [proofs/a2-ray24-digit-transport-crt.md](proofs/a2-ray24-digit-transport-crt.md) | A single large partial quotient on the combined modulus and [reconstruction from one vector](proofs/a2-ray24-digit-transport-split.md) at any factorization |
+| [proofs/a2-ray24-digit-transport.md](proofs/a2-ray24-digit-transport.md) | Contact bound with nested bases and an [extension to variable common divisors](proofs/a2-ray24-digit-transport-content.md) |
+| [proofs/a2-ray24-digit-quaternion.md](proofs/a2-ray24-digit-quaternion.md) | Effective avoidance of curves for [all 480 templates](proofs/a2-ray24-digit-quaternion-templates.md) and a [second-minimum bound on every plane](proofs/a2-ray24-digit-quaternion-planes.md) |
+| [proofs/a2-ray24-digit-biquaternion.md](proofs/a2-ray24-digit-biquaternion.md) | Both quaternion lifts, [moving lines](proofs/a2-ray24-digit-biquaternion-lines.md), [unit powers](proofs/a2-ray24-digit-biquaternion-units.md) and [simultaneous directions](proofs/a2-ray24-digit-biquaternion-directions.md) |
+| [proofs/a2-ray24-digit-synchrony.md](proofs/a2-ray24-digit-synchrony.md) | Uniqueness of a projection coincidence, [mixed linear equations](proofs/a2-ray24-digit-synchrony-linear.md), [Gaussian interpolation](proofs/a2-ray24-digit-synchrony-interpolation.md) and [generic orders](proofs/a2-ray24-digit-synchrony-torus.md) |
+| [proofs/a2-ray24-digit-projective-curves.md](proofs/a2-ray24-digit-projective-curves.md) | Unconditional coefficient bounds on every projective curve in the decimal and Gaussian coordinates |
+| [proofs/a2-ray24-digit-single.md](proofs/a2-ray24-digit-single.md) | Trace errors forced by one solution at [seven scales](proofs/a2-ray24-digit-single-chain.md) and for a [common projection](proofs/a2-ray24-digit-single-scales.md) |
+| [proofs/a2-ray24-fourth-root.md](proofs/a2-ray24-fourth-root.md) | A scalar residue, square test and exact Gaussian image of the fourth-precision lattice |
+| [proofs/a2-ray24-fourth-sieve.md](proofs/a2-ray24-fourth-sieve.md) | All-exponent short-vector exclusion and reconstruction by two centred residues |
+| [proofs/a2-ray24-compact.md](proofs/a2-ray24-compact.md) | A ternary lattice of fixed covolume and a separation bound with variable branch offset |
+| [proofs/a2-ray24-compact-direction.md](proofs/a2-ray24-compact-direction.md) | One congruence at 5, arbitrary projective equations and bilinear relations between two scalar rotations |
+| [proofs/a2-ray24-signed-fibre.md](proofs/a2-ray24-signed-fibre.md) | Unconditional coefficient bound on all rational curves and on curves with bounded torsion of the signed zero divisor |
+| [proofs/a2-ray24-signed-order.md](proofs/a2-ray24-signed-order.md) | Effective test for the signed class in every genus and a polynomial bound in the logarithmic coefficient height for every torsion order |
+| [proofs/a2-ray24-angular-effective.md](proofs/a2-ray24-angular-effective.md) | Effective angular growth and spacing from a reduced pair of 5-adic logarithms |
+| [proofs/a2-ray24-angular-thue.md](proofs/a2-ray24-angular-thue.md) | An angular Thue equation and a uniform power bound in the split case |
+| [proofs/a2-ray24-angle-directions.md](proofs/a2-ray24-angle-directions.md) | Seven split directions at most in the stated ball, and a forced dihedral quartic on a smooth genus-one curve |
+| [proofs/a2-ray24-angle-joint.md](proofs/a2-ray24-angle-joint.md) | Simultaneous two-descent, [denominator rigidity](proofs/a2-ray24-angle-joint-rigidity.md), the [Mordell–Weil group](proofs/a2-ray24-angle-joint-rank.md) and [all rational sections](proofs/a2-ray24-angle-joint-sections.md) |
+| [proofs/a2-ray24-angle-integral-isolation.md](proofs/a2-ray24-angle-integral-isolation.md) | All-exponent isolation on a family of directions, [specialized subgroups](proofs/a2-ray24-angle-integral.md), [sections over a quadratic field](proofs/a2-ray24-angle-integral-sections.md) and [their heights](proofs/a2-ray24-angle-integral-heights.md) |
+| [proofs/a2-ray24-angle-basis.md](proofs/a2-ray24-angle-basis.md) | Sign restrictions on a full basis and in a [ball of directions](proofs/a2-ray24-angle-basis-ball.md), [real approximation](proofs/a2-ray24-angle-basis-height.md) and [imaginary class orders](proofs/a2-ray24-angle-basis-class.md) |
+| [proofs/a2-ray24-angle-approx.md](proofs/a2-ray24-angle-approx.md) | Separation of exceptional short vectors by cancellation at two scales |
+| [proofs/a2-ray24-rotated-gram.md](proofs/a2-ray24-rotated-gram.md) | Effective coefficient bounds for polynomial relations modulo the fixed determinant |
+| [proofs/a2-ray24-gram-congruences.md](proofs/a2-ray24-gram-congruences.md) | Two linear congruences at 5, one at 2 under a discriminant condition, and a bound for collinear residues |
+| [proofs/a2-ray24-gram-elimination.md](proofs/a2-ray24-gram-elimination.md) | Effective joint bound for an arbitrary curve and one linear congruence of any discriminant on the rotation |
+| [proofs/a2-ray24-gram-local.md](proofs/a2-ray24-gram-local.md) | Periodic two-prime test and a bounded list of possible numerators for a fixed non-trace row |
+| [proofs/a2-ray24-graph-height.md](proofs/a2-ray24-graph-height.md) | Unconditional height bounds for all rank-two intersections, sharper at fixed quadratic field |
+| [proofs/a2-ray24-rank-three-height.md](proofs/a2-ray24-rank-three-height.md) | Unconditional height bound at rank three, a [power bound for a square determinant](proofs/a2-ray24-parametric-basis.md) and three separated exponents |
+| [proofs/a2-ray24-spectra-k.md](proofs/a2-ray24-spectra-k.md) | Conditional prime factor bounds, with limits on the [shifted](proofs/a2-ray24-spectra-shift.md) and [coordinate](proofs/a2-ray24-spectra-pivots.md) comparisons |
+| [proofs/a2-ray24-spectra-mixed-pade.md](proofs/a2-ray24-spectra-mixed-pade.md) | Conditional bounds for exact prime multiplicities in the quadratic factor, a [uniform version](proofs/a2-ray24-spectra-mixed.md) and the [limit for squarefree values](proofs/a2-ray24-spectra-mixed-limit.md) |
+| [proofs/a2-ray24-spectra-both-shape.md](proofs/a2-ray24-spectra-both-shape.md) | Unconditional shape at a single point, [conditional bounds through first degree three](proofs/a2-ray24-spectra-both-overlap.md) and [limits of the simultaneous comparison](proofs/a2-ray24-spectra-both-powers.md) |
+| [proofs/a2-ray24-spectra-shape-power.md](proofs/a2-ray24-spectra-shape-power.md) | Conditional power bound in all bidegrees, [local contact](proofs/a2-ray24-spectra-shape-contact.md), [unconditional factor compression](proofs/a2-ray24-spectra-shape-compression.md) and a [conditional square-value test](proofs/a2-ray24-spectra-shape-square.md) |
+| [proofs/a2-ray24-spectra-threshold-centres.md](proofs/a2-ray24-spectra-threshold-centres.md) | Conditional bounds at two conjugate centres and a [third-order angular and multiplicity estimate](proofs/a2-ray24-spectra-threshold-pell.md) |
 | [checks/ray24/](checks/ray24/cayley_vojta.py) | Symbolic, quaternion, Bruhat, Cayley–Vojta, and C++/GMP 2D lattice audits for $r=24$ |
 | [checks/a2/](checks/a2/rational_recovery.py) | Audits for special second denominators, Bugeaud exponent cycles, and quartic transport $\mathcal{H}_4$ |
 | [checks/dd/canonical_asymptotics.py](checks/dd/canonical_asymptotics.py) | Shared-budget, two-sheet projection, and $Z \equiv 3 \pmod{4}$ audits for DD |
@@ -80,17 +115,24 @@ The global conjecture states that this equation has no solutions in positive red
 ## Verification
 
 The optional [marked-line audit](checks/ray24/joint_count.py) runs with `python3 checks/ray24/joint_count.py` in a SageMath Python environment. The [integer lemmas](checks/ray24/JointCount.lean) use Lean 4.36.0 with Mathlib on the import path.
+The [modular exclusion](checks/ray24/FourthSieve.lean) was checked with Lean and Mathlib 4.33.1 using `lean checks/ray24/FourthSieve.lean` with Mathlib on the import path.
 
-The interval generators also require `cypari2` and `fpylll`. The quick coverage check reads the saved endpoints. The full run reconstructs six witnesses for each lattice. Run all three generators in the block below to cover the prefix, the next 34 centres and the final eight. The last generator also verifies the dual bound at its centres.
+The [ternary enumeration](checks/ray24/compact.py) uses `cypari2` for basis reduction. The interval generators also require `cypari2` and `fpylll`. The quick coverage check reads the saved endpoints. The full run reconstructs six witnesses for each lattice. Run all three generators in the block below to cover the prefix, the next 34 centres and the final eight. The last generator also verifies the dual bound at its centres.
 
 The following checks cover the contact and intersection arguments, including the algebra used in the conditional estimates. They do not verify the external preprints.
 
 ```bash
-for check in angular angular_rank double_cover dual_returns fibre_bounds intersection \
+for check in angular angular_effective angular_rank angular_thue compact compact_direction diagonal digit_gap \
+    double_cover dual_returns fibre_bounds \
+    fourth_root fourth_sieve gram_congruences gram_elimination gram_local graph_height intersection \
     jet_flags joint_contacts kummer minima minimal_frame octic optimal_chains pencils \
-    ramified_jets root_projection rotated_gram singular spectral_frame three_forms \
+    ramified_jets rank_three_height root_projection rotated_gram signed_fibre signed_order \
+    singular spectral_frame three_forms \
     variable_columns weighted_fibres; do
     python3 "checks/ray24/$check.py" || exit 1
+done
+for check in checks/ray24/{angle,digit,spectra}_agent*.py; do
+    python3 "$check" || exit 1
 done
 ```
 

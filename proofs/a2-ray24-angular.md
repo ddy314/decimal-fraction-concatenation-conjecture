@@ -14,6 +14,10 @@ In particular the minimum for the full modulus exceeds $z^{1/15}$.
 The allowance for a divisor $g$ will matter when two factors share
 the required divisibility.
 
+An [unconditional effective variant](a2-ray24-angular-effective.md)
+uses two $5$-adic logarithms and gives growth of order
+$\log z/(\log\log z)^2$ for $g\sqrt{p^2+q^2}$.
+
 ## A Pell equation with small coefficients
 
 Suppose (1) fails. Set $\delta=\log\max(|p|,|q|)/l$ and

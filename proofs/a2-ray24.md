@@ -9,9 +9,82 @@ $$
 The [interval certificate](a2-ray24-gap.md#window-certificate) excludes $3\le E\le2418705$. For any exponent there are at most two solutions. Each branch has an [exact Euclidean test](#a-single-euclidean-stopping-test-for-the-first-pair) and an independent [shortest-vector test](#one-shortest-vector-obstruction-per-sign-branch) using a modulus proportional to $z^2$. The [six-dimensional reduction](#six-frame) excludes every hyperplane of sufficiently small height by a direct integer inequality. The [exterior-power calculation](a2-ray24-gap.md) reduces the remaining problem to five successive-minima gaps. Applying the stated intermediate height lemma from Sernau's rewrite gives $E<2^{2^{131}}$, still far beyond exhaustive search. The [dual counting test](a2-ray24-returns.md) gives an alternative to bounding all six minima. A solution in the window forces more than $z^{1/80}$ common residues of two explicit maps. The [polynomial avoidance argument](#stop-avoidance) applies even before the last equality at the Euclidean stop. It gives no explicit starting exponent.
 
 The [intersection estimate](a2-ray24-intersection.md) bounds the count in terms of the dimension and height of a rational space. At the exact centre, the [angular determinant](a2-ray24-angular-rank.md) gives an unconditional lower bound $5^{E/2}/2000$ on the largest minor of any three independent angular congruences. For [two congruences](a2-ray24-pencils.md) the case of two distinct rational determinant zeros also has an elementary bound. The [successive minima](a2-ray24-minima.md), [Gaussian coordinates](a2-ray24-angular.md) and [trace projection](a2-ray24-root-projection.md) give additional restrictions, some using Theorem 10.2 of the spectral height preprint. A [rotation of the Gaussian pairs](a2-ray24-rotated-gram.md) gives
-an unconditional degree-dependent bound on the height of homogeneous
-relations among three Gram entries. The uniform intersection bound
-remains open.
+an unconditional degree-dependent bound on the height of polynomial
+relations modulo the fixed determinant. The [local bounds on this
+matrix](a2-ray24-gram-congruences.md) apply to two independent linear
+congruences at 5 or a single congruence at 2 under a discriminant
+condition. Given a [second equation on the original coordinates](a2-ray24-gram-elimination.md),
+one congruence at 5 suffices for an unconditional height bound for
+arbitrary discriminant and degree. For one fixed non-trace row at
+both primes the [local square test](a2-ray24-gram-local.md)
+is periodic and bounds the number of candidate integers independently
+of the exponent. At intersection rank two, the
+[exceptional graphs](a2-ray24-graph-height.md) have an unconditional
+height bound depending on the ideal class of two decimal primes.
+The uniform intersection bound
+remains open. A [three-dimensional restriction](a2-ray24-diagonal.md)
+gives a separate test using one integer. Its box estimate is uniform
+over changes of exponent and divisors of the link modulus, with an
+ineffective starting exponent. A [block construction](a2-ray24-digit-gap.md)
+guarantees 13 independent short polynomial columns. At a solution
+their minors have a common exceptional factor of degree at most
+five that vanishes at the block radix. With [additional rational
+columns](a2-ray24-digit-plane.md), the only possible factor at a
+solution is the simple linear factor at that radix. A [four-point
+gap](a2-ray24-digit-window.md) limits each interval
+$[e,25e/24-9]$ to six solutions in total.
+For [three occurrences](a2-ray24-rank-three-height.md#three-exponents)
+in one pair of branches there is an unconditional bound for the first
+exponent in terms of the two gaps. It comes from a height estimate
+for every four-dimensional lift in the intersection count.
+Starting with just one point, [rational changes of its Gaussian basis](a2-ray24-digit-single.md)
+at three further scales force a large trace error. A construction at
+[seven decimal scales](a2-ray24-digit-single-chain.md) gives a lower bound
+$10^{E/2-13262}$ on the maximum weighted error. No matching upper
+bound at an integer point is known.
+At [fourth precision](a2-ray24-fourth-root.md)
+a single shortest vector gives a centred residue and a square test.
+The residue has size $z^{1-o(1)}$ on every branch, while a solution
+requires it below $5\sqrt z/2$. This estimate too is ineffective.
+An [all-exponent sieve](a2-ray24-fourth-sieve.md) proves that a
+solution forces every nonzero vector to have length above $512z^2$
+in that metric. This allows a direct reconstruction by centring
+two residues and testing the original box and coprimalities.
+In a [ternary lattice of fixed covolume](a2-ray24-compact.md) even
+a relaxation that allows the branch offset to vary has at most one
+point in the target region per sign branch and odd offset class.
+Only one such class is needed for the original problem.
+Rotating the scalar $X+sk$ gives a [fixed projective quadric](a2-ray24-compact-direction.md).
+On it every additional homogeneous equation at a solution obeys
+an unconditional power lower bound for its coefficient height at
+fixed degree. There is also a two-exponent bound for all bilinear
+forms on the three rotated coordinates.
+For angular vectors the [two-logarithm bound](a2-ray24-angular-effective.md)
+grows effectively with $E$. A [binary quartic](a2-ray24-angular-thue.md)
+removes $E$ from the equation for the Gaussian pair and gives an
+unconditional power bound when this quartic splits. In a ball of
+radius $z^{0.5005}$ at most [seven angular directions](a2-ray24-angle-directions.md)
+split. A bounded list of basis combinations also forces an
+irreducible quartic with dihedral Galois group at every solution.
+For the resulting family over the direction line, the
+[Mordell–Weil group](a2-ray24-angle-joint-rank.md) determines
+[all rational sections of the two squares](a2-ray24-angle-joint-sections.md).
+The parameter degrees are exactly $6j(j+1)$ for integers $j\ge0$.
+Only the initial point and its sign changes give constant sections.
+One can choose a [family of directions](a2-ray24-angle-integral-isolation.md)
+in which the first square alone forces the original decimal exponent
+for all but a small fraction of directions. The second square then
+determines the sign of the first root. This isolates the original
+exponent and still allows its constant section.
+On a [unimodular basis](a2-ray24-angle-basis.md) both sign
+changes are excluded on each of the two rows. In the entire
+[ball of radius $5^E/20$](a2-ray24-angle-basis-ball.md) at most
+one primitive direction up to sign permits the opposite first
+root in the second square. [Rational approximation](a2-ray24-angle-basis-height.md)
+also restricts the original signs.
+A [two-scale estimate](a2-ray24-angle-approx.md) cancels the cubic
+correction and separates exceptionally short vectors on each pair
+of sign branches. It leaves a possible first exceptional exponent.
 
 The unconditional reductions bound the large-GCD subdomain and give algorithms on each specified curve of genus at most one and on each specified cubic section. In a multiplicative window $\bigl[E_1,\frac{38}{37}E_1-4\bigr]$, candidates on each sign branch lie on a common cubic section. The [joint count on two marked lines](#joint-count) excludes small polynomial relations and gives an algorithm for the entire ray assuming Theorem A of the December 2026 Vojta preprint. The [quartic sieve](#quartic-sieve) excludes the first remaining shape when $\|c\|_\infty\le6$ or $\|c\|_1\le32$ for all exponents. The equations of the full exceptional set have not been computed.
 
@@ -544,6 +617,49 @@ The weight bounds above are unconditional. They address the factorization count 
 
 A [separate check of the arbitrary-rank proposal](a2-ray24-spectral-frame.md) tests the six forms directly. The candidate line alone cannot give semistable data with these finite flags. A coordinate filtration restores stability, but the overlap at additional primes costs more than the gain for the tested intervals.
 
+The [pivot comparison](a2-ray24-spectra-pivots.md) covers a larger
+class of coordinate filtrations, even with gaps between intervals.
+An [eleven-dimensional shift](a2-ray24-spectra-shift.md) achieves
+strict stability but incurs losses beginning at the second layer.
+The [seven-dimensional construction](a2-ray24-spectra-k.md) uses
+the primes of $k$ instead. Under the stated spectral inputs it gives
+$\operatorname{rad}(k)>z^{1/750}$ and a separate lower bound
+on prime factors of $J_0$ outside twelfth powers. The comparison
+still permits squarefree $k$.
+A [third-order comparison](a2-ray24-spectra-threshold-pell.md)
+under the absolute spectral height inequality gives an angular
+minimum greater than $z^{1/8}$ and a joint restriction on the
+prime multiplicities in $k,J_0$.
+The [two radicals](a2-ray24-spectra-both-harmonic.md) share part
+of the ramification. The [four-dimensional calculation](a2-ray24-spectra-both.md)
+and its [symmetric powers](a2-ray24-spectra-both-powers.md) give a
+limitation on comparisons with both contacts at once.
+
+A [height comparison at one point](a2-ray24-spectra-both-shape.md)
+forces the exceptional shape unconditionally below an explicit
+coefficient threshold depending only on the degree in $x$.
+Assuming Theorem 10.2 of the absolute spectral height preprint,
+the [quadratic case](a2-ray24-spectra-both-overlap.md) then excludes
+all primitive irreducible equations of first degree one through
+three with $15100(40+2\log\|F\|_1)\le\log z$.
+
+A [division argument](a2-ray24-spectra-shape-compression.md)
+allows reducible equations of any $y$-degree and uses only the
+largest coefficient. With the [square-value test](a2-ray24-spectra-shape-square.md)
+on the same spectral input this raises the lower bound to
+$10^{1087}$ through first degree two and $10^{392}$ through first
+degree three in the remaining range. Under Chen's Theorem 2.1
+and its local rules, [eliminating the moving coefficients](a2-ray24-spectra-shape-power.md)
+gives a power bound for **each fixed first degree**, including
+the full family (6) below. The constants depend on that degree.
+One sufficient [additional contact](a2-ray24-spectra-shape-contact.md)
+is approximation to $k$ of order $1.086E$ at both decimal primes
+by bounded-degree polynomials in a fixed root of the scale.
+With [two conjugate centres](a2-ray24-spectra-threshold-centres.md)
+the same conditional argument requires only the first block at one
+prime and any fixed positive extra fraction at the other.
+No such approximation is known for a general candidate.
+
 ### A lower bound for small relations
 
 The following test is unconditional. For an integral polynomial $F(x,y)=\sum c_{ij}x^iy^j$ put $W(F)=\sum |c_{ij}|6^i$. If a nonzero $F$ vanishes at a solution and $\deg_y F\le3$, then
@@ -563,6 +679,20 @@ $$
 a contradiction. For example, beyond $E=225000$ every such relation of $y$-degree at most three must have $W>10^{112498}$.
 
 ### Which fixed curves still require a height theorem?
+
+For a [uniform coefficient estimate](a2-ray24-signed-fibre.md)
+separate the zeros of $T$ at $x=\pm\sqrt{-31}$ with their multiplicities.
+When the difference has bounded order in the Jacobian, one obtains
+an unconditional power lower bound for the coefficient height at
+fixed first degree. This includes every geometrically integral curve
+of genus zero. The following argument instead asks for an algorithm
+on a specified equation.
+
+The [order test](a2-ray24-signed-order.md) removes the need to
+supply a torsion order. On a curve of genus $g$ with torsion
+signed class and $b_0=1+\log\|F\|_1$, it gives
+$\log z\ll_a b_0^{g+1}(1+\log b_0)^2$ unconditionally.
+Both finite and infinite orders occur in genus two.
 
 Let $F$ be a specified irreducible equation in these coordinates, of bidegree $(a,b)=(\deg_x F,\deg_y F)$. There is an unconditional algorithm on this curve unless
 $$
@@ -1073,7 +1203,42 @@ $$
 D = \frac{i \gamma}{t} u - \frac{H_+ z}{A f^{\tau}} u^{\ast}, \qquad v_6 = \frac{D}{e \Theta g} \in L' = \mathbb{Q}(i, T)
 $$
 
-lifts into the discriminant $6$ division quaternion algebra $B_6 = (-1, 51)/\mathbb{Q}$ with bounded denominator and constant reduced norm $31/m$ ($m = -31 \beta \neq 0$). Any fixed rational lift $u = P(\Theta, \bar{\Theta})$ along a congruence $E \equiv e \pmod{3 d}$ or fixed cyclic unit orbit $q_0 \varepsilon^j$ in $B_6$ is effectively bounded via valuation parity on $Q[a, b]$ and $S$-unit approximation via [Calegari–Dimitrov–Tang Theorem 1.1](https://arxiv.org/abs/2510.04156).
+gives a quaternion in the discriminant $6$ division algebra
+$B_6=(-1,51)/\mathbb Q$ by the [change of coordinates](a2-ray24-digit-biquaternion.md#denominators-and-the-quaternion-coordinates)
+$$
+ v_6=P+T Q,\qquad b_6=P+\frac{1581\epsilon}{m}Q+\frac{31\mu}{m}QJ,
+ \qquad J^2=51,\quad Ji=-iJ.
+$$
+Here $m=-31\beta\ne0$ and $\mu,\epsilon$ are
+[template constants](a2-ray24-digit-biquaternion.md#the-field-element).
+The denominator is bounded, $\operatorname{Nrd}(b_6)=31/m$ and a
+fixed positive definite quadratic form in $P,Q$ takes the value $z$.
+The [second-lift audit](../checks/ray24/spectra_agent_threshold_lift.py)
+checks denominator estimates over all 480 templates and the
+two-column determinant formula.
+Any fixed rational lift $u = P(\Theta, \bar{\Theta})$ along a congruence $E \equiv e \pmod{3 d}$ or fixed cyclic unit orbit $q_0 \varepsilon^j$ in $B_6$ is effectively bounded via valuation parity on $Q[a, b]$ and $S$-unit approximation via [Calegari–Dimitrov–Tang Theorem 1.1](https://arxiv.org/abs/2510.04156).
+
+The [ideal-class calculation](a2-ray24-digit-quaternion-templates.md)
+certifies the coverage by 480 templates. In each of their
+[congruence lattices](a2-ray24-digit-quaternion.md) two coprime
+homogeneous equations on a short vector give an effective upper
+bound on the exponent. On any [single rational plane](a2-ray24-digit-quaternion-planes.md)
+a second independent short vector would supply the second equation.
+One isolated direction remains possible.
+On the second lift a [single plane](a2-ray24-digit-biquaternion-factors.md)
+requires a specific factorization and a square. A plane on each lift
+gives a [bilinear congruence](a2-ray24-digit-biquaternion-graphs.md)
+whose quotient belongs to an effective finite set for fixed planes.
+Even without planes there is at most one inequivalent small
+[projection coincidence](a2-ray24-digit-synchrony.md). The
+[interpolation test](a2-ray24-digit-synchrony-interpolation.md)
+bounds the exponent in terms of two coprime quadrics through
+the four rational coordinates of the decimal and Gaussian factors.
+A single equation bilinear in the two pairs suffices as well.
+Using both rotated coordinates extends the bound to
+[any two coprime homogeneous equations of fixed degrees](a2-ray24-digit-projective-curves.md)
+on those four coordinates. The argument does not provide the
+equations at a general solution.
 
 ---
 
@@ -1088,6 +1253,11 @@ $$
 (via $16 D_0 z^2 - 31^2 = 31 S$).
 
 At $E = 3$ ($z = 1000$), taking $\sigma_G = 7712 + 27505 i$ and its second primitive orbit $(a_0, b_0)$ solving $`Q_{\sigma_G}(a_0, b_0) = 74400000`$ ($721$- and $722$-digit integers) yields $k = a_0^2 + b_0^2$ ($1440$ digits), $X > 0$, $N = (X + 30 z k)/31 > 0$, and $a = \bigl(120 z^3 + 60 N z - (1 + 31 z^2 / 2) k\bigr)/93 > 0$ obeying $\gcd(N, M) = \gcd(a, b) = \gcd(k, 310) = 1$, $\gcd(X, T) = 1$, the full word/sphere system, and every quaternion equation—failing solely the upper real window $k < 174 z / 31$.
+
+For the convention $744z^2/5-(25/2)zk+iX=\sigma_G g^2$, use the
+conjugate data $\sigma_G=7712-27505i$, $g=a_0-i b_0$ on this orbit.
+The [reconstruction](../checks/ray24/digit_agent_biquaternion_witness.py)
+verifies both quaternion lifts and their common product.
 
 Positive-definite Gram factorizations $M = e Q^T Q$ of fixed determinant $(2 H \cdot 744 / 5)^2$ in $`B_{377}`$ independently verify zero solutions on $3 \le E \le 100$ in [quaternion_lifts.py](../checks/ray24/quaternion_lifts.py).
 
