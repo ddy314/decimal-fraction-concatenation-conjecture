@@ -2,7 +2,7 @@
 
 <a id="result"></a>
 
-## 1. Two strict inequalities
+## 1. The first wall and the shallow curvature shell
 
 Take the [fixed polynomial families](a1-js-rays.md#result) on the
 first wall with $n_3\le2g$ or on the first curvature shell with
@@ -20,17 +20,23 @@ $S=10^q$, and $b=b_1$. In both ranges,
 $$
  \boxed{M<2m,\qquad \deg \gcd(b,TV)\ge M-m.} \tag{1}
 $$
-On the **first wall**,
+On the **first wall**, [Section 9](#square) proves
 $$
-                 \boxed{s'<2k'\ \Longrightarrow\ n'<2p.} \tag{2}
+                             \boxed{s'=2k'.}
 $$
-Thus the end $n_3=2g-O(1)$ cannot occur together with
-$2k-s\to\infty$ there. These tests of polynomial identities are
-unconditional. Applying them to all lifts outside a finite set
-uses [(V)](window-torus.md#scope) through the fixed-family theorem.
-For instance, the finite number of families and (2) show that on
-the stated wall, outside a finite set, either $2k-s$ is bounded or
-$2g-n_3\ge\epsilon g$ for some absolute $\epsilon>0$.
+In particular $2k-s$ is bounded on the stated wall under
+[(V)](window-torus.md#scope), by the finite list of families.
+On the **curvature shell** [Section 7](#twosides) gives
+$k\le(13/16-\epsilon_2)g$ outside a finite set under the
+same hypothesis, for an absolute $\epsilon_2>0$.
+
+The tests of polynomial identities are unconditional.
+For the wall we first show
+$$
+                   s'<2k'\ \Longrightarrow\ n'<2p. \tag{2}
+$$
+This strict degree inequality will be used to exclude its
+premise in Section 9.
 
 <a id="reciprocal"></a>
 
@@ -758,7 +764,7 @@ In these degrees the cross terms of that square, divided by
 2 and reduced, are exactly $H_1 C_1^2$. Products within
 the lower or within the higher part of $\bar U_*$ cannot
 contribute by their degrees. Accordingly, whenever
-$[z^j]\,(H_1 C_1^2)\ne0$, the square term at degree $j$ must
+$`[z^j]\,(H_1 C_1^2)\ne0`$, the square term at degree $j$ must
 have valuation exactly 1. In particular $j$ is even and
 the coefficient of $z^{j/2}$ in $U_*(\sigma z)$ has
 valuation $1/2$.
@@ -772,179 +778,322 @@ to be $d_0\bmod 2d_0$. Squaring proves (17).
 
 <a id="square"></a>
 
-## 9. A square at the other end of the wall
+## 9. Excluding the open slope range on the first wall
 
-On the first wall suppose $s'<2k'$ and $W(0)>0$ in the
-reciprocal variable $t$. Then
+On the first wall in Section 1 we have
 $$
-                         \boxed{2c\le a.} \tag{18}
+                             \boxed{s'=2k'.} \tag{18}
 $$
-Thus under (V) on this wall with $n_3\le2g$ a sequence
-satisfying $2k-s\to\infty$ and $\liminf w/10^r>0$
-must have $2(2g-n_3)\le r+O(1)$, by the fixed list.
+The proof compares the first root of $A$ with two weights
+fixed by the length monomials. The two weights are the same
+at 2 and 5. The first root of $A$ may depend on the prime.
+At a possible coincidence at 5 a second use of the gap in
+$A$ gives a degree contradiction in the residue field.
 
-### A prime and a weight
+Assume $s'<2k'$ and use the notation of Section 4. Thus
+$u(0)=1$, $H=GZ$, $h'=p+k'$. Write
+$$
+ \begin{gathered}
+ \delta=\frac1{10H}=\varepsilon\theta,\qquad
+ \Lambda=\delta/E,\qquad d=\varepsilon^2/\Lambda,\\
+ N_X=h'+p,\qquad N_Y=h'+e=N_X+\tau<4k' .
+ \end{gathered}
+$$
+Here $d$ is the monomial from (5), of strictly positive order
+$4k'-N_Y=2k'-s'$. In particular
+$$
+            C_{*,0}=[t^0]C_*\in[1/8,3/8]\cap\mathbb Z[1/10]
+$$
+by Section 4 and the integrality in Section 3. We will also
+use $\deg X\le N_X$ and $\deg Y=N_Y$, with $X,Y$ the normalized
+numerators in (5). The leading term of $Y$ is $y(0)\Lambda$,
+where $y(0)$ is taken in $S$. This coefficient $y(0)$ is
+a unit at both 2 and 5 by coprimality with $b_2$ at evaluation.
 
-Here $u(0)=1$, $c>0$ and $W(0)\le1/2$ by Sections 3 and 4.
-As $W=Z^2(1-A)$, Section 3 gives a prime $\ell\in\{2,5\}$
-such that $`v_\ell(W(0))\le-1`$. Write $G=G_0t^{-p}$,
-$Z=Z_0t^{-k'}$ and put
-$$
- w_G=v_\ell(G_0)/p,\qquad w_Z=v_\ell(Z_0)/k',
- \qquad w_A=w_\ell\quad\text{from Section 6}.
-$$
-We have
-$$
-               w_G<w_Z,\qquad
-               w_A\ge w_Z+1/(2k'). \tag{19}
-$$
-Indeed at the positive real argument with $G=1$, the
-[discriminant inequality](a1-js-rays.md#offsets) forces
-$Z>1$ since $b,V>0$. The coefficients $G_0,Z_0$ are
-decimal powers, giving the first comparison. For the
-second use the term of degree $2k'$ of $A$.
+### A square identity
 
-Give $t$ weight $w$ and denote the resulting Gauss valuation
-by $v$. Within this argument use lower-case letters with
-subscript $v$ for the values of the length powers,
+Put $J_1=A+\delta$. The affine relation and the two equations
+for $R_*$ in Section 4 give
 $$
- g_v=p(w_G-w),\qquad k_v=k'(w_Z-w),\qquad
- \nu_v=v(E),\qquad r_v=g_v-k_v .
+ \begin{aligned}
+ X-Y&=J_1-1+\varepsilon/2-\delta/G+\Lambda,\\
+ K&=(J_1+\delta V)\zeta-\delta V R_*,\\
+ K^2&=(X+\delta Y/G)^2-
+ J_1(J_1+2\delta V)\big(Y^2+\varepsilon(X/A)^2\big).
+ \end{aligned} \tag{19}
 $$
-At $w=w_A$ we have $g_v<k_v\le-1/2$. Thus $v(10H)<0$,
-since $H=GZ$. In the factorization of Section 6, $B$ has
-constant 1 and divides $A+1/(10H)$ by (3). Hence $v(B)=0$
-at $w_A$ by multiplicativity and the constant terms. Since
-$u=DB$ this gives $v(u)=0$ there. Now (12) gives
-$\nu_v=-v(V)\ge0$ there, so $\nu_v>g_v$ for all $w\le w_A$
-by $e\ge p$.
+The last line follows by subtracting the squares of
+$(J_1+\delta V)R_*-\delta V\zeta$ and $K$. In particular
+$A^2 K^2$ is a polynomial of order at least $2N_X$, since
+$\zeta$ has order $N_X$ and $\delta V$ has order $N_Y$.
+For use in reductions put
+$$
+ U_1=\frac{X/Y+\delta/G}{J_1},\qquad
+ W_1=\frac{X}{A Y Z},\qquad R_1=\frac{\delta V}{J_1}.
+$$
+Thus
+$$
+ \left(\frac K{J_1 Y}\right)^2
+                  =U_1^2-(1+2R_1)(1+W_1^2). \tag{20}
+$$
 
-For $w<w_A$ we have
-$$
- v(V)<v(A)\le-2k_v-1 .
-$$
-The first inequality holds since $V/A=t^e B/(E_0 A_1)$
-has valuation at most zero at $w_A$ and all slopes of
-this valuation as a function of $w$ are at least
-$e-\deg A_1\ge e-m>0$. For the second use (19) and the
-exponents of $A$ that can give the least weight below $w_A$.
+### Comparing the weights
 
-Set $P=10b+1$, $\gamma=G^2 V$ and $`\lambda_* = v_\ell(2)`$.
-There is a unique weight $w<w_A$ with
+Take $\ell=2$ or 5 and give $t$ weight $w$ as in Section 6.
+Write $g_v,k_v,h_v,\nu_v$ for the values of $G,Z,H,E$.
+They are affine functions of $w$ with slopes $-p,-k',-h',-e$,
+independent of $\ell$ since all monomial coefficients are
+decimal powers. Write $w_G,w_Z,w_H,w_T$ for the respective
+zeros of $g_v,k_v,v(\delta),v(\Lambda)$, and $`w_A=w_\ell`$
+from Section 6. Then $w_G<w_Z$ by taking $G=1$ in the
+[real discriminant inequality](a1-js-rays.md#offsets),
+which forces $Z>1$ there. In particular
 $$
-                        v(P\gamma)=\lambda_* . \tag{20}
+       w\ge w_H\quad\Longrightarrow\quad g_v<0,\quad g_v<k_v .
 $$
-Indeed $P\gamma$ is a polynomial in $S=1/t$ of order
-$c>0$ and its valuation at $w_A$ is negative. Here $v(P)\le0$
-since the constant of $b$ in $S$ is integral at $\ell$
-by evaluation. In the rest of the proof use the weight (20)
-and put $b_v=v(b)$, $P_v=v(P)=\min(0,1+b_v)$. We have
-$$
- b_v\le r_v-1,\qquad
- \lambda_*< P_v+2r_v-1,\qquad
- g_v+P_v>\lambda_* . \tag{21}
-$$
-The first two follow from the bounds on $v(A),v(V)$.
-In particular $r_v>0$, so $g_v>0$ by (19), and
-$k_v>(k'/p)g_v\ge2g_v/3$. This gives the last inequality.
+Indeed $h_v=g_v+k_v\le-1$ there and $p>k'$.
 
-### The degree of the initial polynomial
+For reductions at rational weights substitute $t=\sigma z_*$
+with $\sigma=10^w$. We can work in a totally ramified
+extension with residue field $`\mathbb F_\ell`$, adjoining
+$10^{1/f}$ by Eisenstein for a common denominator $f$ of
+the weights in use. In particular a decimal monomial of
+value zero reduces to its pure power of $z_*$. Write a bar
+for reduction, scaling to value zero when a leading part
+is needed.
 
-Take initial polynomials in the **growing** variable $S$,
-substituting $S=\sigma^{-1}z_*$ with $`v_\ell(\sigma)=w`$
-and scaling each polynomial to valuation zero before
-reduction. Use a bar for these polynomials up to a nonzero
-constant. We claim
-$$
-        \operatorname{ord}_0\overline{P\gamma}\ge c,\qquad
-        \deg\overline{P\gamma}\le a . \tag{22}
-$$
-The order is immediate. For the degree, $v(V)<v(A)<0$
-implies that $u$ dominates $E(1-A)$ in
-$A C^\circ=u(u+E(1-A))$. In $t$, the smallest index of
-a least-weight term of $A$ is at least $2k'$. Hence that
-of $u$ is at least $k'$ by this identity and polynomiality
-of $C^\circ$. In $S$ this means
-$\deg\bar\gamma\le2p-e-k'=a-\tau$. Also $\deg\bar b\le a$
-as $b=H A$. This proves (22) if $b_v>-1$.
+At $w\ge\max(w_A,w_H)$ both $A$ and $u$ have valuation zero.
+Indeed $D$ divides $A$, and $B$ of Section 6 divides $A+\delta$
+by (3). All these factors have constant term 1. For strict
+inequality the reductions of $A,u$ are both 1. If $w_A>w_H$,
+then at $w_A$ we have $\nu_v=-v(V)\ge0$ by (12), so
+$\nu_v>0$ at $w_H$ and $w_T>w_H$.
 
-Suppose $b_v\le-1$. In fact $\deg\bar b<a$. Otherwise
-the term of degree $a$ in $b$ gives
-$`b_v=r_v+v_\ell(W(0))`$. At $w_A$ one has
-$`\nu_v-g_v\ge-g_v>-k_v\ge-v_\ell(W(0))/2`$.
-This lower bound on $\nu_v-g_v$ persists at (20) since
-$e\ge p$. On the other hand $v(C^\circ)\le0$ by the
-constant term 1 in $t$. The same dominance as above gives
-$2v(u)\le v(A)=b_v-g_v-k_v$, and hence
-$$
- \frac{r_v-b_v}2<\nu_v-g_v
-    \le\frac{r_v+b_v}2+P_v-\lambda_* ,
-$$
-impossible for $b_v\le-1$. Thus $\deg\overline{b\gamma}<2a$.
+<a id="order"></a>
 
-For the remaining degrees use (10). The Laurent polynomial
-$$
-  \frac{T_*}{\chi}
-       =(G^2/E-\gamma)\big(3/2+5w_{\rm block}-W\big),
-       \qquad w_{\rm block}=H-b ,
-$$
-has no terms of degrees 1 through $a-1$ in $S$ since
-$`P_{\rm low}`$ has degree at most $p$ in $t$. The identity
-uses $`W=(Z/G)w_{\rm block}`$ in (5). The same gap holds for
-$$
-              -(Z/G)b\gamma-(3/2-5b)\gamma ,
-$$
-since the other terms have degrees at least $a$, using
-$p-\tau\ge3a$. The first summand has valuation
-$\lambda_*-1-r_v<0$, the second at least zero by
-$b_v\le-1$ and (20), for either choice of $\ell$.
-Consequently $\overline{b\gamma}$ has no degrees from $a+1$
-through $2a-1$, as $Z/G$ has degree $-a$ in $S$. This
-proves (22).
+### When can $w_A$ exceed both other weights?
 
-### A square from the word
+Suppose $w_A>\max(w_H,w_T)$. There is a unique weight
+$w_*$ with $v(\delta V/A)=0$. Indeed the slopes of
+$v(V/A)$ are at least $e-\deg A_1\ge e-m\ge0$ from
+$V/A=t^e B/(E_0 A_1)$. At $w_A$ the value of $\delta V/A$
+is $v(\Lambda)>0$, so $w_*<w_A$. At $w_*$ we have
+$v(V)<v(A)$ since at $w_A$, $v(V)\le0$ and in fact
+$e-m=2\tau+c>0$ by (2). Thus $v(\delta)>0$ and $w_*>w_H$.
 
-Use the three numerator blocks $x,y,z$ of Section 4, and put
+At $w_*$ put $a_0=-v(A)$ and $b_0=-v(\Lambda)=v(u)-v(A)$.
+Since $v(A)\le-2k'(w_A-w_*)$ and
+$0\ge v(u)\ge-m(w_A-w_*)$, we have
 $$
-    L=10EGZ,\qquad \Psi=1+Lx/y,\qquad A_*=\frac{Ex}{by}.
+       a_0\ge b_0>a_0/4>0,\qquad
+       k_v=k_v(w_T)+(k'/N_Y)b_0 .
 $$
-We have $v(A_*)>0$ and $v(\Psi-1)>0$. Indeed $v(y)\le0$
-as its constant term in $S$ is a unit at $\ell$ by
-coprimality with $b_2$. On this wall the affine equation is
+Here $m/(2k')<3/4$ by $c>0$ and $2k'\ge4p/3$.
+We claim the assumed ordering is impossible if either
 $$
-    \frac E G x-y = 1-E/G+E+10(EG/Z)(1/2-W).
+ v_\ell(C_{*,0})\le-2v_\ell(2)
+ \qquad\text{or}\qquad
+ \ell=5,\quad k_v(w_T)<0 . \tag{21}
 $$
-Since $v(W)=b_v-r_v$ and $\nu_v>g_v>0$, this gives
-$$
- v(A_*)\ge\min(g_v-b_v,1+g_v+\nu_v)>0 .
-$$
-For $\Psi-1=10b ZG A_*$ use the same bound, (21)
-and $b_v\ge P_v-1$.
 
-Now eliminate $\rho$ from the [word and sphere](a1-js-rays.md#setup)
-with $X_3/y$ as the unknown. The resulting quadratic has
-discriminant
+Indeed in the first case the first nonconstant coefficient
+of $u=1-d C_*$ gives
 $$
- 4(P+V)^2\big(\Psi^2-G^2P(P+2V)(1+A_*^2)\big).
+ -b_0=v(\Lambda),\qquad
+ b_0-a_0=v(u)\le b_0-4k_v+v_\ell(C_{*,0}).
 $$
-Thus for some rational function $R_*$,
+So $`a_0\ge4k_v+2v_\ell(2)`$. In the second case
+$2k_v<b_0\le a_0$ by $2k'<N_Y$. In either case
+$b_0>\max(k_v,0)$ and $`a_0\ge2k_v+v_\ell(2)`$.
+The leading term of $Y$ gives $v(Y)\le-b_0$.
+Using (19) now gives
 $$
- R_*^2=1-U_*,\qquad
- U_*=(2P\gamma+G^2P^2)(1+A_*^2)/\Psi^2 .
+       v\big(X/(A Y)\big)\ge
+       \min\big(a_0,b_0,a_0+b_0-2k_v-v_\ell(2)\big)
+                                      \ge b_0 .
 $$
-By (20) and (21), $v(U_*)=2\lambda_*$ and
-$\overline{U_*/4}$ equals the reduction of $P\gamma/2$.
-Write $D_*$ for this nonzero polynomial, using the substitution
-of (22) without any further scaling.
+Thus $v(U_1),v(W_1)>0$ and $v(R_1)=0$.
 
-At $\ell=5$, $1-D_*$ is a square in the residue field, hence
-the square of a polynomial. Choose the square root with
-constant term 1. Its difference from 1 has order at least
-$c$, so $\deg D_*\ge2c$.
-At $\ell=2$, $v(R_*-1)\ge1$ since otherwise
-$(R_*-1)^2+2(R_*-1)$ would have valuation less than 2.
-Consequently the reduction $F_*$ of $(R_*-1)/2$ satisfies
-$F_*^2+F_*=D_*$. It too must be a polynomial, since a finite
-pole would persist in the sum. Add 1 if necessary to make
-its constant term zero. Its order is at least $c$, so again
-$\deg D_*\ge2c$. This proves (18) by (22).
+For $\ell=2$, divide (20) by $(1+U_1+W_1)^2$.
+The resulting square is 1 minus twice a function with
+reduction $1+\bar R_1$, by expansion. As
+$R_1$ has the same initial form as $\delta V/A$,
+its reduction vanishes at $z_*=0$ by the positive
+exponent of $t^{h'+e}B/A_1$ there, even after taking
+leading parts. Hence $1+\bar R_1$ has constant term 1,
+contrary to the [dyadic trace test](window-dyadic-norm.md#trace).
+
+For $\ell=5$, (20) requires $1+2\bar R_1$ to be a square.
+But $\bar R_1=z_*^j P_1/P_2$ with $P_1(0)P_2(0)\ne0$ and
+$j>\deg P_1+\deg P_2$. In fact if $i_1,i_2$ are the least
+indices in the initial polynomials of $B,A_1$ then
+$j=h'+e+i_1-i_2$ and the degree sum is at most
+$\deg B+\deg A_1-i_1-i_2$, with $h'+e>2m$.
+A square root of $P_2(P_2+2z_*^j P_1)$ would be a polynomial
+of degree less than $j$ agreeing with $P_2$ up to sign
+modulo $z_*^j$, which is impossible. This proves the claim.
+
+<a id="contact"></a>
+
+### A bound for $Y$ at 5
+
+At $\ell=5$ consider either of the following situations,
+assuming in each $k_v<0$ and $\bar J_1\ne1$.
+$$
+ \begin{array}{ll}
+ {\rm (i)}& w=w_H\ge\max(w_T,w_A),\\
+ {\rm (ii)}& w=w_A=w_T>w_H .
+ \end{array}
+$$
+Then
+$$
+                              v(Y)\ge0. \tag{22}
+$$
+Here $v(A)=v(u)=0$, and $v(\delta)$ equals
+$\mu=\max(\nu_v,0)$ in both cases. By $\bar J_1\ne1$ and
+$\varepsilon l=\varepsilon/2+J_1-1$ we have $v(l)=2k_v$.
+Also
+$$
+ \begin{gathered}
+ v(W),v(\theta)\ge2k_v,\qquad v(\chi)=2k_v+\mu-g_v,\\
+ v(\beta)=-4k_v+g_v-\mu,\qquad v(\lambda)\ge g_v-\mu,\\
+ v(C_*),v(B^\circ),v(B)\ge4k_v .
+ \end{gathered}
+$$
+In this calculation $B$ is the polynomial of Section 4.
+For the last line use $v(C^\circ)\ge\min(0,\nu_v)$ in
+$C^\circ=u(u+E(1-A))/A$, together with
+$v(d)=-4k_v+\nu_v-\mu$ and the [definitions in Section 4](#coefficient).
+
+If $v(Y)<0$ then $v(q_*)<2k_v$, and
+$v(f)=v(q_*)$ by the sum in Section 4, using also
+$v(\chi\lambda)=2k_v+\mu-\nu_v$. Hence $lf=B+\chi D_*$
+gives
+$$
+        v(lD_*)=2k_v+v(f)+g_v-\mu<4k_v+g_v-\mu .
+$$
+But in (10), $T_*$ and every other term of $`P_{\rm low}`$
+have value at least $4k_v+g_v-\mu$, using $v(P_0)\ge6k_v$.
+Since $lD_*$ has degree at most $2a<p+a$, this contradicts
+(10) already modulo $t^{p+a}$. This proves (22).
+
+### The two fixed weights are strictly ordered
+
+Suppose $w_T\le w_H$. We saw that $w_A\le w_H$ at both
+primes. At $w_H$ we have $-1/2<k_v$ since $g_v<k_v$ and
+$g_v+k_v=-1$. Also $\nu_v\le0$. Thus
+$$
+ v_\ell(W(0))\ge2k_v>-1,\qquad
+ v_\ell(C_{*,0})\ge4k_v-\nu_v>-2 .
+$$
+Use $v(A)=v(u)=0$ here and the coefficient of the first
+nonconstant term of $u$. Both rational numbers are integral
+outside 2 and 5 by Section 3. Their real bounds now imply
+$$
+                 W(0)=0,\qquad C_{*,0}\in\{1/5,3/10\}.
+$$
+By $`C_{*,0}=1/8+f_0/2`$, both $f_0$ and $[t^0]q_*$
+belong to $\{3/20,7/20\}$.
+
+At 5 we therefore have $k_v\le-1/4$ by the bound on
+$`v_5(C_{*,0})`$, and $v(Y)\le-2k_v-1<0$.
+By (22) we must have $\bar J_1=1$, so $\bar A$ is
+nonconstant and $w_A=w_H$. Then $\nu_v=0$ by (12)
+and hence $w_T=w_H$ as well. In (19) we have
+$\overline{X/Y}=1$, since all terms of $X-Y$ have
+nonnegative value. Reducing $K^2/Y^2$ gives
+$-2z_*^{N_Y}\bar u$, which cannot be a square in
+$\mathbb F_5(z_*)$ since $\bar u(0)=1$ and $-2$ is a
+nonsquare. This proves $w_T>w_H$.
+
+### Forcing a coincidence
+
+At least one prime in $\{2,5\}$ satisfies both
+$`v_\ell(C_{*,0})<0`$ and the first alternative of (21).
+Indeed use 5 if its valuation is negative. Otherwise
+$`C_{*,0}`$ is a positive dyadic rational less than $1/2$.
+At this prime (21) gives $w_A\le w_T$. At $w_T$ we thus
+have $v(u)=0$, which gives
+$$
+                    4k_v(w_T)\le v_\ell(C_{*,0})<0 .
+$$
+Since $k_v(w_T)$ is independent of $\ell$, the second
+alternative of (21) now gives $w_A\le w_T$ at 5 as well.
+
+We continue at 5. If $w_A<w_T$, take a rational weight
+slightly below $w_T$ with $w>\max(w_A,w_H)$ and $k_v<0$.
+Then $v(R_1)=v(\Lambda)<0$, while $v(Y)\le v(\Lambda)$.
+By (19) this implies $v(X)\ge v(Y)$, so $v(U_1)\ge0$
+and $v(W_1)>0$. The leading part of the square in (20)
+comes from $-2R_1$ alone. After dividing by
+$10^{v(\Lambda)}$ this reduces to $-2z_*^{N_Y}$ since
+$\bar A=\bar u=1$. Adjoin a decimal power of half
+this valuation as in the reduction convention above.
+The residue field is still $\mathbb F_5$, so this is
+impossible. We have proved $w_A=w_T>w_H$ at 5.
+
+<a id="coincidence"></a>
+
+### The coincidence at 5
+
+Take $w=w_T$ at 5. Then $k_v<0$, $\nu_v=v(\delta)>0$,
+and $\bar J_1=\bar A$ is nonconstant. By (22) and the
+leading term of $Y$, $v(Y)=0$. In fact
+$$
+     \bar Y=1+Q_1-z_*^{N_Y},\qquad
+     \operatorname{ord}_0 Q_1\ge2k',\qquad \deg Q_1\le N_X .
+$$
+For the degree bound use $Q_1=\bar X-\bar A$ from (19),
+and for the order use $Y=1-\varepsilon q_*$.
+Write $h_1=\bar A-1$ and $j=\operatorname{ord}_0 h_1\ge2k'$.
+Since $v(E)>0$ and $v(u)=v(A)=0$, we have
+$$
+ \bar u^2=\bar A\,\overline{C^\circ},\qquad
+           \deg\bar u\ge\tfrac12\deg\bar A\ge k'
+                                >b_*\ge\deg\overline{C^\circ}
+ \tag{23}
+$$
+with $b_*$ from Section 7.
+
+Put $L_1=z_*^{N_Y}$. The last line of (19) reduces to
+$$
+ (\bar Y+h_1+L_1)^2-\bar A(\bar A+2L_1\bar u)\bar Y^2
+                     \equiv0\pmod{z_*^{2N_X}} .
+$$
+Indeed $A^2 K^2$ has this order before reduction and
+$\bar A(0)=1$. Write the first parenthesis as
+$\bar A\bar Y+L_1-h_1(\bar Y-1)$. The square of the
+correction vanishes modulo $z_*^{2N_X}$ since $4k'>N_Y$.
+After cancelling $2\bar A\bar Y$ and using the formula
+for $\bar Y$, we obtain
+$$
+ h_1 Q_1+L_1(\bar u-\bar A)+L_1\bar u Q_1
+                     \equiv0\pmod{z_*^{2N_X}} .
+$$
+Consequently
+$$
+ F_1=\bar A-\bar u-h_1 Q_1/L_1
+       \equiv\bar u Q_1\pmod{z_*^{N_X-\tau}}
+$$
+is a polynomial of degree at most $\deg\bar A$ and order
+at least $2k'$, since $N_X-\tau>2k'$. Multiply this
+congruence by $h_1$ and use (23) to get
+$$
+ h_1 F_1\equiv L_1\bar A(\bar u-\overline{C^\circ})
+                   - L_1\bar u F_1\pmod{z_*^{N_X-\tau+j}} .
+$$
+Replacing $\bar A$ by 1 on the right and dropping the last
+term costs only terms of order at least $N_Y+2k'$.
+But both $N_X-\tau+j$ and $N_Y+2k'$ exceed
+$\max(2h',N_Y+m)$, by $2k'>e$ and $k'>\tau$.
+Thus we have the polynomial identity
+$$
+               h_1 F_1=L_1(\bar u-\overline{C^\circ}) .
+$$
+By (23) this forces
+$$
+           2\deg\bar A\ge N_Y+\deg\bar u
+                         \ge N_Y+\tfrac12\deg\bar A ,
+$$
+which is impossible since $N_Y=h'+e>3h'/2$
+and $\deg\bar A\le h'$. This proves (18).

@@ -38,6 +38,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/dd-moving-divisor.md](proofs/dd-moving-divisor.md) | Algebraicity of the projective numerator point under (V) for arbitrary common divisor |
 | [proofs/dd-sphere-image.md](proofs/dd-sphere-image.md) | Independence of the sphere coordinates and a joint estimate at both finite places |
 | [proofs/dd-radical.md](proofs/dd-radical.md) | A uniform bound in terms of the distinct prime factors of the common divisor away from 2 and 5 |
+| [proofs/dd-gap-independence.md](proofs/dd-gap-independence.md) | Independence of the two pairs of signed gaps over the opposite denominator |
 | [proofs/dd-gap-projection.md](proofs/dd-gap-projection.md) | Transcendence of both scaled gaps for independent odd denominators |
 | [proofs/dd-moving-ratio.md](proofs/dd-moving-ratio.md) | The strict depth bound with only the two original denominators counted |
 | [proofs/dd-moving-surface.md](proofs/dd-moving-surface.md) | A log surface argument reducing algebraicity of both DD denominators to that of their common divisor |
@@ -61,7 +62,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a1-js-surface.md](proofs/a1-js-surface.md) | Sphere coordinates on the two high JS shells and the lower range of the 5-adic depth |
 | [proofs/a1-js-high.md](proofs/a1-js-high.md) | An affine conic and the exceptional depths on both first JS shells above twice the depth |
 | [proofs/a1-js-shells.md](proofs/a1-js-shells.md) | A 5-adic cancellation and comparison of both finite places on the first two JS shells |
-| [proofs/a1-js-exclusion.md](proofs/a1-js-exclusion.md) | Strict degree bounds from both denominator divisibilities and the next wall coefficient |
+| [proofs/a1-js-exclusion.md](proofs/a1-js-exclusion.md) | Bounding the width of the first wall and the slopes on curvature |
 | [proofs/a1-js-rays.md](proofs/a1-js-rays.md) | Fixed polynomial families for all six blocks on the ordinary JS boundaries under (V), with a square obstruction and uniqueness for fixed signs |
 | [proofs/a1-js-polynomial.md](proofs/a1-js-polynomial.md) | Fixed polynomial parametrizations and exclusion of nonreal ends on the ordinary JS boundaries under (V) |
 | [proofs/a1-curvature.md](proofs/a1-curvature.md) | Conditional finiteness on both sides of the shallow first curvature shell for $k\ge g$ |
@@ -75,6 +76,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a1-pure-rays.md](proofs/a1-pure-rays.md) | Unconditional conic approximation for affine length families with a prescribed divisor polynomial |
 | [proofs/a1-pure-inert.md](proofs/a1-pure-inert.md) | Separation from the large-divisor endpoint and dyadic restrictions on the displacements |
 | [proofs/a1-pure-binomial.md](proofs/a1-pure-binomial.md) | Exclusion of the first displacement using a binomial cofactor and a characteristic-two order constraint |
+| [proofs/a1-pure-split.md](proofs/a1-pure-split.md) | Cyclotomic splitting and the reduced principal part at the next pure depth |
 | [proofs/a1-pure-ordinary.md](proofs/a1-pure-ordinary.md) | Excluding all divisors defined over the odd part of the decimal degree |
 | [proofs/a1-pure-zero.md](proofs/a1-pure-zero.md) | Finiteness for even first depth one step above equal word depth |
 | [proofs/a1-pure-next.md](proofs/a1-pure-next.md) | Gap at the short-divisor endpoint one step above equal depth, and the odd denominator of the divisor slope |
