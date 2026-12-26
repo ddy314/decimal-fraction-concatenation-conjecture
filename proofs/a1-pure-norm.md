@@ -6,29 +6,40 @@
 
 In the [pure family](a1-pure-torus.md#statement) with $e\ge1$,
 assume [the truncated inequality (V)](window-torus.md#scope).
-Then all but finitely many lifts have
+There is an absolute $\epsilon>0$ such that, outside a finite set,
 $$
- \boxed{j\equiv3\bmod4,\qquad e\ \text{even}.} \tag{1}
+ \boxed{\begin{gathered}
+               L\le(2-\epsilon)e,\qquad
+               \log_{10}((1+10^{e+1})/j)\ge\epsilon e,\\
+ \delta\le g\quad\Longrightarrow\quad 2g\ge L+\epsilon e .
+ \end{gathered}} \tag{1}
 $$
-In particular the family $\delta=g+1$ is finite at all
-depths. Moreover there exists an absolute $\epsilon>0$ such
-that, outside a finite set,
-$$
- \boxed{\delta\le g\quad\Longrightarrow\quad
-                 2g\ge L+\epsilon e.} \tag{2}
-$$
-This separates the two sides of the equality in
-[the original limiting inequality](a1-pure-torus.md#statement).
-On the other side $\delta>g$ one still needs
-$L=2\delta$ and $\delta-g=o(e)$ on any infinite sequence
-by that inequality. No effective threshold is obtained.
+For $\delta>g$ one still needs $L=2\delta$ and $\delta-g=o(e)$
+on any infinite sequence by the [original limiting
+inequality](a1-pure-torus.md#statement). The bounds are ineffective.
 
-The [odd-prime and angular tests](a1-pure-inert.md#result)
-further separate $L/e$ from 2 and give two displacement
-restrictions on these polynomial identities.
+There is also a parity test. With convergent length ratios
+write $\ell=\lim L/e$, $\gamma=\lim g/e$, $\kappa=\lim k/e$.
+On the resulting polynomial identities, set
+$R=L-\ell(e+1)$, which is an integer. Then
+$$
+ \boxed{R\notin\{0,1,2\}\quad\Longrightarrow\quad
+                     j\equiv3\bmod4,\qquad e\text{ even}.} \tag{2}
+$$
+Here and in the [local root tests](a1-pure-inert.md#result)
+the statement about identities holds on a set in the chosen
+ultrafilter. Independently, [the word modulo 20](a1.md#a1-k05)
+gives this parity for all $\delta\ge g+2$.
 
-The argument after the reduction to one variable is independent
-of (V). It compares the real and dyadic sizes at the *same*
+**Correction to the earlier norm test.** A unique lowest term
+of a Gaussian norm need not have its coefficient in the norm
+group. See the [counterexample and gap lemma](window-dyadic-norm.md#gap).
+The arguments below prove (1) without that assertion. We restrict
+the former general parity conclusion to the stated hypotheses.
+In particular (2) alone does not settle $\delta=g+1$.
+
+The argument after reduction to one variable is independent
+of (V). It compares the real and dyadic sizes at the same
 normalization of the word, where $10EGZ$ has size one.
 
 <a id="norm"></a>
@@ -90,75 +101,170 @@ coefficient in this weighted sense has odd part $1\bmod4$.
 
 <a id="comparison"></a>
 
-## 3. Opposite requirements at the balanced point
+## 3. Two inequalities at a balanced point
 
-Define
+Use
 $$
- \xi=\frac{e+1+g+k}{1+\gamma+\kappa},\qquad
- x=e+1-\xi,\quad y=g-\gamma\xi,\quad z=L-\ell\xi .
+ \begin{gathered}
+ \xi=(e+1+g+k)/(1+\gamma+\kappa),\\
+ x=e+1-\xi,\quad y=g-\gamma\xi,\quad z=L-\ell\xi,\qquad
+ R=L-\ell(e+1).
+ \end{gathered}
 $$
-We claim
+The leading coefficient of $J$ found above gives
+$a(\ell-1)\in\mathbb Z$, so $R\in\mathbb Z$. We claim
 $$
- \boxed{ y+\min(0,x)<0,\qquad
-         z\ge1+(\ell-2)\min(0,x)\ge1,\qquad
-         j_0\equiv3\bmod4 .} \tag{4}
+ \boxed{y+\min(0,x)<0,\qquad
+   w:=z+(2-\ell)\min(0,x)>0.} \tag{4}
 $$
-
 For the real comparison multiply the original value of $s$
 by $10^{-\xi/d}$. Then $B=1$, $M_0=10^x$ and $G=10^y$.
-As $\Delta$ is a sum of squares and $j$ is positive, we have
+Since $\Delta\ge0$ and $j$ is positive,
 $$
- 10^y(1+10^x)<\sqrt2 .
+                     10^y(1+10^x)<\sqrt2 . \tag{5}
 $$
-If $y+\min(0,x)\ge0$, the left side is at least two.
-This proves the first inequality.
+If $y+\min(0,x)\ge0$ the left side is at least two.
 
-For the dyadic comparison give $s$ the weight
-$`\log_{10}s-\xi/d`$ using its original decimal argument in
-the logarithm. We may perturb this weight arbitrarily little
-to an irrational number. Before perturbation $B$ has weight
-zero, and $M_0,G,W$ have respective weights $x,y,z$.
-The weights of the last two terms of (3), computed by limits
-from irrational weights, are
+For the dyadic comparison use weight $\lambda$ on $M_0$,
+that is $(\lambda-a)/d$ on $s$, and write $v$ for the
+Gauss valuation. Put
 $$
- A=2y+2\min(0,x),\qquad
- C=1+2y-z+\ell\min(0,x).
+ P=GQ_0,\qquad C=G j/W,\qquad
+ w_\lambda=v(P/C)=R+\ell\lambda+(2-\ell)\min(0,\lambda).
 $$
-Here $A<0$, whereas $1$ and $B^2$ have weight zero.
-The third term of (3) cannot lead alone, since its leading
-coefficient has odd part $3\bmod4$. This uses the
-[dyadic rule for rational function norms](dd-power-test.md#shift).
-Thus $C\le A$, giving the middle inequality of (4).
-
-The two weights of the negative terms have distinct slopes
-on each side of the possible break at $x=0$. Their differences
-in slope, measured with respect to the weight of $M_0$, are
-$\ell$ on the side $x>0$ and $2$ on the side $x<0$.
-Consequently at arbitrarily close irrational weights one
-of these terms leads strictly, and it must be the last.
-Its coefficient has odd part $-j_0\bmod4$ by the two facts
-about $J$ in Section 2. The dyadic rule now gives (4).
-
-### Deductions
-
-If $e$ is odd then $10^{e+1}+1$ is one more than a square.
-Every odd prime dividing it is $1\bmod4$, contrary to (4).
-This proves (1) by subsequences. If $\delta=g+1$ and
-$g\ge1$, [the local condition](a1.md#a1-k05) gives
-$j\equiv1,9\bmod20$, again impossible. Bounded $g$ was
-already treated by [the torus reduction](a1-pure-torus.md#statement).
-
-If $2\gamma=\ell$, (4) gives
+At $\lambda=x$ we have $v(B)=0$ and $v(P)=y+\min(0,x)<0$.
+For every weight where $v(P)<\min(0,v(B))$, we have
 $$
- g<\gamma\xi\le\frac{\gamma}{\ell}(L-1)=\frac{L-1}{2}.
+                         w_\lambda>0 . \tag{6}
 $$
-For $\delta=g$ we have $L\le2g-1$, and for $\delta<g$
-we have $L=g+\delta<2g$ by [the three regimes](a1.md#a1-k06).
-Thus equality of limiting slopes is impossible in either
-case. If there were no uniform separation as in (2), a
-sequence with $(2g-L)/e\to0$ would have a convergent
-subsequence of all the length ratios by the bounds used in
-Section 2. This would give equality, proving (2).
+To prove this, first take $\lambda$ irrational. Normalize
+the three ratios on the [sphere](a1-pure-torus.md#statement)
+by their common norm and denote the resulting rational functions
+by $X_1,X_2,X_3$. The word and sphere become
+$$
+             \sum X_i^2=1,\qquad P=BX_1+X_2-C(1-X_3).
+$$
+All three valuations are nonnegative. Otherwise the negative
+minimum $m$ must occur at least twice by the sphere. Then in
+$$
+ (1+X_1+X_2+X_3)^2
+       =2(1+X_1+X_2+X_3+X_1X_2+X_1X_3+X_2X_3)
+$$
+the right side has valuation $1+2m$. If all three valuations
+are equal the three products still have nonzero sum in the
+initial form, since after division by one of them all reduce
+to 1 in $\mathbb F_2$. This would give value $1/2$ in the
+group $\mathbb Z+\mathbb Z(\lambda-a)/d$, impossible.
+Thus $v(C)\le v(P)$ by the word. This gives $`w_\lambda\ge0`$
+on the indicated open interval by continuity. The function
+is strictly increasing there, proving (6) and (4).
+
+When $2\gamma=\ell$, (4) gives
+$$
+              g<\gamma\xi< L/2 .
+$$
+For $\delta=g$ we have $L\le2g-1$, and for $\delta<g$ we
+have $L=g+\delta<2g$ by [the three regimes](a1.md#a1-k06).
+This rules out equality of limiting slopes in both cases.
+
+<a id="sign"></a>
+
+### Extracting a sign with an error bound
+
+At the balanced weight write
+$$
+        a_*=-2v(P)=-2(y+\min(0,x)).
+$$
+In particular (5) gives
+$$
+              a_*>2\log_{10}(1+10^{|x|})-\log_{10}2 .
+              \tag{7}
+$$
+We give two sufficient tests.
+
+* If $w\ge1$ and $a_*+w-1>1$, then $j_0\equiv3\bmod4$.
+* If $w<1$, $a_*>w$, and either $x<0$, or $R<0$,
+  or $\ell=2$, then the identity is impossible.
+
+For the first test perturb $\lambda$ slightly upwards from
+$x$, choosing it irrational with $`w_\lambda>1`$. In (3) divide
+by $-2PC$. We get
+$$
+       1+P/(2C)-(1+B^2)/(2PC).
+$$
+The second term has positive weight, and the last has weight
+greater than 1 by the strict hypothesis and continuity.
+Now $P/(2C)=W(Q_0/j)/2$ is a polynomial with strictly
+positive exponents. Also $-2PC$ is a monomial times $Q_0J$.
+After division by its lowest term this last product is 1
+plus positive-weight terms, all on one side of exponent zero
+by Section 2. If both factors use positive exponents we combine
+them. The [one-sided factorization](window-dyadic-norm.md#split)
+therefore requires the odd part of the selected monomial to be
+$1\bmod4$. This odd part is $-j_0\bmod4$. Notice that the
+estimate on the omitted term is needed here.
+
+For the second test take a sufficiently close irrational weight
+so all strict comparisons persist. Put $U=(1+B)/P$.
+Then $(1+U^2)$ is a Gaussian norm, and
+$$
+  \frac{\Delta}{P^2(1+U^2)}
+                  =-1-2C/P+E,\qquad v(E)>1 . \tag{8}
+$$
+Indeed $`\min(0,2v(B))-2v(P)>w_\lambda>0`$. The error numerator
+after removal of $-1-2C/P$ has terms
+$2(1+B+B^2)/P^2$ and $2(C/P)U^2$. Both have weight greater
+than 1. For $x<0$ the Laurent expansion of $C/P=j/(WQ_0)$
+has strictly negative powers, by expansion at infinity.
+For $\ell=2$ this ratio is a negative power times a constant.
+Otherwise in the remaining case $R<0$ we have $x>0$ by (4).
+Expand $J/Q_0$ at zero. At weight $\lambda=0$ its coefficients
+including the degree weights are integral, by Section 2 and
+formal inversion. Thus all terms of $2C/P$ of nonnegative
+degree have weight at least $1-R>1$ at the chosen positive
+weight. The other terms have positive weight by $`w_\lambda<1`$.
+By [the same factorization](window-dyadic-norm.md#split), (8)
+would give a norm with constant factor $-1\bmod4$, impossible.
+
+For $R\le-1$ we have $x>0$ and $`a_*>2x-\log_{10}2>w`$.
+If $w\ge1$ then $x\ge1$ and $a_*>1$. For $R\ge3$ and $x\ge0$
+we have $w\ge3$. For $R\ge3$ and $x<0$, (7) and $w=R+2x$
+give $a_*+w-1>1$, so the second test also applies if $w<1$.
+This proves (2) since $j\equiv j_0\bmod4$ and odd $e$ makes
+$1+10^{e+1}$ one more than a square, all its prime factors
+being $1\bmod4$.
+
+<a id="cofactor"></a>
+
+### The full-degree divisor
+
+Finally suppose $\ell=2$. Then $j=j_0 Q_0$, so $h_0=1/j_0$
+is a positive odd integer. Each prime $p_0\equiv3\bmod4$ of
+$h_0$ has even valuation there. To see this give $s$ a sufficiently
+small positive irrational weight with coefficient valuation at
+$p_0$. The term $-2G^2Q_0^2/(W h_0)$ in (3) alone leads, and
+its coefficient valuation must be even since conjugation preserves
+the integral valuation over this inert prime. Hence $h_0\equiv1\bmod4$.
+
+Here $R\le0$ by the digit bound $L\le2e+2$. By (2) we only
+need $R=0$, so $w=2x>0$. At the real balanced point put
+$N=10^x$. Since $j$ has $L-e$ digits at the original argument,
+$j_0\ge10^{e+1}/(1+10^{e+1})>0.99$ for $e\ge2$.
+The full real inequality from (3) gives
+$$
+       10^{a_*}\ge \frac{(1+N)^2}{2}(1+1.98/N^2).
+$$
+For $N\ge\sqrt{10}$ the right side is increasing and exceeds
+10 at the endpoint. This contradicts $h_0\equiv1\bmod4$ by
+the first test. For $1<N<\sqrt{10}$ divide by $N^2$.
+The resulting lower bound is decreasing and exceeds one at
+$\sqrt{10}$. This gives $a_*>2x=w$, contradicting the second
+test. Thus $\ell=2$ is impossible.
+
+The uniform margins in (1) follow by taking convergent
+subsequences of all length ratios if either margin failed.
+These ratios are bounded by the [pure-prefix bounds](a1-balanced-windows.md#pure),
+and $`\log_{10}((1+10^{e+1})/j)=2e-L+O(1)`$.
 
 <a id="second"></a>
 
@@ -168,7 +274,7 @@ There is a further restriction under (V). In Section 2 scale
 $s$ by a power of 10 to make $0\le a<d$. Along the sequence
 of polynomial identities,
 $$
- \boxed{\max(|b|,|c|,|h|)\ll1+\operatorname{ht}(j_0),} \tag{5}
+ \boxed{\max(|b|,|c|,|h|)\ll1+\operatorname{ht}(j_0),} \tag{9}
 $$
 where $\operatorname{ht}$ is logarithmic rational height.
 The bound here is along the chosen sequence, with the fixed
@@ -179,7 +285,7 @@ $\gamma(e+1),\kappa(e+1),\ell(e+1)$ respectively are bounded
 there. For the first case $j=j_0$ is constant. For the second
 case $j_0$ is the reciprocal of the constant cofactor.
 
-To prove (5), suppose we have instead rational coefficient
+To prove (9), suppose we have instead rational coefficient
 identities with $v=\max(|b|,|c|,|h|)\to\infty$ and
 $\operatorname{ht}(j_0)=o(v)$. All coefficients of $J$ come
 from a fixed finite set, since $J$ is a normalized factor of
@@ -217,7 +323,7 @@ fixed must keep both $G$ and $GM_0$ fixed by taking both
 ends of the direction. It follows that $M_0,G,Z$ all have
 proportional characters. But $M_0$ involves just $s$, so
 $10^b,10^c$ must be constant on the new torus, contrary to
-the choice of $v$. This proves (5).
+the choice of $v$. This proves (9).
 
 ### Fixed divisors or cofactors
 
@@ -228,7 +334,7 @@ means a tuple of integral affine functions of a common
 nonnegative integer with $e$ increasing. Indeed every
 unbounded sequence with $e$ tending to infinity has an
 infinite subsequence on a single ray by the rational slopes,
-(5) and the three formulas for $\delta$. Rational slopes
+(9) and the three formulas for $\delta$. Rational slopes
 with bounded displacement give only finitely many offsets
 for each degree tuple. If no finite list covered all but
 finitely many length tuples, enumerate the countably many

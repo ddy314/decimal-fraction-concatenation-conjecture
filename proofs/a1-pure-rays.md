@@ -28,10 +28,11 @@ the following conclusions hold **without (V)**. After discarding
 finitely many exceptions any lifts on this ray have
 $$
  \begin{gathered}
- 2\gamma\ge\ell,\qquad \kappa>0,\qquad j\equiv3\bmod4,
- \qquad e\ \text{even},\\
+ 2\gamma\ge\ell,\qquad \kappa>0,\qquad \ell<2,\\
  \xi=(e+1+g+k)/(1+\gamma+\kappa),\qquad
- g<\gamma\xi,\qquad \ell\xi\le L-1 .
+ g<\gamma\xi,\qquad \ell\xi<L ,\\
+ L-\ell(e+1)\notin\{0,1,2\}
+    \quad\Longrightarrow\quad j\equiv3\bmod4,\quad e\ \text{even}.
  \end{gathered} \tag{2}
 $$
 In particular the ray gives only finitely many lifts if any
@@ -43,8 +44,14 @@ of these conditions fails throughout.
   on each such ray.
 * For $\delta>g$ one has $L=2\delta$, so (1) reads
   $2\gamma+\kappa>\mu$. This gives finiteness if $\gamma<\mu$.
-  The fixed difference $\delta=g+1$ also gives finiteness
-  by (2) and [the local condition](a1.md#a1-k05).
+  For the fixed difference $\delta=g+1$, only
+  $L-\ell(e+1)\in\{0,1\}$ can remain by (2) and
+  [the local condition](a1.md#a1-k05). Indeed $\ell=2\gamma$ here and if
+  $R=L-\ell(e+1)=2$ in the notation of the
+  [balanced-point test](a1-pure-norm.md#comparison), the
+  constant coefficient $1-j_0/50$ of the determinant would
+  then be negative since $j_0\ge(1-o(1))10^R$ by the leading
+  term at the original argument.
 
 In all applications one can take finitely many rays and finitely
 many divisor polynomials. The proof allows all three numerators

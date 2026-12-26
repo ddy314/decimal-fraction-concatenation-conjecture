@@ -124,3 +124,51 @@ $P$ a diagonal term of weight $`2m_\pm`$. Every mixed term on
 that side uses at least one factor on that side and gains
 $1/2$ in the trace. Its weight is at least $`m_\pm+1/2>2m_\pm`$.
 Consequently $`g_\pm=2m_\pm`$, contrary to the hypothesis of (3).
+
+<a id="split"></a>
+
+## 4. Separating the positive and negative powers
+
+Here is a version suitable for products of several polynomials.
+Keep the irrational weight and write $v$ for the Gauss valuation.
+For a rational function $P$ suppose
+$$
+ \frac{P}{c s^j}=(1+U_-)(1+U_+)+E,\qquad
+ v(U_\pm)>0,\quad v(E)>1, \tag{4}
+$$
+where $c\in\mathbb Q_2^\times$, the terms of $U_-$ have strictly
+negative exponents and those of $U_+$ strictly positive exponents.
+Convergent Laurent expansions with respect to the weight are
+allowed. If $P$ is a Gaussian norm, $j$ is even and the odd
+part of $c$ is $1\bmod4$.
+
+Indeed, work in the completion of the Gaussian Laurent ring
+for this weight. A series has only finitely many terms below
+any given weight bound. The three projections to negative,
+constant and positive powers cannot lower valuation.
+Every nonzero rational function has a Laurent expansion there
+by extracting the lowest monomial of the denominator and using
+a geometric series. Every series $1+U$ with $v(U)>0$ factors
+uniquely into a constant, a series with only negative powers
+besides its constant 1, and a series with only positive powers
+besides its constant 1, each factor differing from 1 by terms
+of positive weight.
+
+For existence, multiply the three factors given by adding 1
+to the projections of $U$. After division by this product the
+remaining error has valuation at least $2v(U)$. Iterate and
+take the convergent products. For uniqueness, divide two
+factorizations. Inverses preserve the respective one-sided
+conditions. If the resulting three deviations from 1 are not
+all zero, their least weight survives in the product by disjoint
+support. In particular the constant factor is multiplicative.
+It differs from 1 by weight at least $v(U)$.
+
+Apply the factorization to a Gaussian argument of $P$ after
+removing its lowest monomial. Conjugation preserves the
+projections, so the constant factor of $P/s^j$ including its
+lowest coefficient is a Gaussian norm. On the other hand
+(4) gives this factor as $c$ times a unit differing from 1
+by weight greater than 1, by dividing first by the displayed
+one-sided factors. The ratio is rational over $\mathbb Q_2$
+and thus $1\bmod4$. This proves the assertion.
