@@ -75,6 +75,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-fourth-sieve.md](proofs/a2-ray24-fourth-sieve.md) | All-exponent short-vector exclusion and reconstruction by two centred residues |
 | [proofs/a2-ray24-compact.md](proofs/a2-ray24-compact.md) | A ternary lattice of fixed covolume and a separation bound with variable branch offset |
 | [proofs/a2-ray24-angular-effective.md](proofs/a2-ray24-angular-effective.md) | Effective angular growth and spacing from a reduced pair of 5-adic logarithms |
+| [proofs/a2-ray24-angular-thue.md](proofs/a2-ray24-angular-thue.md) | An angular Thue equation and a uniform power bound in the split case |
 | [checks/ray24/](checks/ray24/cayley_vojta.py) | Symbolic, quaternion, Bruhat, Cayley–Vojta, and C++/GMP 2D lattice audits for $r=24$ |
 | [checks/a2/](checks/a2/rational_recovery.py) | Audits for special second denominators, Bugeaud exponent cycles, and quartic transport $\mathcal{H}_4$ |
 | [checks/dd/canonical_asymptotics.py](checks/dd/canonical_asymptotics.py) | Shared-budget, two-sheet projection, and $Z \equiv 3 \pmod{4}$ audits for DD |
@@ -92,7 +93,8 @@ The [ternary enumeration](checks/ray24/compact.py) uses `cypari2` for basis redu
 The following checks cover the contact and intersection arguments, including the algebra used in the conditional estimates. They do not verify the external preprints.
 
 ```bash
-for check in angular angular_effective angular_rank compact diagonal double_cover dual_returns fibre_bounds \
+for check in angular angular_effective angular_rank angular_thue compact diagonal \
+    double_cover dual_returns fibre_bounds \
     fourth_root fourth_sieve intersection \
     jet_flags joint_contacts kummer minima minimal_frame octic optimal_chains pencils \
     ramified_jets root_projection rotated_gram singular spectral_frame three_forms \

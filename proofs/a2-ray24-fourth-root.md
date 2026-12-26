@@ -207,6 +207,8 @@ This last bound is conditional and still below the natural scale in
 quantities in (12) have nonsquare leading coefficients.
 In the generic case the [two-logarithm estimate](a2-ray24-angular-effective.md)
 gives an unconditional effective lower bound on $V/z^2$ tending to infinity.
+The [angular Thue equation](a2-ray24-angular-thue.md) gives
+$V>4z^2(z/(2\cdot10^{10}))^{1/4}$ whenever its quartic splits.
 
 The [checker](../checks/ray24/fourth_root.py) uses both basis vectors
 on the known $E=3$ integral conic point outside the real window.

@@ -22,6 +22,8 @@ The first term is the [finite sieve](a2-ray24-fourth-sieve.md).
 It is much stronger at currently computed exponents. The second
 term tends effectively to infinity. The natural scale for the shortest
 vector is still larger by almost $\sqrt z$.
+For vectors with a [reducible angular quartic](a2-ray24-angular-thue.md)
+one gets a power of $z$ instead, without the spectral input.
 
 ## A regulator bound with a reduced pair of logarithms
 
