@@ -22,6 +22,10 @@ An [all-exponent sieve](a2-ray24-fourth-sieve.md) proves that a
 solution forces every nonzero vector to have length above $512z^2$
 in that metric. This allows a direct reconstruction by centring
 two residues and testing the original box and coprimalities.
+In a [ternary lattice of fixed covolume](a2-ray24-compact.md) even
+a relaxation that allows the branch offset to vary has at most one
+point in the target region per sign branch and odd offset class.
+Only one such class is needed for the original problem.
 
 The unconditional reductions bound the large-GCD subdomain and give algorithms on each specified curve of genus at most one and on each specified cubic section. In a multiplicative window $\bigl[E_1,\frac{38}{37}E_1-4\bigr]$, candidates on each sign branch lie on a common cubic section. The [joint count on two marked lines](#joint-count) excludes small polynomial relations and gives an algorithm for the entire ray assuming Theorem A of the December 2026 Vojta preprint. The [quartic sieve](#quartic-sieve) excludes the first remaining shape when $\|c\|_\infty\le6$ or $\|c\|_1\le32$ for all exponents. The equations of the full exceptional set have not been computed.
 
