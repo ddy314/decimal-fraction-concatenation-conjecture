@@ -29,13 +29,27 @@ If $10 S + 11 \le n_3 \le 11 S + 3$, then $d_3 \le 5 S$ gives $m_3 \ge 5 S + 11$
 
 Moreover, $2$-max and all-odd denominator cones satisfy $`n_3 < (4 + \log_2 10) S + 2 \log_2 10`$ for all-odd denominators, and $`n_3 < (5 + \log_2 10) S - \log_2 10`$ for prefix $2$-max denominators (tightening to $`(3 + \log_2 10) S + 4 - \log_2 10`$ when $b_1$ is short and $2$-max).
 
+<a id="dd-02"></a>
 **2. All-odd denominator modulo $4$ norm exclusion (`DD-02`).**
 By the full-word Gaussian norm $`\Delta_{\mathrm{dec}}`$, whenever $b_1, b_2, b_3$ are all odd, $n_3 > m_3 \ge 2$ yields $`v_2(\Delta_{\mathrm{dec}}) = m_3 + 1`$, ruling out $(m_3 = 2,\quad  Q b_3 \equiv 3 \pmod{4})$ and $(m_3 \ge 3,\quad  Q b_3 \equiv 1 \pmod{4})$. For $m_3 = 1, n_3 > 1$ with $w = v_2(5 Q + b_3)$ and $c = (5 Q + b_3)/2^w$, it rules out $(w \le 2 n_3 - 4,\quad  Q c \equiv 1 \pmod{4})$, $(w = 2 n_3 - 3,\quad  Q c \equiv 3 \pmod{4})$, and $w = 2 n_3 - 1$.
 
+For $m_3=1$ the [two dyadic factors](dd-odd-windows.md#depth) give a sharper statement. With $2^z$ the common dyadic content of the numerators, $w=2n_3-2$ forces exactly one of $a_1,a_2$ to have depth $z+n_3$, with the choice determined by $Qc\bmod4$. At $w\ge2n_3$ both depths are at least $z+n_3$. For $b_3=5$ there are just [three patterns at 5](dd-odd-windows.md#five), including $25\mid Q+1$ in the unique-five case.
+
+For the following refinements write $D=\gcd(b_1,b_2)$, $X=b_1/D$, $Y=b_2/D$, $U=(10b_2+b_3)/X$, $R=\beta/(XY)$.
+
+- At [all dyadic depths](dd-odd-depth.md#two), $2^{\min(w,m_2)}$ divides both $RX-5D$ and $5DU+b_3R$. For [the tail $5$](dd-odd-depth.md#five) with $D=1$, $b_1\ge b_2$, the unique-five case is empty. In the other pattern the high ranges leave at most one family with $m_2\equiv33\bmod42$, $n_3=w=2$.
+- In the high ranges let $P_1,P_2$ be the largest prime powers in $X,Y$ respectively, with value 1 at the integer 1. The [first factor](dd-first-factor.md#result) and [second factor](dd-odd-depth.md#second) bounds give $`m_2\ll 1+\log_{10}(DU\min(X/P_1,Y/P_2))`$ even for unbounded surplus. If $\log(DU)=o(m_2)$, both $X$ and $Y$ must split into two coprime factors of exponentially growing size.
+- At arbitrary prefix ratio and surplus, the [joint slope bound](dd-odd-slope.md#statement) applies when $\log D=o(m_2)$. Put $`\alpha_0=\log_{10}2`$ and $`\lambda_0=(\log_{10} b_1)/m_2`$. Then $\alpha_0 w+(1-\alpha_0)v_5(b_1)\le\lambda_0(1-\lambda_0)m_2+o(m_2)\le m_2/4+o(m_2)$. Under $\log(DU)=o(m_2)$ in the high ranges the [surplus bound](dd-odd-slope.md#surplus) gives $`k_{12}\le(7/4+o(1))m_2`$ for any splitting of $X,Y$. Both asymptotic bounds are ineffective.
+- For bounded $D,U,n_3$ the [limiting directions](dd-slope-directions.md#statement) of $`k_{12}/(m_2+1)`$ above any fixed positive threshold form a finite set of rational numbers. Under the same bounds [each fixed strip](dd-dyadic-gap.md#result) $`|q k_{12}-p(m_2+1)|\le A`$ with positive integral $p,q$ is finite unconditionally. At high depth the bound on $n_3$ can be omitted.
+
+**Conditional bound.** Assuming [the truncated height inequality (V)](window-torus.md#scope), the [one-variable reduction](dd-odd-torus.md#algebraic) and [dyadic coefficient descent](dd-dyadic-gap.md#result) give $m_2\ll\log(2D)$ for all odd digits and every $w$, with either prefix order and no restriction on $`U,n_3,k_{12}`$. Thus bounded $D$ suffices for finiteness, including all three tail-5 patterns. This leaves exponential growth of $D$ and gives no explicit cutoff. With arbitrary $D$, the [scaled conic proof](dd-moving-divisor.md#result) still gives algebraicity of the projective numerator point over the denominators and the decimal torus in the sequence field. If both denominators are algebraic over the torus, [the Laurent argument](dd-moving-divisor.md#laurent) forces $n_3=o(m_2)$ and $`k_{12}\gg m_2`$ along such a sequence.
+
+<a id="suffix"></a>
 **3. Closed finite-suffix sublayers (unbounded $b_1$ and numerator lengths).**
 - One-digit even tail $b_3 \in \lbrace 2, 4, 6, 8 \rbrace$ with $v_2(b_3) > \max(v_2(b_1), v_2(b_2))$: reduced to $4$ triples and cleared across $7{,}020$ rows.
 - Sublayer $m_2 = 2$, $b_3 \in \lbrace 4, 8 \rbrace$, $n_3 \ge 2$, $n_2 + n_3 > 3$: $b_3 = 8$ reduces to $5$ denominator states and clears across $103{,}548{,}188$ rows; $b_3 = 4$ maps via a valid $2 \times$ denominator scaling to $b_3 = 8$.
-- Unique-five tail $b_3 = 5$, $5 \nmid b_1 b_2$, $1 \le m_2 \le 2$, $n_3 > 1$: completely closed.
+- [Odd one-digit tails](dd-odd-windows.md#short) are empty for $m_2\le4$. At $m_2=5$, both high ranges $w=2n_3-2$ and $w\ge2n_3$ are empty for every odd one-digit tail, and $b_3=5$ is excluded for every $w$.
+- For any odd one-digit tail put $`J=(5Q+b_3)/(b_3\,2^{\min(w,2n_3)})`$. The [growth bound](dd-odd-windows.md#growth) gives $9^{n_3}<10^{125}J^{33}$ at $m_2\ge2$. The [small-factor test](dd-odd-windows.md#small-cofactor) excludes $J\le10000$ at all $m_2$.
 
 ---
 
@@ -111,7 +125,8 @@ $$
 
 1. **Ordinary small-gap joint family with $Z \equiv 1 \pmod{4}$** (and the $`c_{\ast}`$ boundary slope): eliminating $H_0$ returns the original determinant identity, while $`G_{\mathrm{dec}}`$ acts as a local unit at split overlap primes, offering no second full $V$ oriented congruence.
 2. **Pure-source core $`X_{H, D}`$.** Factoring the non-decimal source layer as $X_Q = X_B X_a X_N X_3 X_H$, the remaining deep factor ($h > y$) after quadratic Schmidt bootstrapping $3 \log F_- + \log(X_N X_3 X_H) \ge 3 S - o(S)$ can still carry $`\log X_{H, D} = S - o(S)`$ at subexponential auxiliary cost $`Y_{H, D} = T_H^2 N_H M_H J_H = 10^{o(S)}`$.
-3. **$\delta > 1/2$ and effective cutoffs.** All asymptotic bounds in this canonical regime are noneffective and leave $\delta > 1/2$ and finite low-cone exceptions open.
+3. **$\delta>1/2$ and effective cutoffs.** The [finite canonical calculation](dd-odd-windows.md#canonical) excludes $S\le8$, $5n_3\ge29S$, covering $\delta\le1/2$ at these prefix lengths. The asymptotic cutoff remains ineffective. Larger finite exceptions and the general $\delta>1/2$ region are open.
+4. **Odd one-digit tails.** The [dyadic slope](dd-odd-slope.md#statement) and [prefix divisibilities](dd-odd-depth.md#two) restrict large $m_2$ at every $J$. Open cases include $J>10000$ with substantial factors on both signs, and prefixes with large common divisor.
 
 ---
 
