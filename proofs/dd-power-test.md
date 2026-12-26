@@ -256,55 +256,56 @@ Hence $L>4/5$ there, proving the first inequality of (7).
 
 ### A dyadic obstruction
 
-Give $s$ an irrational real weight. In any nonzero rational
-polynomial choose the unique term of least weight, counting
-the valuation of its coefficient at 2 as part of the weight.
-In a quotient take the ratio of the two leading terms.
-For a sum of two rational squares the leading term must
-have **even exponent and coefficient with odd part $1\bmod4$**.
-To see this use the valuation $`v_{1+i}/2`$ on
-$\mathbb Q(i)$, with $i^2=-1$. It is invariant under
-conjugation and extends $v_2$. A sum of two squares is
-$f\bar f$. The leading term of a product is the product
-of the unique leading terms, so for $f\bar f$ the exponent
-is twice that of $f$ and the coefficient is a Gaussian norm.
-The norm of $1+i$ is 2, and a Gaussian integer prime to
-$1+i$ has norm $1\bmod4$. This proves the rule, including
-for quotients.
+At an irrational weight on $s$ the unique term of least weight
+of a sum of two rational squares has even exponent. Its exact
+coefficient need not be a Gaussian norm, since products of
+higher weight can still contribute to the same exponent.
+The [two-sided gap lemma](window-dyadic-norm.md#gap) gives the
+precise extra hypothesis used here.
 
-Choose the weight so the weight of $r$ is an irrational
-$q\in(0,1)$. Then $L$ has weight $u+\kappa q$.
-In (8) omit $A^2 r^2 L^2$ for the moment. With $A_0=10+Q$
-the constant coefficient has valuation at least three,
-the linear coefficient $2(Z^2-A_0(A_0+10))$ has valuation one,
-and the quadratic coefficient
-$$
- Z^2-A_0^2-40A_0-100
-$$
-is $3\bmod4$. Higher coefficients are integral at 2.
-Thus the quadratic term alone leads, of weight $2q$,
-and substituting for $r$ only multiplies its coefficient
-by a rational square. The omitted term must have weight
-at most $2q$, since otherwise the dyadic rule fails.
-As $A$ has weight zero, this means $u+\kappa q\le0$.
-Letting $q$ increase to one proves (7).
+We use the [two-weight calculation](dd-dyadic-gap.md#weights)
+and its [first coefficient count](dd-dyadic-gap.md#gap) for
+the polynomial identities of Section 2. These calculations use
+only the sphere, the word, polynomial coprimality and the
+two-sided gap lemma. In that notation $E=1$, $H=1+10r/Q$,
+$A=10(1+r)+Q$, $B=1+r$. The quantities $f,g$ are constant
+multiples of $x,y$, respectively. In particular
+$\deg g=d+m$ and $(g,B)=1$ by the [polynomial reduction](#test).
+The calculation first obtains $u\le0$, then
+$u+v_2(f(0))=-1$ with $v_2(f(0))\ge1$, and finally
+$\kappa=1/(2^j-1)$ for an integer $j\ge1$.
+Thus $u\le-2\le-\kappa$, completing (7).
 
 There is a stronger version. Put
 $$
  \lambda=v_2(Z^2-100-20Q).
 $$
-If $d$ is odd or $U/D\equiv3\bmod4$, then
+If $d$ is odd, then
 $$
  u\le 1-\lambda/2-\kappa(\lambda-1), \tag{9}
 $$
 with no identity possible if the argument of the valuation
-vanishes. Indeed for $1<q<\lambda-1$ the linear term now
-leads among the retained terms. Its exponent in $s$ is $d$.
-Its coefficient after substitution has odd part $D/U\bmod4$
-since $-A_0(A_0+10)\equiv1\bmod4$ and the odd part of $10^a$
-is $1\bmod4$. The dyadic rule again forces
-$2q+2(u+\kappa q)\le1+q$. This gives (9) by taking the
-upper endpoint, or a contradiction as $q\to\infty$.
+vanishes. Indeed $\lambda\ge3$. Take the weight of $r$ to be
+irrational $q$ with $1<q<\lambda-1$. In (8) omit $A^2 r^2 L^2$
+for the moment. The constant term has valuation $\lambda$
+and the linear coefficient $2(Z^2-(10+Q)(20+Q))$ has
+valuation one. Higher coefficients are integral at 2.
+The linear term leads among the retained terms and has odd
+exponent $d$ in $s$. The even-exponent condition gives
+$2q+2(u+\kappa q)\le1+q$. Taking the upper endpoint proves
+(9), or gives a contradiction as $q\to\infty$.
+
+For completeness $U/D\equiv3\bmod4$ is excluded independently
+by the [first inert-prime test](dd-odd-descent.md#inert).
+The removal of $H=\gcd(D,c)$ in that proof uses the prefix
+divisibilities and C08. The high-depth assumption enters its
+congruence (4), which is unnecessary for the inert-prime test.
+In detail, $D'=D/H$ is coprime to $U'=U/H$ and $R'=R/H$.
+Every prime of $D'$ is $1\bmod4$ by the sphere. At a prime
+$p\equiv3\bmod4$ of $U'$ we have $p\nmid(c/H)R'$ and
+$v_p(Q)=-v_p(U')$. The constant term of (8) has that same
+valuation and it must be even by inertness. Thus
+$U'/D'\equiv1\bmod4$.
 
 For example at high depth with bounded $D,U,n$ one has
 $\lambda\ge2n$ for large $t$ by

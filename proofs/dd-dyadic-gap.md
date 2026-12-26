@@ -132,18 +132,37 @@ with 1 and $A$ leads with $10+Q$.
 
 ### Two initial inequalities
 
-First $u\le-\kappa$. The [rational reflection](dd-power-test.md#shift)
+First $u\le0$. Suppose $u>0$. The [rational reflection](dd-power-test.md#shift)
 applied to (4) makes
 $$
              (ArL)^2+(BZ)^2+Q^2-(AB)^2
 $$
-a sum of two squares in $\mathbb Q(s)$. At irrational
-$0<q<1$, the part after the first square has lowest term
-$-Q^2r^2$, by (3). Indeed $AB-Q$ leads with $Qr$ and
-$1+q>2q$. This negative square has odd part $3\bmod4$,
-impossible for the leading coefficient of a sum of two
-squares by [the dyadic norm rule](dd-power-test.md#shift).
-Hence $u+\kappa q\le0$, giving the claim as $q$ tends to 1.
+a sum of two squares in $\mathbb Q(s)$. Choose $q>0$ irrational
+and sufficiently small. Expand $AB=Q+Qr+K$, with
+$K=10E+20r+Qr(H-1)$. Then $v_q(10E+20r)\ge1$ and $v_q(Qr(H-1))\ge q+(1+q)/d$.
+In particular in
+$$
+ Q^2-(AB)^2=-Q^2 r^2-2Q^2r-2Q(1+r)K-K^2
+$$
+every term except $-Q^2 r^2$ and $-2Q^2r$ has weight
+bounded away from zero as $q\downarrow0$. The same holds for
+the two positive squares since $u>0$ and $n\ge2$.
+At indices below $2d$ there is a stronger estimate. The square
+and all products involving only $Qr$ and $Qr(H-1)$ have
+degree at least $2d$ when two such factors occur. A single
+such factor times $2Q$ has weight at least $1+q$. All terms
+using $10E+20r$ in the expansion have weight at least 2 by
+the factor 2 in each cross product. Also $(BZ)^2$ has weight
+at least 4, and $(ArL)^2$ starts above degree $2d$. Hence the lower-index
+gap from $2q$ is at least $1-q$, while the higher-index gap
+is greater than $q$ for small $q$. The coefficient at index
+$2d$ has the same odd part as $-Q^2r^2$ modulo 4. Indeed the
+other contributions there have valuation relative to this
+term at least 2, using $H(0)=1$, the factor 2 in the linear
+term in $K$, and the strict positivity of the coefficient
+weights of $H-1$ at $q=0$.
+This contradicts the [two-sided gap test](window-dyadic-norm.md#gap).
+Only $u\le0$ is needed for the negative weights below.
 
 Also $v_2(F(0)),v_2(G(0))\ge1$. If their smaller valuation
 were $l\le0$, the sum of their squares would have valuation
