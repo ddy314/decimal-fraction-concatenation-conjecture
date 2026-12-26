@@ -1216,6 +1216,12 @@ On the second lift a [single plane](a2-ray24-digit-biquaternion-factors.md)
 requires a specific factorization and a square. A plane on each lift
 gives a [bilinear congruence](a2-ray24-digit-biquaternion-graphs.md)
 whose quotient belongs to an effective finite set for fixed planes.
+Even without planes there is at most one inequivalent small
+[projection coincidence](a2-ray24-digit-synchrony.md). The
+[interpolation test](a2-ray24-digit-synchrony-interpolation.md)
+bounds the exponent in terms of two coprime quadrics through
+the four rational coordinates of the decimal and Gaussian factors.
+A single equation bilinear in the two pairs suffices as well.
 
 ---
 
