@@ -25,7 +25,12 @@ These are restrictions on a single solution. We also show that
 the same comparison cannot exclude squarefree $k$, even with
 exact local volumes. The [companion estimate](#the-other-factor-in-the-joint-count)
 concerns primes of the quadratic factor $J_0$ and uses the
-projective-line preprint alone.
+projective-line preprint alone. The [quadratic comparison](a2-ray24-spectra-mixed.md)
+keeps exact multiplicities. With [odd Padé contacts](a2-ray24-spectra-mixed-pade.md)
+it gives a lower bound $z^{.39}$ for the product of the good primes
+of multiplicity one through eleven. A [limit for fixed covers](a2-ray24-spectra-mixed-limit.md)
+explains why weighting only the decimal primes still allows squarefree
+$J_0$ in this family.
 
 The construction uses two pairs of finite flags and no auxiliary
 frequency interval. At the primes of $z$ we use $X$ close to

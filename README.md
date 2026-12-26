@@ -88,6 +88,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-gram-local.md](proofs/a2-ray24-gram-local.md) | Periodic two-prime test and a bounded list of possible numerators for a fixed non-trace row |
 | [proofs/a2-ray24-graph-height.md](proofs/a2-ray24-graph-height.md) | Unconditional height bounds for all rank-two intersections, sharper at fixed quadratic field |
 | [proofs/a2-ray24-spectra-k.md](proofs/a2-ray24-spectra-k.md) | Conditional prime factor bounds, with limits on the [shifted](proofs/a2-ray24-spectra-shift.md) and [coordinate](proofs/a2-ray24-spectra-pivots.md) comparisons |
+| [proofs/a2-ray24-spectra-mixed-pade.md](proofs/a2-ray24-spectra-mixed-pade.md) | Conditional bounds for exact prime multiplicities in the quadratic factor, a [uniform version](proofs/a2-ray24-spectra-mixed.md) and the [limit for squarefree values](proofs/a2-ray24-spectra-mixed-limit.md) |
 | [checks/ray24/](checks/ray24/cayley_vojta.py) | Symbolic, quaternion, Bruhat, Cayley–Vojta, and C++/GMP 2D lattice audits for $r=24$ |
 | [checks/a2/](checks/a2/rational_recovery.py) | Audits for special second denominators, Bugeaud exponent cycles, and quartic transport $\mathcal{H}_4$ |
 | [checks/dd/canonical_asymptotics.py](checks/dd/canonical_asymptotics.py) | Shared-budget, two-sheet projection, and $Z \equiv 3 \pmod{4}$ audits for DD |
