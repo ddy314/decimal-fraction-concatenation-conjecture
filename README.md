@@ -81,6 +81,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-angular-thue.md](proofs/a2-ray24-angular-thue.md) | An angular Thue equation and a uniform power bound in the split case |
 | [proofs/a2-ray24-rotated-gram.md](proofs/a2-ray24-rotated-gram.md) | Effective coefficient bounds for polynomial relations modulo the fixed determinant |
 | [proofs/a2-ray24-gram-congruences.md](proofs/a2-ray24-gram-congruences.md) | Two linear congruences at 5, one at 2 under a discriminant condition, and a bound for collinear residues |
+| [proofs/a2-ray24-gram-elimination.md](proofs/a2-ray24-gram-elimination.md) | Effective joint bound for an arbitrary curve and one linear congruence of any discriminant on the rotation |
 | [checks/ray24/](checks/ray24/cayley_vojta.py) | Symbolic, quaternion, Bruhat, Cayley–Vojta, and C++/GMP 2D lattice audits for $r=24$ |
 | [checks/a2/](checks/a2/rational_recovery.py) | Audits for special second denominators, Bugeaud exponent cycles, and quartic transport $\mathcal{H}_4$ |
 | [checks/dd/canonical_asymptotics.py](checks/dd/canonical_asymptotics.py) | Shared-budget, two-sheet projection, and $Z \equiv 3 \pmod{4}$ audits for DD |

@@ -40,7 +40,9 @@ $$
  \end{array}                                                    \tag{2}
 $$
 These bounds are unconditional. They do not exclude a single relation
-with odd part $3\bmod4$. Both (1) and (2) are on the rotated coordinates.
+with odd part $3\bmod4$. With an [additional curve equation](a2-ray24-gram-elimination.md)
+the estimate at 5 applies to a single row of any discriminant.
+Both (1) and (2) are on the rotated coordinates.
 The [joint count](a2-ray24-intersection.md) uses a different lattice.
 
 ## A power seen at the unit place
