@@ -36,6 +36,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/dd-odd-slope.md](proofs/dd-odd-slope.md) | DD joint asymptotic bound at 2 and 5 |
 | [proofs/dd-slope-directions.md](proofs/dd-slope-directions.md) | Unconditional restrictions on limiting directions and rational strips for odd DD tails |
 | [proofs/dd-moving-divisor.md](proofs/dd-moving-divisor.md) | Algebraicity of the projective numerator point under (V) for arbitrary common divisor |
+| [proofs/dd-common-growth.md](proofs/dd-common-growth.md) | The complementary bound for large common divisors and two unconditional ranges at fixed prefix ratio |
 | [proofs/dd-dyadic-gap.md](proofs/dd-dyadic-gap.md) | Both signs of the polynomial sphere at every dyadic depth, finite strips and $m_2\ll\log(2D)$ under (V) with a moving cofactor |
 | [proofs/dd-two-weights.md](proofs/dd-two-weights.md) | Two dyadic weights on the polynomial sphere, both prefix orders, and the bound $m_2\ll\log(2DU)$ for $w\ge2$ under (V) |
 | [proofs/dd-odd-descent.md](proofs/dd-odd-descent.md) | Reflection of the sphere, exclusion of square constants, and bounds on the prefix ratio at high depth |
