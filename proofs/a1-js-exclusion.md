@@ -1,0 +1,369 @@
+# A1. Tests for the polynomial families on the JS boundaries
+
+<a id="result"></a>
+
+## 1. Two strict inequalities
+
+Take the [fixed polynomial families](a1-js-rays.md#result) on the
+first wall with $n_3\le2g$ or on the first curvature shell with
+$b_2=10^\nu$ and $v_2(b_1),v_5(b_1)<\nu$. Keep the monomials
+of [the one-variable description](a1-js-rays.md#setup) and put
+$$
+ \begin{gathered}
+ p=[G],\quad k'=[Z],\quad r'=[10^r],\quad h'=2k'+r',
+ \quad e=[E],\quad n'=[T],\quad s'=[10^s]=e+p-k',\\
+ i'=\operatorname{ord}_0 b,\quad M=h'-i',\qquad m=n'-e.
+ \end{gathered}
+$$
+Here $`[\,\cdot\,]`$ denotes the exponent in the growing variable
+$S=10^q$, and $b=b_1$. In both ranges,
+$$
+ \boxed{M<2m,\qquad \deg \gcd(b,TV)\ge M-m.} \tag{1}
+$$
+On the **first wall**,
+$$
+                 \boxed{s'<2k'\ \Longrightarrow\ n'<2p.} \tag{2}
+$$
+Thus the end $n_3=2g-O(1)$ cannot occur together with
+$2k-s\to\infty$ there. These tests of polynomial identities are
+unconditional. Applying them to all lifts outside a finite set
+uses [(V)](window-torus.md#scope) through the fixed-family theorem.
+For instance, the finite number of families and (2) show that on
+the stated wall, outside a finite set, either $2k-s$ is bounded or
+$2g-n_3\ge\epsilon g$ for some absolute $\epsilon>0$.
+
+<a id="reciprocal"></a>
+
+## 2. The reciprocal variable
+
+Use $t=1/S$ and write
+$$
+ A=b/H=1-U,\qquad V=t^e J,\qquad E=E_0t^{-e},\quad u=EV=E_0J.
+$$
+The polynomial $J$ in this note is in $t$, so it is a scalar
+multiple of the reversal of $TV$ in $S$. We have
+$$
+ \deg A=M,\quad \deg J=m,\quad
+ \operatorname{ord}_0 U\ge2k'>e,\qquad
+     0<m\le e .
+$$
+Indeed $n'\le2p\le2e$, the strict gap $2k'>e$ is in
+[the plane reduction](a1-js-polynomial.md#fibre), and a constant $J$ would give $M\le e$ by (3) below.
+Both $A,J$ are nonnegative on the positive axis, $J(0)>0$,
+and $U$ starts positively. By the [two complementary
+divisibilities](a1-js-polynomial.md#fibre), with $H=H_0t^{-h'}$,
+$$
+           A\mid J(1+t^eJ),\qquad
+           J\mid A(10H_0 A+t^{h'}). \tag{3}
+$$
+These follow first away from zero and then as polynomials since
+$A(0)=1$ and $J(0)\ne0$. They imply that neither $A$ nor $J$
+has a positive root. In particular the leading coefficients of
+$A$ and $J$ are positive.
+
+Consider the polynomial
+$$
+       C=\frac{J^2+J U/t^e}{A}
+        = t^{-e}\left(\frac{J(1+t^eJ)}A-J\right).
+$$
+The right side has no pole at zero and the constant term is
+$J(0)^2$. Consequently $0\le\deg C\le\max(2m-M,m-e)$.
+If $M>2m$ then $C$ must be constant, $m=e$ and the leading
+coefficient of $U$ makes this constant negative. This is
+impossible.
+
+### A constant quotient is impossible
+
+Suppose $C=J(0)^2$. Rescale $t$ by the positive factor
+$J(0)^{-1/e}$ and divide $J$ by its old constant so that
+$t^eJ$ is preserved under substitution and $C=J(0)=1$ in
+the new notation. The identity becomes
+$$
+          (J+t^e)U=t^e(1-J^2).
+$$
+Thus $Q=J+t^e$ divides $1-t^{2e}$. It has degree $e$, constant
+term 1 and positive leading coefficient. As its roots have
+modulus one, this leading coefficient is 1. Hence $m<e$.
+Complex conjugation preserves the roots, which gives
+$t^e Q(1/t)=Q(t)$. The first nonconstant coefficient of
+$J$ is negative since $U$ starts positively. By reciprocity
+this is also the leading coefficient of $J$, a contradiction.
+This proves $M<2m$.
+
+Now $\deg C=2m-M$ because $M<2m\le m+e$.
+Write $D=\gcd(A,J)$ normalized by $D(0)=1$. Since
+$J\mid AC$, we have $J/D\mid C$, giving
+$\deg D\ge M-m$. Reversal preserves this common degree
+since $TV$ is a unit at $S=0$, proving (1).
+
+In fact $D$ is a Gaussian norm. At each of its roots in the
+punctured line the [word and sphere](a1-js-rays.md#unique)
+give poles of equal order in $X_1,X_3$ with regular $\rho,X_2$.
+The square of the value of $X_1/X_3$ there is $-1$.
+Hence each irreducible factor over $\mathbb Q$ splits into
+two conjugate factors over $\mathbb Q(\mathrm i)$, which can
+be normalized at zero. In particular $\deg D$ is even.
+
+<a id="outer"></a>
+
+## 3. An integral leading coefficient
+
+The following observation uses both directions in (3).
+At any prime $\ell\ne2,5$ such that $J(0)$ is an $\ell$-adic
+unit, **all coefficients of $A$ and $J$ are integral at
+$\ell$**.
+
+Suppose some coefficient is nonintegral. Take
+$$
+ w=\max_{F=A,J}\ \max_{i>0,\ F_i\ne0}
+                   -v_\ell(F_i)/i>0,\qquad F_i=[t^i]F .
+$$
+Substitute $t=\sigma z$ with $`v_\ell(\sigma)=w`$ and reduce.
+The polynomials have unit constants and at least one has a
+nonconstant reduction. Both divisibilities in (3) reduce
+because the divisors have Gauss valuation zero and the
+dividends are integral. We get
+$$
+             \bar A\mid\bar J,\qquad \bar J\mid\bar A^2 .
+$$
+But a nonconstant $\bar A$ has degree at least $2k'>m$,
+whereas $\deg\bar J\le m$. Both reductions must therefore be
+constant, a contradiction.
+
+On the wall with $s'<2k'$ we have $u(0)=1$ by the
+[contact estimate](a1-contact-windows.md#shells) as
+$2k-s\to\infty$. Thus $J(0)=1/E_0$ is a unit away from 2 and
+5. Suppose $n'=2p$. Then $(G^2V)(S=0)$ is a positive rational
+number integral away from 2 and 5, since it is the leading
+coefficient of $J$ times a decimal power. At both remaining
+primes this same number is integral by $`2g-a_\ell\ge0`$ and
+dominance of the constant term at $S=10^q$ as $q\to\infty$.
+Here $`a_\ell=-v_\ell(V)`$ at evaluation. Consequently
+$(G^2V)(S=0)\ge1$. But [the real discriminant at zero](a1-js-rays.md#offsets)
+gives
+$$
+             2(10b(0)+1)(G^2V)(S=0)\le1,\qquad b(0)\ge0 ,
+$$
+which is impossible. This proves (2).
+
+<a id="wall"></a>
+
+## 4. A strict wall inequality from the next coefficient
+
+On the first wall write
+$$
+ a=p-k'=r',\quad \tau=e-p,\quad c=2p-n',\quad R=a-i'.
+$$
+We prove the stronger necessary condition
+$$
+                         \boxed{c<R.} \tag{4}
+$$
+In particular on the stated wall under (V), for some absolute
+$\epsilon_0>0$ outside a finite set, both $j=2,5$ satisfy
+$$
+                     2g-n_3+v_j(b)\le r-\epsilon_0 g .
+$$
+Indeed the leading exponent of $v_j(b)$ as a function of $q$
+is $i'$ at both primes. We can use one positive margin because
+the list of families is finite. The proof of (4) works also
+when $s'=2k'$.
+
+### Variables for the expansion
+
+In this section $X$ and $Y$ denote the two normalized **numerators**
+and $A$ still denotes the normalized first denominator. Use
+$$
+ \begin{gathered}
+ \varepsilon=Z^{-2},\quad
+ \theta=10^{-r-1}=Z/(10G),\quad \chi=\theta/G,\quad
+ \lambda=G/E,\qquad \beta=\varepsilon/\chi,\\
+ d=\beta/\lambda=10^{s-2k},\qquad W=Z^2 U,\qquad
+ C_*=(1-u)/d,\\
+ X=x/(10GH)=A+\varepsilon f,\qquad
+ Y=y/(10EGZ)=1-\varepsilon q_*.
+ \end{gathered} \tag{5}
+$$
+We expand at $t=0$. The orders of $\theta,\chi,\varepsilon,\lambda,\beta,d$ are respectively $a,p+a,2p-2a,\tau,p-3a,p-3a-\tau$,
+all nonnegative since $s'\le2k'$. In particular $a>0$,
+$p\ge3a+\tau$. By the [contact estimate](a1-contact-windows.md#shells),
+$C_*$ is a polynomial with positive constant term and degree
+$m-\deg d=3a-c$. The polynomial $W$ has degree $R>0$ and
+negative leading coefficient since $A=1-\varepsilon W$ is
+positive and $U$ starts positively.
+
+By [the affine relation](a1-js-rays.md#setup) one has
+$$
+    f+q_*=\tfrac12+\theta-\chi(1-\lambda).
+$$
+In particular $f$ and $q_*$ are polynomials of degrees at most
+$p+a$ and $s'$ respectively, by (6) there. Set
+$$
+                \eta=z/T,\qquad \phi=\eta/u .
+$$
+Here $x,y,z$ are the three numerator blocks. For a series $B$,
+use $B_0$ for its constant term. The size conditions at actual
+evaluations, including [JS3](a1.md#a1-04), give
+$$
+ \begin{gathered}
+ 0\le W_0\le f_0\le1/2,\qquad 0<u_0\le1,\qquad 0<\eta_0\le1,\\
+ 0\le\beta_0,\lambda_0\le1/10,\qquad 0\le d_0\le1 .
+ \end{gathered} \tag{6}
+$$
+For $\beta$ use $g\ge3r+2$, and for $\lambda$ use $\nu\ge g+1$.
+
+<a id="expansion"></a>
+
+### The word through two further orders
+
+Set $I=\theta-W$, $l=1/2+I$ and
+$$
+ B=C_*-\tfrac18-\theta/2+\theta I,\qquad
+ D_*=(l f-B)/\chi .
+$$
+We will see that $D_*$ is a polynomial of degree at most $a$.
+The normalized radius $R_*=\rho/(10EG^2 Z)$ and normalized
+last coordinate $\zeta=\varepsilon\chi\phi$ satisfy
+$$
+ (1+\varepsilon(I+\chi\lambda u)) R_*
+    = X+\varepsilon(\chi Y+\chi\lambda u\,\zeta),\qquad
+ R_*^2=Y^2+\varepsilon(X/A)^2+\zeta^2
+$$
+by [the word and sphere](a1-js-rays.md#setup).
+Write $\Pi=(R_*-Y-\varepsilon/2)/\varepsilon^2$. The word gives
+$$
+ C_*=\Pi(1+\varepsilon(I+\chi\lambda u))
+       +(1/2-q_*)(I+\chi\lambda u)+q_*\chi-\chi^2\lambda\eta .
+ \tag{7}
+$$
+
+For clarity, the first three terms of the square-root calculation
+are as follows. In this calculation write $F=f+q_*$.
+Taking the sign $R_*(0)=1$ and expanding the sphere gives
+$$
+ \Pi= B_0'+\varepsilon B_1'+\varepsilon^2 B_2'
+                    +\chi^2\phi^2/2
+               \pmod {t^{2(p+a)+1}},
+$$
+where
+$$
+ \begin{aligned}
+ B_0'&=f+q_*/2-1/8,\\
+ B_1'&=F^2/2-F/2+1/16+q_*/8+fW,\\
+ B_2'&=\big(q_*^3+2f q_*^2+(f^2+2fW)q_*+2f^2W+2fW^2\big)/2\\
+     &\hspace{1em}-(6F^2+4fW)/8+(5q_*+6f)/16-5/128 .
+ \end{aligned}
+$$
+Indeed these are obtained by expanding $Y\sqrt{1+(\varepsilon(X/A)^2+\zeta^2)/Y^2}$. Terms containing $\varepsilon^3$ or
+$\varepsilon\chi^2$ in $\Pi$ have order greater than $2(p+a)$.
+
+Substitute $q_*=1/2+\theta-\chi(1-\lambda)-f$ and
+$\chi\lambda u=\chi\lambda-\varepsilon C_*$ into (7).
+Collecting terms of order below $p+a$ gives $lf=B$ modulo
+$t^{p+a}$. This proves the polynomial claim for $D_*$ since
+$\deg(l f-B)\le p+2a$. Through the next order, division by
+$\chi$ gives
+$$
+ \begin{aligned}
+ D_*={}&(1-\lambda)(f-2\theta+W)-\lambda/2-\beta J_*\\
+ &+\chi\big((1-\lambda)^2+\lambda\eta-\phi^2/2
+                    -\beta J_{1,0}-\beta^2 J_{2,0}\big)
+                \pmod {t^{p+a+1}}, \tag{8}\\
+ J_*={}&(2\theta-W)(1/8+\theta/2)+\theta C_*
+                  + f\big((\theta+W)/2-1/8-C_*\big).
+ \end{aligned}
+$$
+Only the constant terms of the coefficients at
+$\varepsilon\chi,\varepsilon^2$ in (7) are needed. Before
+evaluating at zero the expressions for them with $\theta$
+set equal to zero are
+$$
+ \begin{aligned}
+ J_{1,0}&=\left[(1-\lambda)(W/2-C_*)+f\lambda/2+
+                                  \lambda/4-1/8\right]_0,\\
+ J_{2,0}&=\left[Wf/8-f C_*/2-f/16-C_*/8-1/128\right]_0 .
+ \end{aligned}
+$$
+Here $[\ ]_0$ means evaluation at zero.
+
+<a id="coefficient"></a>
+
+### Removing the square of the contact error
+
+The low-degree polynomial in Section 2 becomes
+$$
+       C^\circ=E_0^2 C=\frac{u^2+d\theta W u}{1-\varepsilon W},
+       \qquad \deg C^\circ=2a-R-2c-2\tau .
+$$
+Here we used $d\theta=\varepsilon E$.
+Since $u=1-d C_*$ and $\varepsilon/d=\chi\lambda$,
+$B^\circ=(1-C^\circ)/d$ is a polynomial. The exact equality
+$$
+ \beta C_*^2
+ =\lambda(2C_*-\theta W-B^\circ)+\beta\theta W C_*
+      -\chi\lambda^2 W C^\circ \tag{9}
+$$
+follows by clearing the denominator.
+
+Multiply (8) by $l$ and use $l f=B+\chi D_*$. In particular
+$$
+ \begin{aligned}
+ lJ_* &=-C_*^2+(W+3\theta)C_*/2+P_0+\chi D_* J_f,\\
+ J_f &=(\theta+W)/2-1/8-C_*,\\
+ P_0 &=l(2\theta-W)(1/8+\theta/2)
+        +(\theta I-1/8-\theta/2)((\theta+W)/2-1/8).
+ \end{aligned}
+$$
+Here $P_0$ is a polynomial of degree at most $3a$.
+Replace $\beta C_*^2$ by (9), and put
+$$
+       T_*=\beta\big((3\theta+W)/2-\theta W\big)C_* .
+$$
+The result is
+$$
+ \begin{aligned}
+ T_*={}&P_{\rm low}+\chi\,B_{\rm top}\pmod{t^{p+a+1}},\\
+ P_{\rm low}={}&(1-\lambda)(B-l(2\theta-W))-\lambda l/2
+            +\lambda(2C_*-\theta W-B^\circ)-lD_*-\beta P_0,\\
+ B_{\rm top}={}&(1-\lambda)D_*-\beta D_*J_f-\lambda^2W C^\circ\\
+ &+l\big((1-\lambda)^2+\lambda\eta-\phi^2/2
+                     -\beta J_{1,0}-\beta^2 J_{2,0}\big).
+ \end{aligned} \tag{10}
+$$
+Every term of $`P_{\rm low}`$ has degree at most $p$.
+Use $\deg B\le3a$, $\deg B^\circ\le2a$, $\deg D_*\le a$,
+$\deg\lambda=\tau\le p-3a$ and $\deg\beta=p-3a$.
+
+### The sign at degree $p+a$
+
+We claim $`(B_{\rm top})_0>0`$. For the rest of this calculation
+take constant terms throughout, dropping the subscripts except
+on $`J_{1,0},J_{2,0}`$. In particular $l=1/2-W$ and
+$$
+ \begin{gathered}
+ C_*=\tfrac18+lf,\quad u=1-dC_*\ge7/8-f/2,\qquad
+ C^\circ=u^2,\\
+ J_*=-l f(f+1/2)-W/8\le0,\qquad J_f=-l(f+1/2),\\
+ D_*=(1-\lambda)(f+W)-\lambda/2-\beta J_*
+                    \ge (1-\lambda)(f+W)-1/20 .
+ \end{gathered}
+$$
+By (6), $-1/2\le J_f\le0$, $`J_{1,0}\le1/20`$ and
+$`J_{2,0}\le0`$. For $`J_{1,0}`$ use $W/2-C_*\le1/8$,
+and for $`J_{2,0}`$ use $Wf/8\le f/16$. Therefore the sum of
+$-\beta D_* J_f$, $-\lambda^2 W C^\circ$ and
+$`-l(\beta J_{1,0}+\beta^2 J_{2,0})`$ is at least $-1/100$.
+Since $\phi\le1/u$, (10) gives
+$$
+ B_{\rm top}\ge
+   \frac{81}{100}(f+1/2)-\frac{1}{20}-\frac1{100}
+      -\frac{1}{4(7/8-f/2)^2}>0 .
+$$
+The last function is concave and positive at both endpoints
+of $[0,1/2]$. This proves the claim.
+
+Consequently $T_*$ has a positive coefficient at degree
+$p+a$. Yet its degree is $p+a+R-c$ and its leading coefficient
+is negative. Indeed $-\theta W$ leads in the middle factor of
+$T_*$ with a positive coefficient, whereas $C_*=(1-u)/d$ has
+negative leading coefficient since $u$ is nonconstant and
+positive. This proves (4).
