@@ -8,13 +8,14 @@ Use the [one-step pure family](a1-pure-next.md#result) with
 $\delta=g+1$ and the polynomial identities obtained there.
 In the notation of that proof suppose
 $$
- R=L-\ell(e+1)=1,\qquad Z_0=k-\kappa(e+1)>0 .
+ R=L-\ell(e+1)=1,\qquad Z_0=k-\kappa(e+1) .
 $$
 The following restrictions on the identities are unconditional.
 Applying them to arbitrary sequences uses
 [(V)](window-torus.md#scope), and on fixed prescribed polynomial
 rays one may instead use [the homogeneous reduction](a1-pure-rays.md#result).
 
+By [the crossing argument](#negative), $Z_0>0$.
 There are integers $h\ge1$ and odd $n\ge3$ such that
 $$
  \boxed{\begin{gathered}
@@ -167,7 +168,8 @@ and cofactor in $T$ over the integers. Thus
 $$
      Q=J H,\qquad \deg J=l_0-q,\qquad \deg H=2q-l_0>0 .
 $$
-Use the weight $-A/D$ on $s$. By the first displacement
+Use the weight $-A/D$ on $s$. Assume $Z_0>0$ for now.
+By the first displacement
 test we have $0<Z_0<1/2$. Apply Section 2 with
 $2m=D$, numerator $-A$ of the weight and $b=D Z_0$.
 In (3) of the first displacement test, $1/G^2$ has
@@ -262,3 +264,112 @@ $$
 $$
 The polynomial on the right is nonzero since $c>0$,
 and $r<2n$. Thus $c\ge2n$, as required.
+
+<a id="negative"></a>
+
+## 5. Excluding the negative displacement
+
+In fact, for $R=1$ one **must** have $Z_0>0$. Thus the
+conclusions (1) and (2) apply throughout $R=1$. The case
+$Z_0=0$ was [excluded separately](a1-pure-next.md#boundary).
+We prove this assertion by moving the weight to the crossing
+of the constant and highest terms.
+
+Assume $Z_0<0$. Use Section 3 with $M=T^q$, $T=10^A s^D$,
+$G^2=T^{l_0}/10$, $B=MGZ$ and $\gamma=\ell/2$.
+We know $\ell>1$, so $l_0>q$.
+At the [balanced point](a1-pure-norm.md#comparison) the real
+exponent $\lambda_b=(1/2-Z_0)/(1+\gamma+\kappa)$ satisfies
+$$
+             10^{-1/2+\gamma\lambda_b}(1+10^{\lambda_b})
+                         <\sqrt2 .
+$$
+In particular $\lambda_b<1/2$ by $\gamma\ge1/2$.
+Give $M$ the dyadic weight
+$$
+             \lambda_c=-Z_0/(1+\gamma+\kappa)
+                          \in(0,\lambda_b).
+$$
+Then $2B^2$ has weight zero. In the norm
+$$
+          F=2\Delta=2+2B^2-T^{l_0} Q^2/5-j_0 QJ/25
+$$
+only $2B^2$ and the constant term have weight zero.
+The multiplier 2 is a norm.
+
+### The crossing ring
+
+Write the resulting weight on $s$ in lowest terms as $a'/d'$.
+As $2B^2$ has even degree and its coefficient has odd dyadic
+valuation, $d'$ is even and $b'=(\deg B^2)/d'$ is odd.
+Put $d'=2m'$. As in the [full gap test](window-dyadic-norm.md#residue)
+choose $u',v'$ with $a'u'+d'v'=1$, put
+$\pi=2^{v'}s^{u'}$, and let $t$ be the reduction of
+$2^{-a'}s^{d'}$. In the ring $\mathbb F_2(t)[\pi]/(\pi^{d'})$
+we have
+$$
+ 2B^2=t^{b'},\qquad T=\pi^E t^j,\qquad
+ E=d'\lambda_c/q,\qquad j=(D-u'E)/d' .
+$$
+Indeed $E=d'A+D a'$ and $j$ are integers. All odd unit
+multipliers disappear modulo valuation one. Hence
+$$
+   X^2+t^{u'} Y^2+\pi^{m'} X Y
+       =t^{b'}+P_+(\pi^E t^j),\qquad
+   P_+(T)=Q J+T^{l_0} Q^2 \quad\bmod 2 . \tag{7}
+$$
+Here $X,Y$ can be taken with Laurent polynomial coefficients
+in $t$. To see this, take a Gaussian polynomial representing
+the norm as in [the coefficient argument](a1-pure-reflection.md#odd).
+Each integral polynomial entering the construction of (6)
+of the full gap test has a finite expansion in powers of
+$\pi$ with Laurent polynomial coefficients after reduction,
+by writing each monomial separately.
+
+Let $r$ be the first odd index with nonzero coefficient in
+$P_+$. Since $QJ=H J^2$, $H$ has odd degree and $l_0>q$,
+this is the first odd index of $H$ modulo 2. We obtain
+$$
+                 r\le q,\qquad rE<d'/2 . \tag{8}
+$$
+
+### A root with residue one
+
+In $\mathbb F_2[[z]]$ take the unique series $\tau$ with
+constant term one such that
+$$
+                      \tau^{b'}=P_+(z\tau^j).
+$$
+This is solvable coefficient by coefficient since $b'$ is odd.
+The first odd index of $\tau$ is $r$, as is that of
+$\tau^{u'}$. Indeed the even powers on the right have no
+odd terms, and the term of index $r$ contributes one at
+that index. An odd power of a unit with constant term one
+preserves the first odd index, also for negative exponents.
+
+In (7) first put $\pi=0$, differentiate with respect to $t$
+and evaluate at $t=1$. This gives $Y(1,0)^2=1$ by oddness
+of $b'$ and $u'$. Now substitute $t=\tau(\pi^E)$ into (7).
+The right side is zero and $Y$ is a unit. Dividing by $Y^2$
+and then by $\pi^{d'}$ gives the equality of negative-power
+parts
+$$
+   \pi^{-d'}\tau(\pi^E)^{u'}=\zeta^2+\zeta
+          \pmod{\mathbb F_2[[\pi]]},\qquad
+   \zeta=\pi^{-m'}X/Y . \tag{9}
+$$
+Here one may use any series lift of $X/Y$.
+
+For each odd positive integer $b_0$ the coefficients of the
+right side at $\pi^{-2^i b_0}$ sum to zero over $i\ge0$,
+since each negative term of $\zeta$ is counted twice.
+Write $v_0=v_2(d')$. If $v_2(E)\ge v_0$, all positive
+distances $d'-j'E$ of terms on the left from exponent zero
+are multiples of $2^{v_0}$. Thus $d'$ is alone among them
+with its odd part. Its coefficient is one, a contradiction.
+
+If $v_2(E)<v_0$, the distance $d'-rE$ has valuation
+$v_2(E)$, the least possible, and is greater than $d'/2$
+by (8). It cannot be halved to another distance in the
+support, nor doubled without exceeding $d'$. Its coefficient
+is again one. This final contradiction proves the assertion.

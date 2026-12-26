@@ -31,10 +31,10 @@ $$
                    \text{ even}\\
     R=1 & e\ \text{even},\quad
           \ell\ \text{of odd reduced numerator},\quad
-          k-\kappa(e+1)<1/2,\quad k\ne\kappa(e+1)
+          0<k-\kappa(e+1)<1/2
  \end{array}} \tag{2}
 $$
-where $\kappa=\lim k/e$. For $R=1$ and $k>\kappa(e+1)$ the
+where $\kappa=\lim k/e$. For $R=1$ the
 [additional square argument](a1-pure-binomial.md#result)
 forces $\ell=2-1/n$ with odd $n\ge3$ and a binomial
 cofactor. Both displacements remain open for growing divisors.
@@ -122,7 +122,10 @@ If $Z_0=0$, then $\kappa q$ is an integer since the reduced
 denominator of $\kappa$ divides both $d$ and $e+1$.
 Thus $(MZ)^2=T^{2(1+\kappa)q}$, increasing the even highest
 exponent and leaving the lowest unchanged. The same test
-applies with this monomial included. This proves (2).
+applies with this monomial included. The remaining sign
+$Z_0>0$ in (2) follows from the
+[crossing argument](a1-pure-binomial.md#negative). That proof
+uses the endpoint exclusion below, which only needs $Z_0<1/2$.
 
 <a id="short"></a>
 
