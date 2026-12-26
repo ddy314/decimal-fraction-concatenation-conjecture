@@ -578,6 +578,16 @@ The weight bounds above are unconditional. They address the factorization count 
 
 A [separate check of the arbitrary-rank proposal](a2-ray24-spectral-frame.md) tests the six forms directly. The candidate line alone cannot give semistable data with these finite flags. A coordinate filtration restores stability, but the overlap at additional primes costs more than the gain for the tested intervals.
 
+The [pivot comparison](a2-ray24-spectra-pivots.md) covers a larger
+class of coordinate filtrations, even with gaps between intervals.
+An [eleven-dimensional shift](a2-ray24-spectra-shift.md) achieves
+strict stability but incurs losses beginning at the second layer.
+The [seven-dimensional construction](a2-ray24-spectra-k.md) uses
+the primes of $k$ instead. Under the stated spectral inputs it gives
+$\operatorname{rad}(k)>z^{1/750}$ and a separate lower bound
+on prime factors of $J_0$ outside twelfth powers. The comparison
+still permits squarefree $k$.
+
 ### A lower bound for small relations
 
 The following test is unconditional. For an integral polynomial $F(x,y)=\sum c_{ij}x^iy^j$ put $W(F)=\sum |c_{ij}|6^i$. If a nonzero $F$ vanishes at a solution and $\deg_y F\le3$, then
