@@ -34,8 +34,9 @@ $$
 Here $\kappa=\lim k/e$. The [binomial cofactor and crossing
 argument](a1-pure-binomial.md#result) excludes the alternative $R=1$.
 The [zero-displacement test](a1-pure-zero.md#result)
-then gives finiteness for even $e$. Growing divisors at
-odd $e$ remain open.
+then gives finiteness for even $e$. The [ordinary](a1-pure-ordinary.md#result) and
+[split](a1-pure-split.md#finish) divisor arguments complete
+the proof of finiteness for odd $e$ as well.
 
 <a id="odd"></a>
 

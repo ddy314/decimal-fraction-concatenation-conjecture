@@ -71,13 +71,14 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/window-curve.md](proofs/window-curve.md) | Constant-term extraction on a relative curve with two missing points under (V) |
 | [proofs/a1-wall-depth.md](proofs/a1-wall-depth.md) | Six-term endpoint estimate and conditional finiteness at high first-block depth on the wall with $n_3\le2g$ |
 | [proofs/a1-js-torus.md](proofs/a1-js-torus.md) | Conditional finiteness for the near-beta contact wall and two shallow JS shells |
+| [proofs/window-dyadic-root.md](proofs/window-dyadic-root.md) | A simple root excluding a Gaussian norm under every power substitution |
 | [proofs/window-dyadic-norm.md](proofs/window-dyadic-norm.md) | A dyadic trace test for quadratic norms at rational weights |
 | [proofs/window-torus.md](proofs/window-torus.md) | A differential test and a torus reduction conditional on the truncated height inequality (V) |
 | [proofs/a1-pure-directions.md](proofs/a1-pure-directions.md) | Unconditional restrictions on simultaneous limiting directions with a prescribed divisor or cofactor |
 | [proofs/a1-pure-rays.md](proofs/a1-pure-rays.md) | Unconditional conic approximation for affine length families with a prescribed divisor polynomial |
 | [proofs/a1-pure-inert.md](proofs/a1-pure-inert.md) | Separation from the large-divisor endpoint and dyadic restrictions on the displacements |
 | [proofs/a1-pure-binomial.md](proofs/a1-pure-binomial.md) | Exclusion of the first displacement using a binomial cofactor and a characteristic-two order constraint |
-| [proofs/a1-pure-split.md](proofs/a1-pure-split.md) | Cyclotomic splitting and the reduced principal part at the next pure depth |
+| [proofs/a1-pure-split.md](proofs/a1-pure-split.md) | Finiteness at $\delta=g+1$ from two dyadic weights and the split cyclotomic factors |
 | [proofs/a1-pure-ordinary.md](proofs/a1-pure-ordinary.md) | Excluding all divisors defined over the odd part of the decimal degree |
 | [proofs/a1-pure-zero.md](proofs/a1-pure-zero.md) | Finiteness for even first depth one step above equal word depth |
 | [proofs/a1-pure-next.md](proofs/a1-pure-next.md) | Gap at the short-divisor endpoint one step above equal depth, and the odd denominator of the divisor slope |

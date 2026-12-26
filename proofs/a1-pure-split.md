@@ -4,6 +4,13 @@
 
 ## 1. The exceptional factorization
 
+**Assuming [(V)](window-torus.md#scope), the pure equal-prefix
+family with $\delta=g+1$ has only finitely many lifts.**
+On a fixed arithmetic ray with a prescribed divisor polynomial
+this holds unconditionally. The [final step](#finish) uses
+a simple root at a different weight from the one giving the
+principal part condition.
+
 Work with the polynomial data of the
 [ordinary divisor argument](a1-pure-ordinary.md#result)
 for $\delta=g+1$. Use $q$ for the odd part of $\gcd(a,d)$,
@@ -263,3 +270,95 @@ $$
             \beta>1/2+6r/l,\qquad
                    0<d'-I<(l-12r)m . \tag{7}
 $$
+
+<a id="parity"></a>
+
+## 5. The degree at a second weight
+
+Put
+$$
+  D_0=\gcd(D/4,d+p),\qquad
+  b_0=D/(4D_0),\qquad n=(d+p)/D_0,\qquad S_0=s^{D_0},
+$$
+where $p=\deg_s Z$. Thus
+$$
+   X_0=MZ=10^{c_0}S_0^n,\qquad
+   y=10^{A/2} S_0^{2b_0},\qquad
+   N=10^{(A+2)/4} S_0^{b_0}
+$$
+with $c_0$ an integer. We claim $n$ is odd.
+
+Indeed suppose $n$ even, so $b_0$ is odd. At the weight of
+Section 3, $v(y)=1/(2l)$, $v(G)=-1/2$ and
+$\beta=2v(X_0)$. Thus
+$$
+  w_0=\frac{d'-I}{m}=2l(1-\beta)
+     =2l-4l c_0-\frac{n}{b_0}(1-l A)
+$$
+has even numerator and odd denominator. We have $0<w_0<l$
+by (7).
+
+Use $\theta=1$ in (6). The first summand has distances
+in $m\mathbb Z$, and those of the second are of the form
+$m(w_0-j)$ with integral $j\ge0$. If $w_0$ is nonintegral,
+no distance from the second summand can have the same odd
+part as one from the first. Indeed this would make $w_0$
+a dyadic rational. The first summand alone violates the
+principal part condition by Section 4. Hence $w_0$ is an
+even integer.
+
+Now (6) is in $\mathbb F_2((z))$, so we may work in the
+parameter $Y$ as in Section 4. Its second summand becomes
+$$
+          Y^{-w_0}\tau^{u+c-b+j'w_0}\frac{H}{Q^2 R^2}.
+$$
+Since $\tau^b H=1$, this is a square. In fact $u,b$ are odd
+and so is $c$, since the exponent of $t$ in $2B^2$ is
+$-u$ plus twice that in $B$. Thus the combined exponent
+$u+c-2b+j'w_0$ is even. Replace this summand by its square
+root, whose largest distance is $w_0/2<l/2$.
+In every case of Section 4 the unmatched odd distance of
+the first summand is at least $l/2$, using the indicated
+square root if necessary. The additional summand cannot
+match it. This proves the claim.
+
+<a id="finish"></a>
+
+## 6. The simple root and finiteness
+
+Vary the weight $\lambda$ on $M$. The monomial $X_0=MZ$
+has value $Z_0+(1+\kappa)\lambda$. At $\lambda=1/\ell$
+its value is $\beta/2\in(0,1/2)$. Since
+$(1+\kappa)/\ell>1/2$, the zero of its value lies at
+$$
+           0<\lambda_X=-Z_0/(1+\kappa)<1/\ell .
+$$
+Use this new weight, which is $-c_0/n$ on $S_0$.
+Put $V_0=10G=y^l$. Then
+$$
+  \frac{\Delta}{G^2}
+          =X_0^2-Q^2-\frac{2 Qj_0 J}{V_0^2}+\frac{100}{V_0^2},
+                 \qquad 0<v(V_0)=\ell\lambda_X/2<1/2 .
+$$
+This satisfies [the odd-degree root test](window-dyadic-root.md#result).
+Indeed $Q=1+y^{2q}$, $v(y)>0$ and $j_0$ is a dyadic unit.
+In $Qj_0 J$ the powers of $y$ have even exponent in $S_0$,
+and every other term contains $N$ of value
+$1/2+v(y)/2$. The error $100/V_0^2$ has value $2-2v(V_0)$.
+By Section 5 the exponent $n$ is odd. The test excludes a
+sum of two squares even after the substitution $S_0=s^{D_0}$.
+This contradicts the norm identity and finishes the split case.
+
+Consequently **there are only finitely many pure equal-prefix
+lifts with $\delta=g+1$ under [(V)](window-torus.md#scope)**.
+Indeed bounded $e$ gives finiteness by the
+[length bounds](a1-balanced-windows.md#pure). A sequence with
+$e\to\infty$ would give polynomial identities by the
+[pure reduction](a1-pure-torus.md#rank). The
+[endpoint and displacement tests](a1-pure-next.md#result),
+[binomial exclusion](a1-pure-binomial.md#result) and
+[ordinary divisor exclusion](a1-pure-ordinary.md#result)
+leave precisely the factorization treated here.
+On a [fixed arithmetic ray with a prescribed divisor](a1-pure-rays.md#result)
+the same finiteness holds unconditionally. The argument is
+ineffective in both settings.

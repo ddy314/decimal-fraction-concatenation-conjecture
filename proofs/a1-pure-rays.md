@@ -46,17 +46,11 @@ of these conditions fails throughout.
   on each such ray.
 * For $\delta>g$ one has $L=2\delta$, so (1) reads
   $2\gamma+\kappa>\mu$. This gives finiteness if $\gamma<\mu$.
-  For the fixed difference $\delta=g+1$, only
-  $L-\ell(e+1)\in\{0,1\}$ can remain by (2) and
-  [the local condition](a1.md#a1-k05). Indeed $\ell=2\gamma$ here and if
-  $R=L-\ell(e+1)=2$ in the notation of the
-  [balanced-point test](a1-pure-norm.md#comparison), the
-  constant coefficient $1-j_0/50$ of the determinant would
-  then be negative since $j_0\ge(1-o(1))10^R$ by the leading
-  term at the original argument. The [first displacement and
-  short divisor test](a1-pure-next.md#result) together with the
-  [binomial argument](a1-pure-binomial.md#finish) excludes
-  $\ell=1$ and $R=1$ in this regime.
+  For the fixed difference $\delta=g+1$, the
+  [endpoint and displacement tests](a1-pure-next.md#result),
+  [ordinary divisor argument](a1-pure-ordinary.md#result) and
+  [split divisor argument](a1-pure-split.md#finish) give
+  **finiteness throughout** on every such prescribed ray.
 
 In all applications one can take finitely many rays and finitely
 many divisor polynomials. The proof allows all three numerators
