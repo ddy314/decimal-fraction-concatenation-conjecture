@@ -613,6 +613,18 @@ the primes of $k$ instead. Under the stated spectral inputs it gives
 $\operatorname{rad}(k)>z^{1/750}$ and a separate lower bound
 on prime factors of $J_0$ outside twelfth powers. The comparison
 still permits squarefree $k$.
+The [two radicals](a2-ray24-spectra-both-harmonic.md) share part
+of the ramification. The [four-dimensional calculation](a2-ray24-spectra-both.md)
+and its [symmetric powers](a2-ray24-spectra-both-powers.md) give a
+limitation on comparisons with both contacts at once.
+
+A [height comparison at one point](a2-ray24-spectra-both-shape.md)
+forces the exceptional shape unconditionally below an explicit
+coefficient threshold depending only on the degree in $x$.
+Assuming Theorem 10.2 of the absolute spectral height preprint,
+the [quadratic case](a2-ray24-spectra-both-overlap.md) then excludes
+all primitive irreducible equations of first degree one through
+three with $15100(40+2\log\|F\|_1)\le\log z$.
 
 ### A lower bound for small relations
 
