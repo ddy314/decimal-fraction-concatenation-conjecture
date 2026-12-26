@@ -20,8 +20,12 @@ over changes of exponent and divisors of the link modulus, with an
 ineffective starting exponent. A [block construction](a2-ray24-digit-gap.md)
 guarantees 13 independent short polynomial columns. At a solution
 their minors have a common exceptional factor of degree at most
-five that vanishes at the block radix. This factor depends on the
-exponent. At [fourth precision](a2-ray24-fourth-root.md)
+five that vanishes at the block radix. With [additional rational
+columns](a2-ray24-digit-plane.md), the only possible factor at a
+solution is the simple linear factor at that radix. A [four-point
+gap](a2-ray24-digit-window.md) limits each interval
+$[e,25e/24-9]$ to six solutions in total.
+At [fourth precision](a2-ray24-fourth-root.md)
 a single shortest vector gives a centred residue and a square test.
 The residue has size $z^{1-o(1)}$ on every branch, while a solution
 requires it below $5\sqrt z/2$. This estimate too is ineffective.

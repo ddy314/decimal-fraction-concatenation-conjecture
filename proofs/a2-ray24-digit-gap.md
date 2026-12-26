@@ -19,6 +19,10 @@ not bound the number of exceptional exponents. The use of (1) is to
 separate two issues in a polynomial approximation argument. Independence
 over the rational function field holds uniformly, while independence
 after evaluation can fail only at a common root of very low degree.
+A [larger family of columns](a2-ray24-digit-plane.md) gives a
+simple linear factor or no root. This uses the separation of
+independent vectors in the fourth-precision lattice and allows
+rational lifts of short dual rows.
 
 ## Digits and gaps
 
