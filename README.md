@@ -36,6 +36,8 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/dd-odd-slope.md](proofs/dd-odd-slope.md) | DD joint asymptotic bound at 2 and 5 |
 | [proofs/dd-slope-directions.md](proofs/dd-slope-directions.md) | Unconditional restrictions on limiting directions and rational strips for odd DD tails |
 | [proofs/dd-moving-divisor.md](proofs/dd-moving-divisor.md) | Algebraicity of the projective numerator point under (V) for arbitrary common divisor |
+| [proofs/dd-radical.md](proofs/dd-radical.md) | A uniform bound in terms of the distinct prime factors of the common divisor away from 2 and 5 |
+| [proofs/dd-moving-ratio.md](proofs/dd-moving-ratio.md) | The strict depth bound with only the two original denominators counted |
 | [proofs/dd-moving-surface.md](proofs/dd-moving-surface.md) | A log surface argument reducing algebraicity of both DD denominators to that of their common divisor |
 | [proofs/dd-common-moving.md](proofs/dd-common-moving.md) | Leading coefficients on relative curves and a strict depth bound for moving DD denominators |
 | [proofs/dd-common-growth.md](proofs/dd-common-growth.md) | The complementary bound for large common divisors and two unconditional ranges at fixed prefix ratio |
