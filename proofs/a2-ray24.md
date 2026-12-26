@@ -646,6 +646,14 @@ a contradiction. For example, beyond $E=225000$ every such relation of $y$-degre
 
 ### Which fixed curves still require a height theorem?
 
+For a [uniform coefficient estimate](a2-ray24-signed-fibre.md)
+separate the zeros of $T$ at $x=\pm\sqrt{-31}$ with their multiplicities.
+When the difference has bounded order in the Jacobian, one obtains
+an unconditional power lower bound for the coefficient height at
+fixed first degree. This includes every geometrically integral curve
+of genus zero. The following argument instead asks for an algorithm
+on a specified equation.
+
 Let $F$ be a specified irreducible equation in these coordinates, of bidegree $(a,b)=(\deg_x F,\deg_y F)$. There is an unconditional algorithm on this curve unless
 $$
 a\ge4,\qquad a\text{ even},\qquad b=2a. \tag{4}
