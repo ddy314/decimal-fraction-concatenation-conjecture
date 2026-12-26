@@ -172,3 +172,82 @@ lowest coefficient is a Gaussian norm. On the other hand
 by weight greater than 1, by dividing first by the displayed
 one-sided factors. The ratio is rational over $\mathbb Q_2$
 and thus $1\bmod4$. This proves the assertion.
+
+<a id="residue"></a>
+
+## 5. All terms through a gap of one
+
+As in Section 1 let $v(s)=a/d$ in lowest terms and put
+$T=2^{-a}s^d$, with reduction $t$. Suppose $P\in\mathbb Q_2(T)$
+has valuation zero and $F$ is a Gaussian norm in $\mathbb Q_2(s)$
+with
+$$
+                    v(F-P)\ge1 .
+$$
+Then in $\mathbb F_2(t)$ we have
+$$
+       \boxed{\bar P \in
+       \mathbb F_2(t)^2 \ \cup\ t\,\mathbb F_2(t)^2 .} \tag{5}
+$$
+In particular **every nonzero finite root or pole has even
+order**. For odd $d$ only the square alternative occurs.
+The hypothesis controls the full interval of weights below
+one, including fractional weights. Ordinary reduction in the
+residue field alone would lose this information for even $d$.
+
+For odd $d$ one can use the leading parts of the two conjugate
+factors. Indeed a Gaussian rational function of valuation zero
+has reduction in $\mathbb F_2(t)$, unchanged under conjugation.
+In a numerator or denominator any two lowest terms have
+indices differing by a multiple of $d$, since coefficient
+valuations belong to $\frac12\mathbb Z$ and $d$ is odd.
+The same holds for the shift when dividing the two lowest
+parts. Thus the norm reduces to a square.
+
+Suppose $d=2m$. Choose integers $u,v_0$ with $au+dv_0=1$,
+and let $\pi=2^{v_0}s^u$. Then $\pi^d=2T^u$. Over
+$\mathbb Q_2(T)$ the powers $1,\pi,\ldots,\pi^{d-1}$ form
+a basis, with pairwise distinct valuations modulo one. Indeed
+the extension has degree at most $d$ and these powers are
+independent. The integral elements therefore have integral
+coefficients in that basis. Modulo the ideal of elements of
+valuation at least one their ring becomes
+$$
+           k[\pi]/(\pi^{2m}),\qquad k=\mathbb F_2(t).
+$$
+
+Write $F=x^2+y^2$. By (2) the valuations of $x,y$ are at
+least $-1/2$ and $x+y$ is integral, since $x+\mathrm i y$
+is a unit. In the displayed ring let $X,Y$ denote the
+images of $x+y,\ \pi^m y/T^u$. Put $C=t^u$. Then
+$$
+          \bar P=X^2+C Y^2+\pi^m XY . \tag{6}
+$$
+In fact the identity follows by expanding
+$(x+y)^2-2(x+y)y+2y^2$ before reduction.
+Write $X_0,Y_0$ for the constant terms in $\pi$. If either
+vanishes then (5) follows, since $u$ is odd.
+
+Otherwise put $`z=Y/X=\sum_{j<2m} z_j\pi^j`$, and let
+$h=1+Cz_0^2$. The derivation $\partial=(dC/dt)^{-1}d/dt$
+of $k$ extends by fixing $\pi$. We have
+$\bar P=X_0^2 h$. Applying $\partial$ to (6) and using
+$\partial\bar P/\bar P=z_0^2/h$ gives
+$$
+         z^2+z_0^2=\pi^m\big(z_0^2 z+h\,\partial z\big).
+         \tag{7}
+$$
+There is a nonzero finite point over the algebraic closure
+where $z_0$ is regular and nonzero and $h$ vanishes.
+Indeed write $t^{(u-1)/2}z_0=A/B$ in lowest terms.
+The polynomial $B^2+t A^2$ has at least two monomials of
+opposite parities and hence a nonzero root. Neither $A$
+nor $B$ vanishes there by coprimality. Also $dC/dt$ is a
+unit there.
+
+Start with $j=0$. Whenever $j<m$ and $z_j$ is regular
+and nonzero at this point, the coefficient at $\pi^{m+j}$
+on the right of (7) is regular and nonzero. Hence $m+j$
+is even and $`z_{(m+j)/2}`$ has the same property. This
+gives a strictly increasing sequence of integers below $m$,
+impossible. This proves (5).

@@ -30,7 +30,8 @@ $$
  \begin{gathered}
  2\gamma\ge\ell,\qquad \kappa>0,\qquad \ell<2,\\
  \xi=(e+1+g+k)/(1+\gamma+\kappa),\qquad
- g<\gamma\xi,\qquad \ell\xi<L ,\\
+ g+\min(0,e+1-\xi)<\gamma\xi,\quad
+ \ell\xi<L+(2-\ell)\min(0,e+1-\xi),\\
  L-\ell(e+1)\notin\{0,1,2\}
     \quad\Longrightarrow\quad j\equiv3\bmod4,\quad e\ \text{even}.
  \end{gathered} \tag{2}
@@ -39,7 +40,8 @@ In particular the ray gives only finitely many lifts if any
 of these conditions fails throughout.
 
 * For $\delta\le g$, (1) is automatic since $2g>L$ and
-  $\iota\le 2\mu$. Here one needs $2\gamma>\ell$ by (2).
+  $\iota\le 2\mu$. Here one needs $2\gamma>\ell$ by the
+  [comparison including the constant term](a1-pure-norm.md#comparison).
   In particular **bounded positive $2g-L$ gives finiteness**
   on each such ray.
 * For $\delta>g$ one has $L=2\delta$, so (1) reads
@@ -51,7 +53,9 @@ of these conditions fails throughout.
   [balanced-point test](a1-pure-norm.md#comparison), the
   constant coefficient $1-j_0/50$ of the determinant would
   then be negative since $j_0\ge(1-o(1))10^R$ by the leading
-  term at the original argument.
+  term at the original argument. The [first displacement and
+  short divisor test](a1-pure-next.md#result) also excludes
+  $\ell=1$ in this regime.
 
 In all applications one can take finitely many rays and finitely
 many divisor polynomials. The proof allows all three numerators
