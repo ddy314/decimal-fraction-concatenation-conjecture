@@ -630,6 +630,20 @@ the [quadratic case](a2-ray24-spectra-both-overlap.md) then excludes
 all primitive irreducible equations of first degree one through
 three with $15100(40+2\log\|F\|_1)\le\log z$.
 
+A [division argument](a2-ray24-spectra-shape-compression.md)
+allows reducible equations of any $y$-degree and uses only the
+largest coefficient. With the [square-value test](a2-ray24-spectra-shape-square.md)
+on the same spectral input this raises the lower bound to
+$10^{1087}$ through first degree two and $10^{392}$ through first
+degree three in the remaining range. Under Chen's Theorem 2.1
+and its local rules, [eliminating the moving coefficients](a2-ray24-spectra-shape-power.md)
+gives a power bound for **each fixed first degree**, including
+the full family (6) below. The constants depend on that degree.
+One sufficient [additional contact](a2-ray24-spectra-shape-contact.md)
+is approximation to $k$ of order $1.086E$ at both decimal primes
+by bounded-degree polynomials in a fixed root of the scale.
+No such approximation is known for a general candidate.
+
 ### A lower bound for small relations
 
 The following test is unconditional. For an integral polynomial $F(x,y)=\sum c_{ij}x^iy^j$ put $W(F)=\sum |c_{ij}|6^i$. If a nonzero $F$ vanishes at a solution and $\deg_y F\le3$, then
