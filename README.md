@@ -71,6 +71,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-minimal-frame.md](proofs/a2-ray24-minimal-frame.md) | Minimal dimension for positive formal contact gain and uniqueness of the six forms |
 | [proofs/a2-ray24-intersection.md](proofs/a2-ray24-intersection.md) | Joint counting bounds, their rank restrictions and the remaining estimate |
 | [proofs/a2-ray24-diagonal.md](proofs/a2-ray24-diagonal.md) | One scalar test, with uniform asymptotics for shifted and weakened congruences |
+| [proofs/a2-ray24-fourth-root.md](proofs/a2-ray24-fourth-root.md) | A scalar residue, square test and exact Gaussian image of the fourth-precision lattice |
 | [checks/ray24/](checks/ray24/cayley_vojta.py) | Symbolic, quaternion, Bruhat, Cayley–Vojta, and C++/GMP 2D lattice audits for $r=24$ |
 | [checks/a2/](checks/a2/rational_recovery.py) | Audits for special second denominators, Bugeaud exponent cycles, and quartic transport $\mathcal{H}_4$ |
 | [checks/dd/canonical_asymptotics.py](checks/dd/canonical_asymptotics.py) | Shared-budget, two-sheet projection, and $Z \equiv 3 \pmod{4}$ audits for DD |
