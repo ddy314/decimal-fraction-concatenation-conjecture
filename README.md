@@ -81,6 +81,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-angular-effective.md](proofs/a2-ray24-angular-effective.md) | Effective angular growth and spacing from a reduced pair of 5-adic logarithms |
 | [proofs/a2-ray24-angular-thue.md](proofs/a2-ray24-angular-thue.md) | An angular Thue equation and a uniform power bound in the split case |
 | [proofs/a2-ray24-angle-directions.md](proofs/a2-ray24-angle-directions.md) | Seven split directions at most in the stated ball, and a forced dihedral quartic on a smooth genus-one curve |
+| [proofs/a2-ray24-angle-joint.md](proofs/a2-ray24-angle-joint.md) | Simultaneous two-descent, [denominator rigidity](proofs/a2-ray24-angle-joint-rigidity.md), the [Mordell–Weil group](proofs/a2-ray24-angle-joint-rank.md) and [all rational sections](proofs/a2-ray24-angle-joint-sections.md) |
 | [proofs/a2-ray24-rotated-gram.md](proofs/a2-ray24-rotated-gram.md) | Effective coefficient bounds for polynomial relations modulo the fixed determinant |
 | [proofs/a2-ray24-gram-congruences.md](proofs/a2-ray24-gram-congruences.md) | Two linear congruences at 5, one at 2 under a discriminant condition, and a bound for collinear residues |
 | [proofs/a2-ray24-gram-elimination.md](proofs/a2-ray24-gram-elimination.md) | Effective joint bound for an arbitrary curve and one linear congruence of any discriminant on the rotation |

@@ -594,6 +594,10 @@ at this scale cannot assume generic splitting. This leaves open
 the first solution with irreducible quartics and the possibility
 of a very short vector in an exceptional strip.
 
+The [simultaneous descent](a2-ray24-angle-joint.md) treats many
+directions at a time and the [section calculation](a2-ray24-angle-joint-sections.md)
+allows the parameter to vary rationally with the direction.
+
 The [exact checks](../checks/ray24/angle_agent_directions.py)
 cover the scaling and interpolation identities, both types of
 rank-one map, the local direction tables, the two curve models,
