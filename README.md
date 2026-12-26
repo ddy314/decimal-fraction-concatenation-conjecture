@@ -56,6 +56,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a1-shell-low.md](proofs/a1-shell-low.md) | Reduction to shallow first depths on both pure-second-block shells with $n_3\le2g$, $v_5(b_3)\ge\nu$ under (V) |
 | [proofs/a1-shell-depth.md](proofs/a1-shell-depth.md) | Conditional finiteness on both first shells for exceptional tail depths with arbitrary first dyadic depth |
 | [proofs/a1-js-deep.md](proofs/a1-js-deep.md) | Finiteness on the deep first contact wall under (V) by logarithmic derivatives |
+| [proofs/a1-js-high.md](proofs/a1-js-high.md) | An affine conic and the exceptional depths on both first JS shells above twice the depth |
 | [proofs/a1-js-shells.md](proofs/a1-js-shells.md) | A 5-adic cancellation and comparison of both finite places on the first two JS shells |
 | [proofs/a1-js-exclusion.md](proofs/a1-js-exclusion.md) | Strict degree bounds from both denominator divisibilities and the next wall coefficient |
 | [proofs/a1-js-rays.md](proofs/a1-js-rays.md) | Fixed polynomial families for all six blocks on the ordinary JS boundaries under (V), with a square obstruction and uniqueness for fixed signs |
