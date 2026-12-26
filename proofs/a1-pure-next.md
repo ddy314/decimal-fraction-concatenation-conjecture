@@ -34,8 +34,10 @@ $$
           k-\kappa(e+1)<1/2,\quad k\ne\kappa(e+1)
  \end{array}} \tag{2}
 $$
-where $\kappa=\lim k/e$. The two possible displacements need
-further study for growing divisors.
+where $\kappa=\lim k/e$. For $R=1$ and $k>\kappa(e+1)$ the
+[additional square argument](a1-pure-binomial.md#result)
+forces $\ell=2-1/n$ with odd $n\ge3$ and a binomial
+cofactor. Both displacements remain open for growing divisors.
 
 <a id="odd"></a>
 
