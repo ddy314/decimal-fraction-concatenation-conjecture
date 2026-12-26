@@ -19,6 +19,12 @@ has not been proved.
 A [finite sieve independent of the exponent](a2-ray24-fourth-sieve.md)
 justifies centring at **both** reduced basis vectors. With these
 two residues the reconstruction avoids even the square test.
+Combining the congruence with the primitive part of $S$ gives a
+[continued fraction test](a2-ray24-digit-transport-crt.md) and
+[reconstruction by rounding](a2-ray24-digit-transport-split.md)
+for every splitting of the combined modulus. The resulting bases
+satisfy a [joint contact bound](a2-ray24-digit-transport.md), also
+when the [common divisor varies](a2-ray24-digit-transport-content.md).
 
 ## The branch and the shortest vector
 

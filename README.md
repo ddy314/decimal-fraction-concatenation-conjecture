@@ -74,6 +74,8 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-digit-gap.md](proofs/a2-ray24-digit-gap.md) | A polynomial approximation test with a common exceptional factor of degree at most five |
 | [proofs/a2-ray24-digit-plane.md](proofs/a2-ray24-digit-plane.md) | A gap after the first direction and at most one simple root with additional rational columns |
 | [proofs/a2-ray24-digit-window.md](proofs/a2-ray24-digit-window.md) | At most six solutions per interval $[e,25e/24-9]$ by comparing four Gaussian bases |
+| [proofs/a2-ray24-digit-transport-crt.md](proofs/a2-ray24-digit-transport-crt.md) | A single large partial quotient on the combined modulus and [reconstruction from one vector](proofs/a2-ray24-digit-transport-split.md) at any factorization |
+| [proofs/a2-ray24-digit-transport.md](proofs/a2-ray24-digit-transport.md) | Contact bound with nested bases and an [extension to variable common divisors](proofs/a2-ray24-digit-transport-content.md) |
 | [proofs/a2-ray24-digit-single.md](proofs/a2-ray24-digit-single.md) | Trace errors forced by one solution at [seven scales](proofs/a2-ray24-digit-single-chain.md) and for a [common projection](proofs/a2-ray24-digit-single-scales.md) |
 | [proofs/a2-ray24-fourth-root.md](proofs/a2-ray24-fourth-root.md) | A scalar residue, square test and exact Gaussian image of the fourth-precision lattice |
 | [proofs/a2-ray24-fourth-sieve.md](proofs/a2-ray24-fourth-sieve.md) | All-exponent short-vector exclusion and reconstruction by two centred residues |
