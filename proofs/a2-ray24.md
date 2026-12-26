@@ -9,8 +9,11 @@ $$
 The [interval certificate](a2-ray24-gap.md#window-certificate) excludes $3\le E\le2418705$. For any exponent there are at most two solutions. Each branch has an [exact Euclidean test](#a-single-euclidean-stopping-test-for-the-first-pair) and an independent [shortest-vector test](#one-shortest-vector-obstruction-per-sign-branch) using a modulus proportional to $z^2$. The [six-dimensional reduction](#six-frame) excludes every hyperplane of sufficiently small height by a direct integer inequality. The [exterior-power calculation](a2-ray24-gap.md) reduces the remaining problem to five successive-minima gaps. Applying the stated intermediate height lemma from Sernau's rewrite gives $E<2^{2^{131}}$, still far beyond exhaustive search. The [dual counting test](a2-ray24-returns.md) gives an alternative to bounding all six minima. A solution in the window forces more than $z^{1/80}$ common residues of two explicit maps. The [polynomial avoidance argument](#stop-avoidance) applies even before the last equality at the Euclidean stop. It gives no explicit starting exponent.
 
 The [intersection estimate](a2-ray24-intersection.md) bounds the count in terms of the dimension and height of a rational space. At the exact centre, the [angular determinant](a2-ray24-angular-rank.md) gives an unconditional lower bound $5^{E/2}/2000$ on the largest minor of any three independent angular congruences. For [two congruences](a2-ray24-pencils.md) the case of two distinct rational determinant zeros also has an elementary bound. The [successive minima](a2-ray24-minima.md), [Gaussian coordinates](a2-ray24-angular.md) and [trace projection](a2-ray24-root-projection.md) give additional restrictions, some using Theorem 10.2 of the spectral height preprint. A [rotation of the Gaussian pairs](a2-ray24-rotated-gram.md) gives
-an unconditional degree-dependent bound on the height of homogeneous
-relations among three Gram entries. The uniform intersection bound
+an unconditional degree-dependent bound on the height of polynomial
+relations modulo the fixed determinant. The [local bounds on this
+matrix](a2-ray24-gram-congruences.md) apply to two independent linear
+congruences at 5 or a single congruence at 2 under a discriminant
+condition. The uniform intersection bound
 remains open. A [three-dimensional restriction](a2-ray24-diagonal.md)
 gives a separate test using one integer. Its box estimate is uniform
 over changes of exponent and divisors of the link modulus, with an

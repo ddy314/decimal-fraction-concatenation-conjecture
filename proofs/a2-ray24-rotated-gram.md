@@ -55,10 +55,11 @@ $$
        L<10^{31}m^9(20m+\log H).                              \tag{2}
 $$
 This applies in particular to every rational plane through the origin
-containing this Gram triple. The constant is large. The estimate
-does not cover general affine relations involving $z$ or the fixed
-nonzero determinant. The nonhomogeneous equation (1) alone furnishes
-no small homogeneous relation.
+containing this Gram triple. Below we extend it to
+[arbitrary polynomials modulo the determinant](#inhomogeneous-relations).
+A [separate estimate at 5](a2-ray24-gram-congruences.md) handles
+two linear relations modulo $z$ with much smaller constants.
+One general relation involving $z$ remains outside these estimates.
 
 ## Approximating a rotation
 
@@ -166,6 +167,44 @@ $\log(4q)$ for the comparison with the distance. Combining with
 (5) gives $x=L/b\le10^{27}m^8(1+\log x)$. Since
 $x/(1+\log x)$ is increasing for $x>1$ and
 $1+\log(10^{31}m^9)<100m$, this proves (2).
+
+## Inhomogeneous relations
+
+Let $P$ now be any integral polynomial in three variables of total
+degree $m\ge1$ and coefficient sum $H$. With $C=c(z/z_0)^2$, assume
+it has nonzero class modulo $DF-M^2-C^2$. Then
+$$
+ P(D,M,F)=0\quad\Longrightarrow\quad
+ L<10^{31}m^9(55m+\log H).                                    \tag{7}
+$$
+To see this, replace every $M^2$ by $DF-C^2$ and multiply through by
+$25^{\lfloor m/2\rfloor}$. This gives a nonzero integral polynomial
+$P_*$ of coefficient sum at most
+$$
+       (25+25C^2)^{\lfloor m/2\rfloor} H\le e^{17m}H
+$$
+since $z/z_0\le100$. Its leading part $P_h$ has degree $h\le m$
+and is not divisible by $DF-M^2$, since it has degree at most one
+in $M$. A constant cannot vanish. All lower terms together give
+$$
+   |P_h((D,M,F)/l_0)|\le e^{17m}H/l_0\le e^{17m}H/z
+$$
+by the bounds on the normalized entries and $l_0>z$. Use $P_h$ in
+the polynomial $Q(t)$ above. Telescoping costs at most
+$h e^{17m}H/z$ before the factor $(124st)^h$. Thus (4) and the
+coefficient bound on $Q$ both hold with $b=55m+\log H$, and the
+proof from (5) onward gives (7).
+
+For example, let two polynomials in $D,M,F,Z$ of total degree at
+most $m$ and coefficient sum at most $H$ vanish at $(D,M,F,z)$.
+If both have positive degree in $Z$ and their resultant in $Z$
+is nonzero modulo the determinant equation, apply (7) to this
+resultant with degree bound $2m^2$ and coefficient sum bound
+$(2m)!H^{2m}$. These follow from the Sylvester determinant. The
+resultant vanishes even if the leading coefficients vanish at the
+point. In particular two independent affine linear equations with
+at least one nonzero coefficient on $Z$ give a nonzero equation
+by direct elimination, since the determinant relation is quadratic.
 
 The [exact checks](../checks/ray24/rotated_gram.py) verify the rotation,
 the conic parametrization, the determinant and the numerical bounds.

@@ -29,6 +29,21 @@ def check():
     for n in range(1, 60):
         for j in range(1, n//2+1):
             assert sum(comb(i+j-1, j-1) for i in range(n//2-j+1)) <= 2**n
+    # Normal form on the affine determinant quadric.  Check both parities
+    # of the remaining M-degree, including the largest denominator.
+    x, y, w, Z = sp.symbols("x y w Z")
+    for q in (1, 10, 100):
+        c = sp.Rational(744, 5)*q**2
+        assert 25*(1+c**2) < 2**46 < sp.Rational(8, 3)**34
+        det = y**2-x*w+c**2
+        for e in range(14):
+            j = e//2
+            normal = sp.rem(25**j*y**e, det, y)
+            assert sp.expand(normal-(25*x*w-25*c**2)**j*y**(e % 2)) == 0
+            assert sp.Poly(normal, x, y, w).domain == sp.ZZ
+        elim = sp.resultant(Z**2-x*w, Z-y, Z)
+        assert sp.rem(elim, det, y) == -c**2
+        assert sp.rem(elim+c**2, det, y) == 0
     assert 62*6+12*139 < 3720
     for r in (2, 3):
         bound = sp.Rational(16, 2*factorial(r))*3**r*(2*r+5)*(r+2)*(4*r+4)**(r+1)*(3*r)**2/4
