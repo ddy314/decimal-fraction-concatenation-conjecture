@@ -136,6 +136,20 @@ def spacing():
         require(not diff.intersection((3, 6)), "cubic-place separation")
 
 
+def relaxed_example():
+    # The negative choices of both local lifts in fourth_root.branches.
+    z = 10**2047
+    R = tuple(branches(2047))[3]
+    d, _, C, H, G, _ = parameters(z)
+    _, hits = inspect(z, R, compare=True)
+    (k, X, j), = hits
+    require(105*C < 1000*k < 106*C and -118*C < 1000*X < -117*C,
+            "relaxed coordinates")
+    require(556*z < 100*j < 557*z and j % (4*A) == 4*A-1, "relaxed offset")
+    require(31*k > 174*z and k % 4 == 1 and (R*X-d*k+3*G*j) % H == 0,
+            "relaxed point versus the original window")
+
+
 if __name__ == "__main__":
     spacing()
     stats = Counter()
@@ -144,3 +158,5 @@ if __name__ == "__main__":
             data, candidates = inspect(10**e, R, compare=e <= 15)
             stats.update(data)
     print("392 branches, 52 comparisons with rectangular enumeration", dict(stats))
+    relaxed_example()
+    print("E=2047 passes the relaxed test and misses the original window")

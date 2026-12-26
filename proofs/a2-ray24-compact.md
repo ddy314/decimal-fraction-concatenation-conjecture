@@ -167,3 +167,14 @@ Gram matrix. Across the 392 branches for $3\le E\le100$, there are
 53,736 nonzero vectors in (4), six with $q=-D$ and $t<0$ and none
 passing the residue and unit tests for the class $-1$. The verifier
 also checks the small residue tables in the proof of (5).
+
+The relaxed test really can have a point. At $E=2047$ take the
+fourth root in the checker's enumeration (both local lifts negated).
+The two enumerations find the same vector satisfying (2) with
+$j\equiv-1\pmod{4A}$ and $k\equiv1\pmod4$. It has
+$$
+  0.105<a<0.106,\quad -0.118<b<-0.117,\quad
+  5.56z<j<5.57z .
+$$
+These are exact interval checks. In particular $31k>174z$.
+The first coordinate restriction cannot simply be dropped.
