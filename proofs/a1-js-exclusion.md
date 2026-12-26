@@ -379,7 +379,7 @@ $$
 $$
 Then
 $$
-            \boxed{p+R+\tau+3c+2\omega\le6a.} \tag{11}
+            \boxed{p+R+\tau+3c+2\omega+2\le6a.} \tag{11}
 $$
 In particular under (V) there is an absolute $\epsilon_1>0$
 such that, outside a finite set on the stated curvature shell,
@@ -414,8 +414,19 @@ $$
      \frac{2tQ'C^\circ-tQ(C^\circ)'}{Q C^\circ}
 $$
 has order exactly $2(2k'-e)+2\omega$ at zero.
-The numerator has degree at most $m+\deg C^\circ$.
-Substitution yields (11).
+There are two further zeros of the numerator on the positive
+axis. Indeed $W$ starts positively and ends negatively. Up to
+and including its first positive root $t_0$, both $Q$ and
+$C^\circ=u(u+\varepsilon E W)/A$ are positive. On this
+interval $Q^2/C^\circ-4$ is positive near zero by the two
+orders above, negative just to the left of $t_0$ by the
+factorization
+$$
+ Q^2-4C^\circ=\varepsilon W(\varepsilon E^2 W-4C^\circ),
+$$
+and zero at both ends. Its positive maximum and negative
+minimum thus occur at distinct interior points. The numerator
+has degree at most $m+\deg C^\circ$, giving (11).
 
 <a id="radius"></a>
 
@@ -439,12 +450,13 @@ $$
 $$
 At $\ell=2$ one has in fact
 $$
-                   v(A^\bullet)\ge -v(V)+1/2
-                          \qquad\text{if }v(V)<0. \tag{13}
+                   v(A^\bullet)\ge -v(V)+1/2. \tag{13}
 $$
 For example, if $v(V)<0$ then every positive index $j$
 shown in (12) must be divisible by $\ell$. At the dyadic
-place it must even be divisible by 4, as proved below.
+place it must even be divisible by 4 in this case. If
+$\ell=2$ and $v(V)=0$ then both $\bar A$ and $\bar V$
+are squares.
 
 ### The two complementary factors
 
@@ -520,7 +532,7 @@ Then $v(F)=0$ and
 $D^\bullet=\operatorname{Tr}(F^\bullet\overline F)$
 has valuation at least $1/2$ by
 [the trace bound](window-dyadic-norm.md#trace).
-This proves (13).
+This proves (13) when $v(V)<0$.
 
 Return to reduction modulo the maximal ideal, now at 2.
 As $\alpha>0$, (14) and the preceding calculation give
@@ -543,3 +555,135 @@ $\gcd(D_1,A_2)$ and supported on the same interval.
 Removing $z^{k'}$ leaves degree at most $R/2$, hence this
 derivative vanishes as well. Therefore $\bar A$ is a fourth
 power, proving the divisibility by 4.
+
+### The case $v(V)=0$ at 2
+
+Put $j_0=\min(1,v(D^\bullet))\ge1/2$. We claim that both
+$v(A^\bullet)$ and $v(V^\bullet)$ are at least $j_0$.
+Suppose first that $v(A^\bullet)<j_0$. Then the reduction
+of $A^\bullet$ scaled to valuation zero is divisible by
+$\bar D$, using $A=D A_1$. Its support starts strictly
+above $2k'$ since the term at $2k'$ has valuation at
+least 1. Removing the factor $z^{2k'+1}$ leaves a nonzero
+polynomial of degree at most $R-1$, yet
+$$
+ \deg\bar D\ge2k'-\deg A_1\ge2k'-m\ge R .
+$$
+This contradiction proves the first bound, hence (13),
+and also $v(A_1^\bullet)\ge j_0$ by the product rule.
+
+For the second bound write $V=D B_*$, where
+$B_*=E_0^{-1}t^e B$. By (3) one has $A_1\mid 1+V$.
+The quotient has valuation zero, since $1+V$ has valuation
+zero and $v(A_1)=0$. If $v(V^\bullet)<j_0$ then the
+reduction of $V^\bullet$ scaled to valuation zero is
+therefore divisible by $\bar A_1$. But $V^\bullet$ has
+the same initial form as $D B_*^\bullet$, and
+$\bar A_1$ is coprime to $z\bar D$ by
+$\bar A_1\mid 1+\bar D\bar B_*$. After removing these
+factors we find
+$$
+ \deg B\ge\deg\bar A_1\ge2k'-\deg D>m-\deg D=\deg B .
+$$
+This proves the claim. Both reductions $\bar A,\bar V$
+have zero derivative in characteristic 2, so they are squares
+over the algebraic closure of the residue field.
+
+<a id="twosides"></a>
+
+## 7. Using both ends of the derivative calculation
+
+In both ranges of Section 1 the parameters of Section 5 satisfy
+$$
+ \boxed{\begin{aligned}
+             3\tau+3c+\omega &<2a,\\
+          3p+5\tau+9c+8\omega+4 &\le16a .
+ \end{aligned}} \tag{15}
+$$
+The second inequality improves the slope bound in Section 5.
+Under (V), for some absolute $\epsilon_2>0$ outside a finite set
+on the stated curvature shell,
+$$
+                k\le(13/16-\epsilon_2)g .
+$$
+On its side $s=2k+1$ one can replace $13/16$ by $8/11$.
+Indeed $s'\le2k'$ gives $p\ge3a+\tau$, with equality on
+that side. There the first inequality yields $p<11a/3$.
+Use the finite list of families as before.
+
+Write $C^\circ,Q,W$ as in Section 5. Set
+$$
+ \begin{gathered}
+ b_*=\deg C^\circ=2a-R-2\tau-2c,\qquad
+ l_*=2k'-e\ge a,\qquad d_*=2(m-l_*-R)=2(2a-R-c)>0,\\
+ L_*=2k'W+W^\bullet,\qquad
+ S_*=\frac{2Q^\bullet C^\circ-Q(C^\circ)^\bullet}{t^{2l_*}} .
+ \end{gathered}
+$$
+By Section 5 the polynomial $S_*$ has order $2\omega$.
+Its degree is $m+b_*-2l_*$ since $2m-b_*=M>0$.
+The order and degree of $L_*$ are $\omega,R$.
+
+### A derivative ratio
+
+Consider the rational functions
+$$
+ F=\frac{Q^2}{C^\circ},\qquad H_*=t^{2k'}W,\qquad
+ J_*=\frac{(F^\bullet)^2 H_*}{F(H_*^\bullet)^2}.
+$$
+Thus $J_*$ is the square of the ratio of the derivatives
+of $\sqrt F$ and $\sqrt{H_*}$ wherever both are defined.
+Near zero on the positive real axis it is positive by Section 5.
+At infinity the same identity for $Q^2$ gives, writing $Z=Z_0t^{-k'}$,
+$$
+ \begin{aligned}
+ F&=-4Z_0^{-2}H_*\big(1+O(t^{-d_*})\big),\\
+ J_*&=-4Z_0^{-2}+O(t^{-d_*}).
+ \end{aligned} \tag{16}
+$$
+Indeed the relative order of the correction from
+$(\varepsilon E W)^2$ is $d_*$, and $4C^\circ$ has
+degree $b_*<2l_*+2R$. For the second line use
+$F^\bullet/F=H_*^\bullet/H_*+O(t^{-d_*})$, where the
+limiting logarithmic derivative is $M\ne0$. In particular
+$J_*$ is nonconstant.
+
+With $B_*=4l_*-2k'=2(p-3a-2\tau)$, direct substitution gives
+$$
+          J_*=\frac{t^{B_*}W S_*^2}{(C^\circ)^3 L_*^2}.
+$$
+The nonzero Laurent polynomial
+$(J_*+4Z_0^{-2})(C^\circ)^3 L_*^2$ therefore has order
+at least $2\omega+\min(0,B_*+3\omega)$ at zero. By (16)
+its degree is at most $3b_*+2R-d_*$. Consequently
+$$
+   2\omega-2\tau\le2\omega+\min(0,B_*+3\omega)
+          \le2a+R-6\tau-4c ,
+$$
+using $B_*\ge-2\tau$. Substitute $R<2a-2\tau-2c$ from (1)
+to obtain the first inequality of (15).
+
+### The remaining derivative
+
+By the quotient rule
+$$
+ J_*^\bullet=\frac{t^{B_*}S_* K_*}{(C^\circ)^4 L_*^3},
+$$
+where
+$$
+ \begin{aligned}
+ K_*={}&
+ (B_* W S_*+W^\bullet S_*+2W S_*^\bullet) C^\circ L_*\\
+ &- W S_*\big(3(C^\circ)^\bullet L_*+2C^\circ L_*^\bullet\big).
+ \end{aligned}
+$$
+This is a nonzero polynomial of order at least $4\omega$.
+Using (16) on $J_*^\bullet$ bounds its degree by
+$$
+ 4b_*+3R-d_*-B_*-(m+b_*-2l_*)=2b_*+4R-m .
+$$
+Hence
+$$
+       p+3\tau+3c+4\omega\le4a+2R .
+$$
+Adding twice (11) gives the second inequality of (15).
