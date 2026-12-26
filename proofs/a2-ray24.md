@@ -42,7 +42,10 @@ Only one such class is needed for the original problem.
 For angular vectors the [two-logarithm bound](a2-ray24-angular-effective.md)
 grows effectively with $E$. A [binary quartic](a2-ray24-angular-thue.md)
 removes $E$ from the equation for the Gaussian pair and gives an
-unconditional power bound when this quartic splits.
+unconditional power bound when this quartic splits. In a ball of
+radius $z^{0.5005}$ at most [seven angular directions](a2-ray24-angle-directions.md)
+split. A bounded list of basis combinations also forces an
+irreducible quartic with dihedral Galois group at every solution.
 
 The unconditional reductions bound the large-GCD subdomain and give algorithms on each specified curve of genus at most one and on each specified cubic section. In a multiplicative window $\bigl[E_1,\frac{38}{37}E_1-4\bigr]$, candidates on each sign branch lie on a common cubic section. The [joint count on two marked lines](#joint-count) excludes small polynomial relations and gives an algorithm for the entire ray assuming Theorem A of the December 2026 Vojta preprint. The [quartic sieve](#quartic-sieve) excludes the first remaining shape when $\|c\|_\infty\le6$ or $\|c\|_1\le32$ for all exponents. The equations of the full exceptional set have not been computed.
 

@@ -25,6 +25,9 @@ It concerns quartics obtained from an angular vector, a different
 family from the [quartic sections](a2-ray24.md#quartic-sieve) of the
 marked-line argument. It does not assert that a short angular vector
 with reducible quartic exists.
+A [direction count and an irreducible test](a2-ray24-angle-directions.md)
+bound the number of split directions and select an irreducible
+quartic from any basis of the fourth-precision image.
 
 ## The equation
 
