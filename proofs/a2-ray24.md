@@ -14,7 +14,11 @@ relations among three Gram entries. The uniform intersection bound
 remains open. A [three-dimensional restriction](a2-ray24-diagonal.md)
 gives a separate test using one integer. Its box estimate is uniform
 over changes of exponent and divisors of the link modulus, with an
-ineffective starting exponent. At [fourth precision](a2-ray24-fourth-root.md)
+ineffective starting exponent. A [block construction](a2-ray24-digit-gap.md)
+guarantees 13 independent short polynomial columns. At a solution
+their minors have a common exceptional factor of degree at most
+five that vanishes at the block radix. This factor depends on the
+exponent. At [fourth precision](a2-ray24-fourth-root.md)
 a single shortest vector gives a centred residue and a square test.
 The residue has size $z^{1-o(1)}$ on every branch, while a solution
 requires it below $5\sqrt z/2$. This estimate too is ineffective.

@@ -71,6 +71,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a2-ray24-minimal-frame.md](proofs/a2-ray24-minimal-frame.md) | Minimal dimension for positive formal contact gain and uniqueness of the six forms |
 | [proofs/a2-ray24-intersection.md](proofs/a2-ray24-intersection.md) | Joint counting bounds, their rank restrictions and the remaining estimate |
 | [proofs/a2-ray24-diagonal.md](proofs/a2-ray24-diagonal.md) | One scalar test, with uniform asymptotics for shifted and weakened congruences |
+| [proofs/a2-ray24-digit-gap.md](proofs/a2-ray24-digit-gap.md) | A polynomial approximation test with a common exceptional factor of degree at most five |
 | [proofs/a2-ray24-fourth-root.md](proofs/a2-ray24-fourth-root.md) | A scalar residue, square test and exact Gaussian image of the fourth-precision lattice |
 | [proofs/a2-ray24-fourth-sieve.md](proofs/a2-ray24-fourth-sieve.md) | All-exponent short-vector exclusion and reconstruction by two centred residues |
 | [proofs/a2-ray24-compact.md](proofs/a2-ray24-compact.md) | A ternary lattice of fixed covolume and a separation bound with variable branch offset |
