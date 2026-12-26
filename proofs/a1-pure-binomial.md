@@ -1,8 +1,8 @@
-# A1. A binomial cofactor at the first displacement
+# A1. Excluding the first displacement by a binomial cofactor
 
 <a id="result"></a>
 
-## 1. The positive displacement of the second length
+## 1. The first displacement is impossible
 
 Use the [one-step pure family](a1-pure-next.md#result) with
 $\delta=g+1$ and the polynomial identities obtained there.
@@ -10,13 +10,15 @@ In the notation of that proof suppose
 $$
  R=L-\ell(e+1)=1,\qquad Z_0=k-\kappa(e+1) .
 $$
-The following restrictions on the identities are unconditional.
+We prove that **no such identities are possible**. The proof
+after obtaining the identities is unconditional.
 Applying them to arbitrary sequences uses
 [(V)](window-torus.md#scope), and on fixed prescribed polynomial
 rays one may instead use [the homogeneous reduction](a1-pure-rays.md#result).
 
 By [the crossing argument](#negative), $Z_0>0$.
-There are integers $h\ge1$ and odd $n\ge3$ such that
+We first show that there must be integers $h\ge1$ and odd
+$n\ge3$ such that
 $$
  \boxed{\begin{gathered}
      Z_0=(1-2^{-h})/2,\qquad
@@ -34,6 +36,10 @@ $$
      |N|\ge 2n(2n-1)+1 .
  \end{gathered}} \tag{2}
 $$
+[Section 6](#finish) gives the contradiction. For $h\ge2$
+we separate the two sides of the Laurent expansion, and
+for $h=1$ we use (2) and the size of the second numerator.
+
 These constraints use the first term inside a gap of one,
 which was omitted only when it had valuation at least one
 in the [first displacement test](a1-pure-next.md#boundary).
@@ -373,3 +379,71 @@ $v_2(E)$, the least possible, and is greater than $d'/2$
 by (8). It cannot be halved to another distance in the
 support, nor doubled without exceeding $d'$. Its coefficient
 is again one. This final contradiction proves the assertion.
+
+<a id="finish"></a>
+
+## 6. The opposite side of the weight zero
+
+We now exclude **all** of $R=1$. The preceding sections
+give (1) and (2) with $h\ge1$.
+
+### A missing constant coefficient
+
+Suppose $h\ge2$. Choose an irrational weight $-x$ on $M$,
+with $x>0$ sufficiently small. Put
+$$
+     P_0=GQ,\qquad c_0=2j/(WQ),\qquad U=(MZ/Q)^2 .
+$$
+In the dyadic Laurent expansion at infinity we have
+$$
+ \begin{aligned}
+   v(1/P_0^2)&=1+(2+\ell)x>1,\\
+   v(c_0)&=2x>0,\qquad
+   v(U)=2Z_0-2\kappa x=1-2^{-h}-2\kappa x>1/2 .
+ \end{aligned}
+$$
+All powers in $c_0$ are strictly negative multiples of $D$,
+using $W=10T^{l_0}$ and $\deg_T J=l_0-q$.
+In particular $1/(1+c_0)$ is a convergent series with
+exponents in $D\mathbb Z$. If $p=\deg_s Z$, all exponents
+of $U$ are congruent to $2p$ modulo $D$. But
+$$
+             2p/D=2\kappa q\notin\mathbb Z ,
+$$
+since $q\mid e+1$ and $2\kappa q\in\mathbb Z$ would make
+$2Z_0$ integral. Consequently $U/(1+c_0)$ has **no constant
+coefficient**.
+
+Now
+$$
+       \Delta/P_0^2=-(1+c_0)\left(1-\frac U{1+c_0}\right)
+                          +1/P_0^2 .
+$$
+Split the fraction in the parentheses into its strictly
+negative and strictly positive powers. Each has weight
+greater than $1/2$, so their product can be absorbed into
+an error of weight greater than one. Combine the resulting
+negative-power factor with $1+c_0$. This gives a norm with
+constant factor $-1$ in the
+[one-sided factorization](window-dyadic-norm.md#split),
+which is impossible.
+
+### The last value of $h$
+
+For $h=1$ use
+[the second-coordinate gap (8)](a1-balanced-windows.md#pure).
+It gives $`1\le H-10^\delta j\,a_2<6 b_3 G/Z`$ at the original
+argument, where $H$ denotes the integral norm in that estimate.
+Thus $\kappa\le\ell+2\gamma=2\ell$ since $\delta=g+1$.
+Using (1) and (2),
+$$
+         -4(n-1)<N=4(n\kappa-n+1)\le4(3n-1),\qquad
+         |N|\ge2n(2n-1)+1 .
+$$
+For $n\ge5$ these bounds are incompatible. For $n=3$ oddness
+forces $N=31$. But modulo $X^6+X+1$ over $\mathbb F_2$ we have
+$$
+             X^{31}=X(X+1)^5=X^5+X^2+1\ne1 .
+$$
+This contradicts the reciprocal divisibility of (2) and
+finishes the proof.

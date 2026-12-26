@@ -54,8 +54,9 @@ of these conditions fails throughout.
   constant coefficient $1-j_0/50$ of the determinant would
   then be negative since $j_0\ge(1-o(1))10^R$ by the leading
   term at the original argument. The [first displacement and
-  short divisor test](a1-pure-next.md#result) also excludes
-  $\ell=1$ in this regime.
+  short divisor test](a1-pure-next.md#result) together with the
+  [binomial argument](a1-pure-binomial.md#finish) excludes
+  $\ell=1$ and $R=1$ in this regime.
 
 In all applications one can take finitely many rays and finitely
 many divisor polynomials. The proof allows all three numerators

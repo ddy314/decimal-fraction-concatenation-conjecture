@@ -23,21 +23,17 @@ We also prove that the reduced denominator of $\ell$ is odd
 for **all** the pure polynomial identities, with no parity
 condition on $e$ or on the degrees. In this section and below
 we work on the subsequence or set in the ultrafilter giving
-the identities. For $\delta=g+1$ there are just two possible
-integral displacements $R=L-\ell(e+1)$, and
+the identities. For $\delta=g+1$ we show
 $$
- \boxed{\begin{array}{c|c}
-    R=0 & e\ \text{odd or the reduced numerator of }\ell
-                   \text{ even}\\
-    R=1 & e\ \text{even},\quad
-          \ell\ \text{of odd reduced numerator},\quad
-          0<k-\kappa(e+1)<1/2
- \end{array}} \tag{2}
+ \boxed{\begin{gathered}
+     R=L-\ell(e+1)=0,\qquad k\le\kappa(e+1),\\
+     e\ \text{odd or the reduced numerator of }\ell
+                   \text{ even}.
+ \end{gathered}} \tag{2}
 $$
-where $\kappa=\lim k/e$. For $R=1$ the
-[additional square argument](a1-pure-binomial.md#result)
-forces $\ell=2-1/n$ with odd $n\ge3$ and a binomial
-cofactor. Both displacements remain open for growing divisors.
+Here $\kappa=\lim k/e$. The [binomial cofactor and crossing
+argument](a1-pure-binomial.md#result) excludes the alternative $R=1$.
+The case of growing divisors with $R=0$ remains open.
 
 <a id="odd"></a>
 
@@ -72,8 +68,9 @@ prime of the subfield gives the assertion.
 
 It follows that the denominator of $\ell$ divides the odd
 integer $q_0$. For $\delta=g+1$ we have $L=2\delta$.
-Since $\ell(e+1)$ is integral, the parity assertions of (2)
-follow by subtraction.
+Since $\ell(e+1)$ is integral, an odd $R$ requires even
+$e$ and odd reduced numerator of $\ell$. For even $R$ the
+opposite parity condition in (2) follows.
 
 <a id="boundary"></a>
 
@@ -122,10 +119,16 @@ If $Z_0=0$, then $\kappa q$ is an integer since the reduced
 denominator of $\kappa$ divides both $d$ and $e+1$.
 Thus $(MZ)^2=T^{2(1+\kappa)q}$, increasing the even highest
 exponent and leaving the lowest unchanged. The same test
-applies with this monomial included. The remaining sign
-$Z_0>0$ in (2) follows from the
-[crossing argument](a1-pure-binomial.md#negative). That proof
-uses the endpoint exclusion below, which only needs $Z_0<1/2$.
+applies with this monomial included. The [crossing argument](a1-pure-binomial.md#negative)
+and [final sign and order tests](a1-pure-binomial.md#finish)
+then exclude $R=1$. They use the endpoint exclusion below,
+which only needs $Z_0<1/2$ for $R=1$.
+
+For $R=0$ one has $g-\gamma(e+1)=-1$. If $Z_0>0$,
+at zero weight on $M$ the weights of $GQ$ and $B$ would
+be $-1$ and $Z_0-1$. The [strict sphere inequality
+(6)](a1-pure-norm.md#comparison) would give $R>0$.
+This proves the remaining bound of (2).
 
 <a id="short"></a>
 

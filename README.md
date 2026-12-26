@@ -71,7 +71,7 @@ The global conjecture states that this equation has no solutions in positive red
 | [proofs/a1-pure-directions.md](proofs/a1-pure-directions.md) | Unconditional restrictions on simultaneous limiting directions with a prescribed divisor or cofactor |
 | [proofs/a1-pure-rays.md](proofs/a1-pure-rays.md) | Unconditional conic approximation for affine length families with a prescribed divisor polynomial |
 | [proofs/a1-pure-inert.md](proofs/a1-pure-inert.md) | Separation from the large-divisor endpoint and dyadic restrictions on the displacements |
-| [proofs/a1-pure-binomial.md](proofs/a1-pure-binomial.md) | A single extra square forces a binomial cofactor and a characteristic-two order constraint |
+| [proofs/a1-pure-binomial.md](proofs/a1-pure-binomial.md) | Exclusion of the first displacement using a binomial cofactor and a characteristic-two order constraint |
 | [proofs/a1-pure-next.md](proofs/a1-pure-next.md) | Gap at the short-divisor endpoint one step above equal depth, and the odd denominator of the divisor slope |
 | [proofs/a1-pure-reflection.md](proofs/a1-pure-reflection.md) | Reflection of the three numerators and an odd-coefficient test for the limiting slopes |
 | [proofs/a1-pure-norm.md](proofs/a1-pure-norm.md) | Real and dyadic comparison on pure A1 rays and conditional separation at equal word depth |
